@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 145">
+<defs>
+<linearGradient id="g" x2="1" y2="1"><stop stop-color="#edfaff"/><stop offset="1" stop-color="#cceafd"/></linearGradient>
+<linearGradient id="p" x2="0" y2="1"><stop stop-color="#3aa86c"/><stop offset="1" stop-color="#217a4b"/></linearGradient>
+<linearGradient id="m" x2="0" y2="1"><stop stop-color="#e6f1f6"/><stop offset="1" stop-color="#a9c5d4"/></linearGradient>
+<linearGradient id="b" x2="1"><stop stop-color="#f8dc93"/><stop offset="1" stop-color="#cf9b3c"/></linearGradient>
+</defs>
+<rect width="220" height="145" fill="url(#g)"/>
+<ellipse cx="114" cy="130" rx="66" ry="7" fill="#9dc4d5" opacity=".5"/>
+<g transform="translate(6.6 1) scale(.94) rotate(-12 110 72)">
+<rect x="82" y="111" width="12" height="15" rx="1.5" fill="url(#b)"/>
+<path d="M82 115h12M82 118.500h12M82 122h12" stroke="#a87724" stroke-width="1.2"/>
+<path d="M62 23H158Q162 23 162 27V105Q162 109 158 109H62Q58 109 58 105V73L66 66V50H58V27Q58 23 62 23Z" fill="#0f5c38"/>
+<path d="M62 20H158Q162 20 162 24V102Q162 106 158 106H62Q58 106 58 102V70L66 63V47H58V24Q58 20 62 20Z" fill="url(#p)"/>
+<rect x="79" y="101" width="18" height="10" rx="1.500" fill="url(#b)"/>
+<rect x="69" y="22" width="83" height="13" rx="1.500" fill="#173148"/>
+<path d="M71.500 26h78M71.500 31h78" stroke="#8fa9b7" stroke-width="2" stroke-dasharray="2 2"/>
+<rect x="53" y="32" width="14" height="11" rx="3" fill="url(#m)" stroke="#5d8aa3"/>
+<rect x="74" y="41" width="12" height="9" rx="1" fill="#173148"/>
+<path d="M76.500 44h8M76.500 47.500h8" stroke="#8fa9b7" stroke-width="1.500" stroke-dasharray="1.500 1.500"/>
+<rect x="94" y="39" width="12" height="12" rx="1" fill="#173148"/>
+<rect x="112" y="42" width="9" height="5" rx="1" fill="url(#m)"/>
+<rect x="134" y="58" width="15" height="15" rx="1" fill="#173148"/>
+<path d="M130 42h4M138 42h4M146 46h4M132 49h4M130 80h4M138 80h4M146 80h4M154 62v4M154 70v4" stroke="#d5ebdc" stroke-width="2.200"/>
+<rect x="76" y="56" width="48" height="32" rx="2" fill="url(#m)" stroke="#7ea6bd"/>
+<path d="M80 60h40" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/>
+<text x="101" y="100" textLength="45" lengthAdjust="spacingAndGlyphs" font-family="Roboto, Arial, sans-serif" font-size="7.2" font-weight="700" fill="#fff">dAISy-catcher</text>
+<g fill="#e3f4fc" stroke="#e2bd66" stroke-width="1.500"><circle cx="63.500" cy="25.800" r="2.300"/><circle cx="157" cy="26" r="2.300"/><circle cx="64" cy="100" r="2.300"/><circle cx="157" cy="100" r="2.300"/></g>
+</g>
+</svg>

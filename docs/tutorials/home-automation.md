@@ -42,7 +42,7 @@ Two routes lead out of the station. MQTT carries its state and its events to Hom
 <text class="dg-sub" x="40" y="184">and its state: vessels,</text>
 <text class="dg-sub" x="40" y="202">stations, receivers</text>
 <path class="dg-line" d="M250 120 C290 120 290 70 330 70" marker-end="url(#dg-arrow-h)"/>
-<text class="dg-lab" x="262" y="104">MQTT</text>
+<text class="dg-lab" x="256" y="84">MQTT</text>
 <rect class="dg-box" x="332" y="30" width="230" height="80" rx="10"/>
 <text class="dg-title" x="352" y="62">Your MQTT broker</text>
 <text class="dg-sub" x="352" y="86">state kept, events passed on</text>

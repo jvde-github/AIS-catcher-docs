@@ -62,7 +62,7 @@ hide:
       <p class="ais-buy"><b>$35–40</b><a href="https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/">RTL-SDR Blog ↗</a></p>
     </article>
     <article class="ais-choice">
-      <div class="ais-choice__top"><img class="ais-choice__photo" src="../assets/daisy-catcher-photo.webp" alt="The dAISy-catcher board" width="720" height="508"><div><h3>dAISy-catcher</h3><p>A receiver made for AIS alone</p></div></div>
+      <div class="ais-choice__top"><img src="../assets/ais-learn-daisy.svg" alt="" width="220" height="145"><div><h3>dAISy-catcher</h3><p>A receiver made for AIS alone</p></div></div>
       <p>Developed by Wegmatt with the AIS-catcher project. It decodes both AIS channels on the board, and AIS-catcher reads the messages over its serial line.</p>
       <ul>
         <li>No tuning and no driver</li>

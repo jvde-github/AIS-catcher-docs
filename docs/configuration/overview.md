@@ -55,9 +55,9 @@ For more complex setups, AIS-catcher supports multiple inputs with input-specifi
   <path d="M101,149 L183,164" stroke="#8aa0ba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
   <!-- Model to output arrows -->
   <path d="M285,20 L367,20" stroke="#8aa0ba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M285,20 L367,90" stroke="#8aa0ba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M285,20 L367,82" stroke="#8aa0ba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
   <path d="M285,93 L367,93" stroke="#8aa0ba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M285,166 L367,96" stroke="#8aa0ba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M285,166 L367,104" stroke="#8aa0ba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
   <path d="M285,166 L367,166" stroke="#8aa0ba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
 </svg>
 </div>
