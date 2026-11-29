@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 145"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#edfaff"/><stop offset="1" stop-color="#cceafd"/></linearGradient></defs><rect width="220" height="145" rx="18" fill="url(#g)"/><ellipse cx="111" cy="130" rx="55" ry="7" fill="#a3cadb" opacity=".5"/><path d="M107 117V20" stroke="#163c61" stroke-width="8" stroke-linecap="round"/><path d="M110 23V13" stroke="#629dc1" stroke-width="4" stroke-linecap="round"/><path d="M93 116h35l14 10H80Z" fill="#174663"/><rect x="99" y="52" width="16" height="13" rx="3" fill="#8cb8cf"/><path d="M143 37q24 16 0 32M155 26q36 26 0 53M78 37q-24 16 0 32M67 26q-36 26 0 53" fill="none" stroke="#06b5de" stroke-width="4" stroke-linecap="round"/><path d="M143 126q22-3 38 1" stroke="#336786" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 145">
+<defs>
+<linearGradient id="g" x2="1" y2="1"><stop stop-color="#edfaff"/><stop offset="1" stop-color="#cceafd"/></linearGradient>
+<linearGradient id="p" x2="1"><stop stop-color="#dcebf3"/><stop offset="1" stop-color="#8fb3c8"/></linearGradient>
+</defs>
+<rect width="220" height="145" fill="url(#g)"/>
+<path d="M0 124Q18 119 37 124T73 124T110 124T147 124T183 124T220 124V145H0Z" fill="#a9daf1"/>
+<path d="M110 100C110 124 95 118 95 145" fill="none" stroke="#24516f" stroke-width="3"/>
+<rect x="78" y="86" width="11" height="59" fill="url(#p)"/>
+<rect x="77" y="83" width="13" height="5" rx="2" fill="#5d8aa3"/>
+<rect x="74" y="97" width="48" height="6" rx="1.5" fill="#7ea6bd"/>
+<rect x="74" y="97" width="19" height="25" rx="2" fill="#7ea6bd"/>
+<path d="M74 107h19M74 115h19" stroke="#41708c" stroke-width="2"/>
+<rect x="101" y="91" width="18" height="6" rx="1" fill="#5d8aa3"/>
+<rect x="104" y="81" width="12" height="11" rx="1.5" fill="#a9c5d4"/>
+<path d="M105 82L107.5 20Q107.7 16.5 110 16.5T112.5 20L115 82Z" fill="#163c61"/>
+<path d="M130 31.3A26 26 0 0 1 130 64.7M141 22.3A40 40 0 0 1 141 73.7M90 31.3A26 26 0 0 0 90 64.7M79 22.3A40 40 0 0 0 79 73.7" fill="none" stroke="#06b5de" stroke-width="4" stroke-linecap="round"/>
+</svg>
