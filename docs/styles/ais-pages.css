@@ -195,7 +195,12 @@
 .md-typeset figure.ais-shot { display: block; margin: 0; padding: var(--s3); border-radius: 16px; background: linear-gradient(#0b315b, #082a4f); }
 .ais-shot__frame { position: relative; }
 .md-typeset .ais-shot img, .md-typeset .ais-bar-shot { display: block; width: 100%; max-width: none; height: auto; border-radius: 8px; }
-.ais-shot__pin { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; display: grid; place-items: center; border-radius: 50%; background: var(--ais-cyan); color: #06325a; font-size: 14px; font-weight: 800; box-shadow: 0 0 0 5px rgba(87, 222, 242, .35); }
+.ais-shot__pin { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; display: grid; place-items: center; border: 3px solid #fff; border-radius: 50%; font-size: 16px; box-shadow: 0 2px 10px rgba(6, 26, 56, .55); }
+.ais-shot__pin, .ais-shot + .ais-steps li > b { background: #ff8a1f; color: #06325a; font-weight: 800; }
+.ais-shot__pin { transition: scale .35s, box-shadow .35s; }
+.ais-shot__pin.is-lit { scale: 1.3; box-shadow: 0 0 0 8px rgba(255, 138, 31, .5); }
+.ais-shot + .ais-steps li { border-radius: 4px; transition: background-color .35s, box-shadow .35s; }
+.ais-shot + .ais-steps li.is-lit { background: #ffe6cb; box-shadow: 0 0 0 10px #ffe6cb; }
 /* one gap between the parts of a section; the grid sections space their own */
 .md-typeset .ais-learn > section:not(.ais-two, .ais-cta) > * + * { margin-top: var(--s4); }
 
@@ -269,7 +274,7 @@
   .ais-hero--shot .ais-hero__art { top: auto; right: auto; width: auto; height: 200px; aspect-ratio: auto; margin: 0 var(--s5); }
   .ais-minute { grid-template-columns: 1fr; gap: var(--s3); }
   [dir] .md-typeset .ais-steps--3 { grid-template-columns: 1fr; }
-  .ais-shot__pin { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; box-shadow: 0 0 0 3px rgba(87, 222, 242, .35); }
+  .ais-shot__pin { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-width: 2px; font-size: 13px; }
   .ais-panel, .md-typeset section.ais-cta { padding: var(--s5); }
   .ais-kit-grid, .ais-place, .md-typeset section.ais-cta { grid-template-columns: 1fr; }
   .ais-place { gap: var(--s5); }

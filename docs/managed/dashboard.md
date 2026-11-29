@@ -34,7 +34,7 @@ hide:
     <div class="ais-shot__frame">
       <img src="../../assets/managed/dashboard-overview.webp" alt="The dashboard: the approaches to Hook of Holland on the map with the ships the station receives, the menus at the top and the control bar at the bottom" width="2880" height="1800">
       <span class="ais-shot__pin" style="left: 19%; top: 24%">1</span>
-      <span class="ais-shot__pin" style="left: 36.5%; top: 2.9%">2</span>
+      <span class="ais-shot__pin" style="left: 38%; top: 2.9%">2</span>
       <span class="ais-shot__pin" style="left: 38%; top: 96.4%">3</span>
     </div>
   </figure>

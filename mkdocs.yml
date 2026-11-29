@@ -34,6 +34,7 @@ repo_url: https://github.com/jvde-github/AIS-catcher
 repo_name: GitHub
 extra_javascript:
   - javascripts/stepper.js
+  - javascripts/shot.js
 
 extra:
   # loaded by overrides/main.html with the build's time on the address, so a new page never meets an old cached stylesheet
