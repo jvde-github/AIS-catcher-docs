@@ -218,7 +218,6 @@
 .ais-choice { padding: var(--s5); border-radius: 18px; background: linear-gradient(155deg, #fff, #f4faff); }
 .ais-choice__top { display: flex; align-items: center; gap: var(--s4); margin-bottom: var(--s4); }
 .md-typeset .ais-choice__top img { flex: none; width: 42%; max-width: 190px; height: auto; aspect-ratio: 220 / 145; object-fit: cover; border-radius: 12px; }
-.md-typeset .ais-choice__top .ais-choice__photo { border: 1px solid #e3edf4; }
 .md-typeset .ais-choice__top h3 { font-size: 21px; }
 .md-typeset .ais-choice__top p { margin-top: 4px; font-size: 15px; color: var(--ais-muted); }
 .md-typeset .ais-choice > p:not(.ais-buy) { font-size: 15px; line-height: 1.6; color: #3d5a76; }
