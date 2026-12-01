@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261129193815">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201161419">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261129193815">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201161419">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261129193815">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201161419">
   
 
   </head>
@@ -1650,6 +1650,45 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-between-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching between modes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Switching between modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-manual-to-managed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From manual to managed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-managed-to-manual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From managed to manual
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3837,6 +3876,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#switching-between-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching between modes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Switching between modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-manual-to-managed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From manual to managed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-managed-to-manual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From managed to manual
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ais-catcher-control" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3903,9 +3981,9 @@
 <div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p -M"</span>
 </code></pre></div>
 <p>Then open the dashboard in your browser, as in the <a href="../../getting-started/overview/#open-the-dashboard">Quick Start</a>. The first visit asks you to choose an admin password, with the setup code the installer prints when it finishes; <code>journalctl -u ais-catcher | grep 'setup code'</code> finds it later. There is no default password.</p>
-<div class="admonition warning">
-<p class="admonition-title">Coming from manual mode?</p>
-<p>Managed mode starts with fresh settings: your <code>/etc/AIS-catcher/config.json</code> and <code>config.cmd</code> are not carried over. The files stay where they are, so you can look at them while you set up the station in the dashboard. Running the installer again on a managed station is an update, and keeps your settings.</p>
+<div class="admonition note">
+<p class="admonition-title">Already installed?</p>
+<p>To update, see <a href="#updating">Updating</a>. To change from manual to managed mode, or back, see <a href="#switching-between-modes">Switching between modes</a>.</p>
 </div>
 <h2 id="manual-mode">Manual mode<a class="headerlink" href="#manual-mode" title="Permanent link">&para;</a></h2>
 <div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p"</span>
@@ -3916,13 +3994,57 @@
 <div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -M"</span>
 </code></pre></div>
 <p>A build takes about 20 minutes on a Raspberry Pi 4, and is needed on other Fedora releases and for PostgreSQL support.</p>
-<p>The script checks the package it downloads against the SHA-256 that the release carries beside it (<code>&lt;package&gt;.sha256</code>). A package that does not match is not installed: the script tries once more and then builds from source.</p>
+<p>The script checks the package it downloads against the SHA-256 that the release carries beside it (<code>&lt;package&gt;.sha256</code>). If it does not match, the script tries once more and then stops, and the installed version keeps running. If there is no package for your system, the script builds from source.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The pre-built packages do not run on the first Raspberry Pi and the first Pi Zero.</p>
 </div>
 <h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h2>
-<p>Run the same install command again. Your settings are kept.</p>
+<div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) --update"</span>
+</code></pre></div>
+<p><code>--update</code>, or <code>-u</code> for short, keeps:</p>
+<ul>
+<li>your settings;</li>
+<li>the mode, managed or manual;</li>
+<li>the kind of installation, pre-built or from source;</li>
+<li>a stopped service stopped, and a service that does not start at boot that way.</li>
+</ul>
+<p>If the script cannot tell which mode the service uses, it stops and changes nothing.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do not leave out <code>--update</code></p>
+<p>Without it, the script sets up the mode and kind of installation its options ask for. Without <code>-M</code>, that is manual mode, also on a managed station. Without <code>-p</code>, it builds from source.</p>
+</div>
+<p>Add <code>-p</code> to change from a source build to the pre-built package, or <code>-b main</code> to change from the package to a source build. The mode stays the same. An update from source builds <code>main</code> with the default features, so give your own <code>-b</code> branch or <code>-i</code> again if you used them. Changes made directly in the service file are replaced; make them with <code>sudo systemctl edit ais-catcher.service</code> to keep them.</p>
+<h2 id="switching-between-modes">Switching between modes<a class="headerlink" href="#switching-between-modes" title="Permanent link">&para;</a></h2>
+<p>To switch, run the script with the options of the mode you want, without <code>--update</code>. Each mode keeps its own settings, and they stay on the computer when you switch. The commands below install the pre-built package; leave out <code>-p</code> to build from source.</p>
+<h3 id="from-manual-to-managed">From manual to managed<a class="headerlink" href="#from-manual-to-managed" title="Permanent link">&para;</a></h3>
+<div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p -M"</span>
+</code></pre></div>
+<p>The service starts in managed mode, also if it was stopped, and starts at boot.</p>
+<p>The first time, <strong>reception is off until you finish the setup wizard</strong>. Open the dashboard, as in the <a href="../../getting-started/overview/#open-the-dashboard">Quick Start</a>. The wizard offers to import the receiver, outputs and station key from <code>/etc/AIS-catcher/config.json</code>. It does not read <code>/etc/AIS-catcher/config.cmd</code>, so add those settings yourself.</p>
+<p>If you used managed mode before, the service continues with those settings, from <code>/etc/AIS-catcher/aiscatcher.json</code>.</p>
+<h3 id="from-managed-to-manual">From managed to manual<a class="headerlink" href="#from-managed-to-manual" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Stop the service, so that you can check the settings before it starts:</p>
+<div class="language-console highlight"><pre><span></span><code><span class="go">sudo systemctl stop ais-catcher.service</span>
+</code></pre></div>
+</li>
+<li>
+<p>Install manual mode. The service stays stopped:</p>
+<div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p"</span>
+</code></pre></div>
+</li>
+<li>
+<p>Check <code>config.json</code> and <code>config.cmd</code> in <code>/etc/AIS-catcher</code>. Manual mode does not use your managed settings. If there was no <code>config.json</code>, the script makes one with the default settings and <strong>sharing on</strong>, also if you had switched it off in managed mode. To keep it off, change <code>"sharing":true</code> to <code>"sharing":false</code>. See <a href="../../usage/service/">Running as a Service</a>.</p>
+</li>
+<li>
+<p>Start the service:</p>
+<div class="language-console highlight"><pre><span></span><code><span class="go">sudo systemctl start ais-catcher.service</span>
+</code></pre></div>
+</li>
+</ol>
+<p>Port 8118 no longer opens the managed dashboard. Your managed settings stay in <code>/etc/AIS-catcher/aiscatcher.json</code> for when you switch back.</p>
 <h2 id="ais-catcher-control">AIS-catcher-control<a class="headerlink" href="#ais-catcher-control" title="Permanent link">&para;</a></h2>
 <p><a href="../../usage/gui/">AIS-catcher-control</a> is a separate tool to start and stop AIS-catcher, read its log, update it and reboot the computer from the browser. Install it with:</p>
 <div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher-control/main/install_ais_catcher_control.sh)"</span>
