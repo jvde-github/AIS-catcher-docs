@@ -57,7 +57,7 @@ From another device, use the computer's name or IP address instead, for example 
 
 <a class="ais-path-card" href="../../usage/service/"><span class="ais-icon-tile"><svg aria-hidden="true"><use href="../../assets/ais-home-icons.svg#terminal"></use></svg></span><strong>Running as a service</strong><span class="ais-path-card__desc">Start AIS-catcher at boot, and start, stop and check it.</span></a>
 
-<a class="ais-path-card" href="../ubuntu-debian/#updating"><span class="ais-icon-tile"><svg aria-hidden="true"><use href="../../assets/ais-home-icons.svg#tool"></use></svg></span><strong>Updating</strong><span class="ais-path-card__desc">On Raspberry Pi and Linux, run the install script again. Docker and macOS have their own steps.</span></a>
+<a class="ais-path-card" href="../ubuntu-debian/#updating"><span class="ais-icon-tile"><svg aria-hidden="true"><use href="../../assets/ais-home-icons.svg#tool"></use></svg></span><strong>Updating</strong><span class="ais-path-card__desc">On Raspberry Pi and Linux, run the install script with <code>--update</code>. Docker and macOS have their own steps.</span></a>
 
 <a class="ais-path-card" href="../../usage/gui/"><span class="ais-icon-tile"><svg aria-hidden="true"><use href="../../assets/ais-home-icons.svg#layers"></use></svg></span><strong>Control tool for Raspberry Pi</strong><span class="ais-path-card__desc">AIS-catcher-control, for Raspberry Pi and Debian: start, stop and update AIS-catcher, read its log and reboot, all from the browser.</span></a>
 
