@@ -12,7 +12,7 @@
         <meta name="author" content="jvde.github@gmail.com">
       
       
-        <link rel="canonical" href="https://aiscatcher.org/docs/configuration/output/PSQL/">
+        <link rel="canonical" href="https://jvde-github.github.io/AIS-catcher-docs/configuration/output/PSQL/">
       
       
         <link rel="prev" href="../NMEA2000/">
@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../../styles/custom.css?v=20261201174722">
+    <link rel="stylesheet" href="../../../styles/custom.css?v=20261201221751">
   
-    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261201174722">
+    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261201221751">
   
-    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261201174722">
+    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261201221751">
   
 
   </head>
@@ -3981,7 +3981,7 @@ AIS-catcher<span class="w"> </span>-D<span class="w"> </span>csv:/var/log/ais/
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Schema change</p>
-<p>The schema was reorganised and the old per-message-type tables (<code>ais_vessel_pos</code>, <code>ais_basestation</code>, <code>ais_sar_position</code>, <code>ais_aton</code>, <code>ais_vessel_static</code>, <code>ais_vessel</code>, <code>ais_property</code>, <code>ais_keys</code>) were replaced. The settings that selected them (<code>v</code>, <code>msgs</code>, <code>vp</code>, <code>vs</code>, <code>bs</code>, <code>sar</code>, <code>aton</code>) were removed and now produce an error naming their replacement. Run the new <code>create_pg.sql</code> to migrate; it drops the old tables for you.</p>
+<p>The schema was reorganised and the old per-message-type tables (<code>ais_vessel_pos</code>, <code>ais_basestation</code>, <code>ais_sar_position</code>, <code>ais_aton</code>, <code>ais_vessel_static</code>, <code>ais_vessel</code>, <code>ais_property</code>, <code>ais_keys</code>) were replaced. The settings that selected them (<code>v</code>, <code>msgs</code>, <code>vp</code>, <code>vs</code>, <code>bs</code>, <code>sar</code>, <code>aton</code>) were removed and now produce an error naming their replacement. Running the new <code>create_pg.sql</code> does not carry your data over: it drops the old tables <strong>and</strong> the current ones, and creates empty tables. Run it on a new database, or only after you have saved what you want to keep.</p>
 </div>
 <h2 id="setting-up">Setting up<a class="headerlink" href="#setting-up" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">PostgreSQL</label><label for="__tabbed_1_2">SQLite</label><label for="__tabbed_1_3">CSV</label></div>

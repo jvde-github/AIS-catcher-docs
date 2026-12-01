@@ -12,7 +12,7 @@
         <meta name="author" content="jvde.github@gmail.com">
       
       
-        <link rel="canonical" href="https://aiscatcher.org/docs/installation/ubuntu-debian/">
+        <link rel="canonical" href="https://jvde-github.github.io/AIS-catcher-docs/installation/ubuntu-debian/">
       
       
         <link rel="prev" href="../overview/">
@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201221752">
   
 
   </head>
@@ -4029,7 +4029,7 @@
 <h3 id="manual-mode">Manual mode<a class="headerlink" href="#manual-mode" title="Permanent link">&para;</a></h3>
 <div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p"</span>
 </code></pre></div>
-<p>The service then runs the settings in <code>/etc/AIS-catcher</code>. See <a href="../../usage/service/">Running as a Service</a>.</p>
+<p>The service uses the settings in <code>/etc/AIS-catcher</code>. On a new installation it is not started yet: <code>sudo systemctl enable --now ais-catcher.service</code> starts it now and at every boot. See <a href="../../usage/service/">Running as a Service</a>.</p>
 <h3 id="pre-built-or-from-source">Pre-built or from source<a class="headerlink" href="#pre-built-or-from-source" title="Permanent link">&para;</a></h3>
 <p>The <code>-p</code> option installs a pre-built package: a <code>.deb</code> on Debian, Ubuntu and Raspberry Pi OS, or an <code>.rpm</code> on Fedora 43 and 44 (<code>x86_64</code> and <code>aarch64</code>). Leave out <code>-p</code> to build AIS-catcher from source instead, for example in managed mode:</p>
 <div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -M"</span>
@@ -4051,6 +4051,7 @@
 <li>a stopped service stopped, and a service that does not start at boot that way.</li>
 </ul>
 <p>If the script cannot tell which mode the service uses, it stops and changes nothing.</p>
+<p>To see what is installed, <code>AIS-catcher -h 2&gt;&amp;1 | head -n 1</code> shows the version and <code>systemctl cat ais-catcher | grep ExecStart</code> how the service starts it: with <code>-E</code> it is managed mode.</p>
 <div class="admonition warning">
 <p class="admonition-title">Do not leave out <code>--update</code></p>
 <p>Without it, the script sets up the mode and kind of installation its options ask for. Without <code>-M</code>, that is manual mode, also on a managed station. Without <code>-p</code>, it builds from source.</p>

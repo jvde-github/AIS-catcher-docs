@@ -12,7 +12,7 @@
         <meta name="author" content="jvde.github@gmail.com">
       
       
-        <link rel="canonical" href="https://aiscatcher.org/docs/installation/macos/">
+        <link rel="canonical" href="https://jvde-github.github.io/AIS-catcher-docs/installation/macos/">
       
       
         <link rel="prev" href="../windows/">
@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201221752">
   
 
   </head>
@@ -4346,11 +4346,9 @@ sudo<span class="w"> </span>make<span class="w"> </span>install
 <span class="w">    </span><span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
 <span class="w">    </span><span class="nt">&lt;array&gt;</span>
 <span class="w">        </span><span class="nt">&lt;string&gt;</span>/usr/local/bin/AIS-catcher<span class="nt">&lt;/string&gt;</span>
-<span class="w">        </span><span class="nt">&lt;string&gt;</span>-v<span class="nt">&lt;/string&gt;</span>
-<span class="w">        </span><span class="cm">&lt;!-- Add additional parameters as separate strings, for example: --&gt;</span>
-<span class="w">        </span><span class="cm">&lt;!-- &lt;string&gt;-u&lt;/string&gt; --&gt;</span>
-<span class="w">        </span><span class="cm">&lt;!-- &lt;string&gt;5.9.207.224&lt;/string&gt; --&gt;</span>
-<span class="w">        </span><span class="cm">&lt;!-- &lt;string&gt;2947&lt;/string&gt; --&gt;</span>
+<span class="w">        </span><span class="nt">&lt;string&gt;</span>-E<span class="nt">&lt;/string&gt;</span>
+<span class="w">        </span><span class="nt">&lt;string&gt;</span>/Users/YOUR_USERNAME/aiscatcher.json<span class="nt">&lt;/string&gt;</span>
+<span class="w">        </span><span class="nt">&lt;string&gt;</span>127.0.0.1:8118<span class="nt">&lt;/string&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/array&gt;</span>
 <span class="w">    </span><span class="nt">&lt;key&gt;</span>RunAtLoad<span class="nt">&lt;/key&gt;</span>
 <span class="w">    </span><span class="nt">&lt;true/&gt;</span>
@@ -4367,6 +4365,7 @@ sudo<span class="w"> </span>make<span class="w"> </span>install
 <p><strong>Important Notes:</strong>
 - Replace <code>/usr/local/bin/AIS-catcher</code> with the path from step 1 if different (e.g., <code>/opt/homebrew/bin/AIS-catcher</code> for Apple Silicon)
 - Replace <code>YOUR_USERNAME</code> with your actual macOS username
+- This starts <a href="#managed-mode">managed mode</a> with the settings file from above. For manual mode, put your own options in place of those three strings
 - Each command-line argument must be in its own <code>&lt;string&gt;</code> tag (e.g., <code>-u</code>, <code>5.9.207.224</code>, and <code>2947</code> as three separate strings)
 - Logs are stored in your home directory to persist across reboots (unlike <code>/tmp</code> which is cleared on restart)</p>
 </blockquote>
@@ -4398,6 +4397,10 @@ git<span class="w"> </span>pull
 cmake<span class="w"> </span>..
 make
 sudo<span class="w"> </span>make<span class="w"> </span>install
+</code></pre></div>
+<p>If AIS-catcher <a href="#start-at-login">starts at login</a>, restart it to run the new version:</p>
+<div class="language-bash highlight"><pre><span></span><code>launchctl<span class="w"> </span>stop<span class="w"> </span>com.aiscatcher
+launchctl<span class="w"> </span>start<span class="w"> </span>com.aiscatcher
 </code></pre></div>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <h3 id="command-not-found">Command Not Found<a class="headerlink" href="#command-not-found" title="Permanent link">&para;</a></h3>

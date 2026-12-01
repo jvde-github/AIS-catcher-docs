@@ -12,7 +12,7 @@
         <meta name="author" content="jvde.github@gmail.com">
       
       
-        <link rel="canonical" href="https://aiscatcher.org/docs/installation/docker/">
+        <link rel="canonical" href="https://jvde-github.github.io/AIS-catcher-docs/installation/docker/">
       
       
         <link rel="prev" href="../macos/">
@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201221752">
   
 
   </head>
@@ -3867,6 +3867,10 @@
 <li>To open the dashboard from another computer, replace <code>127.0.0.1</code> with <code>0.0.0.0</code>. It then asks for a password.</li>
 </ul>
 <p>Then open the dashboard in your browser, as in the <a href="../../getting-started/overview/#open-the-dashboard">Quick Start</a>.</p>
+<p>That command stops when you close the terminal. To keep AIS-catcher running in the background, also after a restart of the computer, give the container a name and let Docker restart it:</p>
+<div class="language-console highlight"><pre><span></span><code><span class="go">docker run -d --name ais-catcher --restart unless-stopped --network=host --device-cgroup-rule='c 189:* rmw' -v /dev/bus/usb:/dev/bus/usb -v ais-config:/config ghcr.io/jvde-github/ais-catcher:edge -E /config/config.json 127.0.0.1:8118</span>
+</code></pre></div>
+<p><code>docker logs ais-catcher</code> shows what it prints.</p>
 <h2 id="manual-mode">Manual mode<a class="headerlink" href="#manual-mode" title="Permanent link">&para;</a></h2>
 <p>Run the container with your AIS-catcher options at the end:</p>
 <div class="language-console highlight"><pre><span></span><code><span class="go">docker run --rm -it --pull always --device /dev/bus/usb ghcr.io/jvde-github/ais-catcher:latest &lt;options&gt;</span>
@@ -3877,9 +3881,13 @@
 <p>To feed aggregators, <a href="https://github.com/sdr-enthusiasts/docker-shipfeeder">docker-shipfeeder</a> from the sdr-enthusiasts community runs AIS-catcher in manual mode, with its own documentation and support.</p>
 </div>
 <h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h2>
-<p>Pull the image again:</p>
+<p>Pull the image again, <code>edge</code> or <code>latest</code>, whichever you run:</p>
 <div class="language-console highlight"><pre><span></span><code><span class="go">docker pull ghcr.io/jvde-github/ais-catcher:edge</span>
 </code></pre></div>
+<p>A running container keeps the old image, so start a new one. Stop the container, with Ctrl-C in its terminal, and run the same <code>docker run</code> command again. For the container that runs in the background:</p>
+<div class="language-console highlight"><pre><span></span><code><span class="go">docker rm -f ais-catcher</span>
+</code></pre></div>
+<p>and then its <code>docker run -d</code> command again. In managed mode the settings are in the <code>ais-config</code> volume, which a new container takes over.</p>
 
 
 

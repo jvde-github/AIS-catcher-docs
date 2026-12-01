@@ -12,7 +12,7 @@
         <meta name="author" content="jvde.github@gmail.com">
       
       
-        <link rel="canonical" href="https://aiscatcher.org/docs/installation/windows/">
+        <link rel="canonical" href="https://jvde-github.github.io/AIS-catcher-docs/installation/windows/">
       
       
         <link rel="prev" href="../ubuntu-debian/">
@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201221752">
   
 
   </head>
@@ -1653,6 +1653,17 @@
     <span class="md-ellipsis">
       
         Manual mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
       
     </span>
   </a>
@@ -3793,6 +3804,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#downloads" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3855,6 +3877,8 @@
 
 <h1 id="windows">Windows<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h1>
 <p>AIS-catcher for Windows is a ZIP file: download it from the <a href="#downloads">downloads</a> below and unzip it to a folder. Take the <strong>Edge</strong> build.</p>
+<p class="ais-notice"><strong>Already installed?</strong> Go to <a href="#updating">Updating</a>.</p>
+
 <h2 id="managed-mode">Managed mode<a class="headerlink" href="#managed-mode" title="Permanent link">&para;</a></h2>
 <ol>
 <li>With an RTL-SDR, use <a href="https://www.rtl-sdr.com/tag/zadig/">Zadig</a> to give it the WinUSB driver, once per dongle.</li>
@@ -3867,6 +3891,14 @@
 <p class="admonition-title">Does not start?</p>
 <p>Install the Microsoft <a href="https://docs.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170">Visual C++ runtime</a>. It is usually already there.</p>
 </div>
+<h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Close AIS-catcher: close its window.</li>
+<li>If you put your own options in <code>start.bat</code>, copy that file somewhere else first. The ZIP has a <code>start.bat</code> of its own and would replace yours.</li>
+<li>Download the <strong>Edge</strong> ZIP from the <a href="#downloads">downloads</a> below and unzip it into the same folder, replacing the files there.</li>
+<li>Start AIS-catcher again, and put your <code>start.bat</code> back if you kept one.</li>
+</ol>
+<p>In managed mode your settings are in <code>config.json</code> in that folder. The ZIP has no such file, so they stay.</p>
 <h2 id="downloads">Downloads<a class="headerlink" href="#downloads" title="Permanent link">&para;</a></h2>
 <p>The AIS-catcher executables are built with the latest Windows MSVC compiler. Please update your <a href="https://docs.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170">libraries</a> before starting the executables below. Issues have been reported on Windows 10.</p>
 <table>

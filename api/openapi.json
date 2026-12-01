@@ -5,6 +5,11 @@
   "version": "v0.71",
   "description": "Vessels, places and events as this station hears them. Positions are what ships broadcast; not for navigation.\n\nEvery list answers {\"data\": [...], \"meta\": {...}}: meta.next is the request for the next page, null on the last. A list that changes over time also gives meta.poll, the request for what came after, to send again later. A cursor is opaque: send it back as it came. A cursor that points at what is no longer kept is answered 410: start again without it. Times are UTC, and units are in the field names. A field that is not known is null. Errors are problem details (RFC 9457). A server with keys takes them as Authorization: Bearer."
  },
+ "servers": [
+  {
+   "url": "/api/v1"
+  }
+ ],
  "tags": [
   {
    "name": "Vessels",
@@ -28,7 +33,7 @@
   },
   {
    "name": "System",
-   "description": "The installation, its receivers, outputs, log and health; the system service, behind the system scope"
+   "description": "The installation, its receivers, outputs and log; the system service, behind the system scope"
   },
   {
    "name": "API",
@@ -42,7 +47,7 @@
   {}
  ],
  "paths": {
-  "/api/v1": {
+  "/": {
    "get": {
     "operationId": "getIndex",
     "tags": [
@@ -73,7 +78,7 @@
     }
    }
   },
-  "/api/v1/stations": {
+  "/stations": {
    "get": {
     "operationId": "listStations",
     "tags": [
@@ -104,7 +109,7 @@
     }
    }
   },
-  "/api/v1/stations/{id}": {
+  "/stations/{id}": {
    "get": {
     "operationId": "getStation",
     "tags": [
@@ -148,7 +153,7 @@
     }
    }
   },
-  "/api/v1/stations/{id}/statistics": {
+  "/stations/{id}/statistics": {
    "get": {
     "operationId": "getStationStatistics",
     "tags": [
@@ -206,7 +211,7 @@
     }
    }
   },
-  "/api/v1/statistics": {
+  "/statistics": {
    "get": {
     "operationId": "getStatistics",
     "tags": [
@@ -253,7 +258,74 @@
     }
    }
   },
-  "/api/v1/vessels": {
+  "/health": {
+   "get": {
+    "operationId": "getHealth",
+    "tags": [
+     "Stations"
+    ],
+    "summary": "ok, degraded or down for AIS and for the GPS, station by station, with the issues behind it. 503 when nothing receives at all.",
+    "parameters": [
+     {
+      "name": "strict",
+      "in": "query",
+      "required": false,
+      "description": "Given: 503 as well when any station is down",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "view",
+      "in": "query",
+      "required": false,
+      "description": "brief: the statuses and the issues alone, without the stations and the list of outputs",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "brief",
+        "full"
+       ],
+       "default": "full"
+      }
+     },
+     {
+      "name": "station",
+      "in": "query",
+      "required": false,
+      "description": "Of this station alone",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 2147483647
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "A problem (RFC 9457)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/vessels": {
    "get": {
     "operationId": "listVessels",
     "tags": [
@@ -265,7 +337,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -360,7 +432,7 @@
       "name": "mmsi",
       "in": "query",
       "required": false,
-      "description": "Only these vessels",
+      "description": "Only these vessels, however long ago they were heard",
       "style": "form",
       "explode": false,
       "schema": {
@@ -559,7 +631,7 @@
     }
    }
   },
-  "/api/v1/vessels/{mmsi}": {
+  "/vessels/{mmsi}": {
    "get": {
     "operationId": "getVessel",
     "tags": [
@@ -603,7 +675,7 @@
     }
    }
   },
-  "/api/v1/vessels/{mmsi}/track": {
+  "/vessels/{mmsi}/track": {
    "get": {
     "operationId": "getVesselTrack",
     "tags": [
@@ -697,7 +769,7 @@
     }
    }
   },
-  "/api/v1/vessels/{mmsi}/visits": {
+  "/vessels/{mmsi}/visits": {
    "get": {
     "operationId": "listVesselVisits",
     "tags": [
@@ -741,7 +813,7 @@
     }
    }
   },
-  "/api/v1/places": {
+  "/places": {
    "get": {
     "operationId": "listPlaces",
     "tags": [
@@ -753,7 +825,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -825,7 +897,7 @@
     }
    }
   },
-  "/api/v1/places/{uuid}": {
+  "/places/{uuid}": {
    "get": {
     "operationId": "getPlace",
     "tags": [
@@ -867,7 +939,7 @@
     }
    }
   },
-  "/api/v1/places/{uuid}/vessels": {
+  "/places/{uuid}/vessels": {
    "get": {
     "operationId": "listPlaceVessels",
     "tags": [
@@ -888,7 +960,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -930,7 +1002,7 @@
     }
    }
   },
-  "/api/v1/places/{uuid}/visits": {
+  "/places/{uuid}/visits": {
    "get": {
     "operationId": "listPlaceVisits",
     "tags": [
@@ -963,7 +1035,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1005,7 +1077,7 @@
     }
    }
   },
-  "/api/v1/events": {
+  "/events": {
    "get": {
     "operationId": "listEvents",
     "tags": [
@@ -1017,7 +1089,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1059,7 +1131,7 @@
     }
    }
   },
-  "/api/v1/aircraft": {
+  "/aircraft": {
    "get": {
     "operationId": "listAircraft",
     "tags": [
@@ -1071,7 +1143,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1113,7 +1185,7 @@
     }
    }
   },
-  "/api/v1/aircraft/{icao}": {
+  "/aircraft/{icao}": {
    "get": {
     "operationId": "getAircraft",
     "tags": [
@@ -1156,7 +1228,7 @@
     }
    }
   },
-  "/api/v1/openapi.json": {
+  "/openapi.json": {
    "get": {
     "operationId": "getOpenAPI",
     "tags": [
@@ -1187,7 +1259,7 @@
     }
    }
   },
-  "/api/v1/system": {
+  "/system": {
    "get": {
     "operationId": "getSystem",
     "tags": [
@@ -1218,7 +1290,7 @@
     }
    }
   },
-  "/api/v1/system/receivers": {
+  "/system/receivers": {
    "get": {
     "operationId": "listReceivers",
     "tags": [
@@ -1249,7 +1321,7 @@
     }
    }
   },
-  "/api/v1/system/outputs": {
+  "/system/outputs": {
    "get": {
     "operationId": "listOutputs",
     "tags": [
@@ -1280,7 +1352,7 @@
     }
    }
   },
-  "/api/v1/system/log": {
+  "/system/log": {
    "get": {
     "operationId": "listLog",
     "tags": [
@@ -1292,7 +1364,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1334,7 +1406,7 @@
     }
    }
   },
-  "/api/v1/system/events": {
+  "/system/events": {
    "get": {
     "operationId": "listSystemEvents",
     "tags": [
@@ -1346,7 +1418,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1371,37 +1443,6 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/EventList"
-        }
-       }
-      }
-     },
-     "default": {
-      "description": "A problem (RFC 9457)",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/Problem"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/api/v1/health": {
-   "get": {
-    "operationId": "getHealth",
-    "tags": [
-     "System"
-    ],
-    "summary": "pass, warn or fail; 503 on fail.",
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/health+json": {
-        "schema": {
-         "$ref": "#/components/schemas/Health"
         }
        }
       }
@@ -2995,22 +3036,47 @@
       "const": "Feature"
      },
      "geometry": {
-      "type": "object",
-      "properties": {
-       "type": {
-        "const": "LineString"
-       },
-       "coordinates": {
-        "type": "array",
-        "items": {
-         "type": "array",
-         "items": {
-          "type": "number"
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "const": "LineString"
          },
-         "description": "lon, lat"
+         "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "description": "lon, lat"
+          }
+         }
         }
+       },
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "const": "Point"
+         },
+         "coordinates": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "description": "lon, lat"
+         }
+        },
+        "description": "A track of one fix"
+       },
+       {
+        "type": "null",
+        "description": "A track without fixes"
        }
-      }
+      ]
      },
      "properties": {
       "type": "object",
@@ -3240,9 +3306,11 @@
        "station_quiet",
        "station_heard",
        "propagation",
-       "backup_failed"
+       "backup_failed",
+       "health_issue",
+       "health_cleared"
       ],
-      "description": "system: what happened to the installation. station_quiet: a station heard nothing for 15 minutes while its receivers stream; station_heard: it hears again; propagation: a station hears exceptionally far today, once a day"
+      "description": "system: what happened to the installation. health_issue: something /api/v1/health counts against a station began, health_cleared: it is over. station_quiet: a station heard nothing for 15 minutes while its receivers stream; station_heard: it hears again; propagation: a station hears exceptionally far today, once a day"
      },
      "receiver": {
       "type": "integer",
@@ -3441,9 +3509,26 @@
       "type": "integer",
       "description": "Memory in use"
      },
+     "cpu_percent": {
+      "type": "number",
+      "description": "The program's CPU use in percent of one core, since the reading before (at most every 30 s)"
+     },
      "received_bytes": {
       "type": "integer",
       "description": "Bytes from every input"
+     },
+     "wifi": {
+      "type": "object",
+      "description": "The signal of the link the default route goes over, when that is Wi-Fi; read every 30 s, Linux only",
+      "properties": {
+       "signal_dbm": {
+        "type": "integer"
+       },
+       "quality": {
+        "type": "integer",
+        "description": "Link quality in percent"
+       }
+      }
      },
      "engine": {
       "type": "object",
@@ -3523,7 +3608,7 @@
        "null"
       ],
       "format": "date-time",
-      "description": "When its station last heard a vessel"
+      "description": "When this input last decoded a message"
      },
      "last_heard_age_s": {
       "type": [
@@ -3574,41 +3659,517 @@
    "Health": {
     "type": "object",
     "required": [
-     "status",
-     "checks"
+     "version",
+     "time",
+     "ais",
+     "gps",
+     "outputs",
+     "issues"
     ],
     "properties": {
-     "status": {
-      "enum": [
-       "pass",
-       "warn",
-       "fail"
-      ],
-      "description": "fail when the engine does not run or a receiver lost its device, warn when a station heard nothing for 15 minutes"
+     "version": {
+      "type": "integer"
      },
-     "checks": {
+     "time": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "uptime_s": {
+      "type": "integer"
+     },
+     "ais": {
+      "enum": [
+       "ok",
+       "degraded",
+       "down"
+      ],
+      "description": "The worst of the stations. down only when something stopped working: every receiver of a station lost or not streaming, or the engine stopped; little traffic, a quiet station, noise or clipping degrade"
+     },
+     "gps": {
+      "enum": [
+       "ok",
+       "degraded",
+       "down",
+       null
+      ],
+      "description": "The worst of the stations with a GPS, null without one. down: the GPS went silent"
+     },
+     "stations": {
       "type": "object",
-      "description": "engine, and receiver:<n> for each receiver",
+      "description": "By station number; left out of a brief answer",
       "additionalProperties": {
-       "type": "array",
-       "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "ais": {
+         "type": "object",
+         "properties": {
+          "status": {
+           "enum": [
+            "ok",
+            "degraded",
+            "down"
+           ]
+          },
+          "last_msg_age_s": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "msgs_1m": {
+           "type": "integer",
+           "description": "Messages in the last whole minute; ch_a_1m and ch_b_1m by channel"
+          },
+          "ch_a_1m": {
+           "type": "integer"
+          },
+          "ch_b_1m": {
+           "type": "integer"
+          },
+          "checks": {
+           "type": "object",
+           "description": "What was judged, each ok, degraded, down, learning (no baseline yet) or unknown (not measured). input: the receivers stream; reception: messages arrive; rate: the last hour against the same hour on three or more earlier days; channels: A against B over a quarter of an hour; gain: the noise floor within 6 dB of the week's median and under 1% of samples clipping; frequency: the offset within 3 ppm",
+           "properties": {
+            "input": {
+             "enum": [
+              "ok",
+              "degraded",
+              "down",
+              "unknown"
+             ]
+            },
+            "reception": {
+             "enum": [
+              "ok",
+              "degraded",
+              "unknown"
+             ]
+            },
+            "rate": {
+             "enum": [
+              "ok",
+              "degraded",
+              "learning"
+             ]
+            },
+            "channels": {
+             "enum": [
+              "ok",
+              "degraded",
+              "unknown"
+             ]
+            },
+            "gain": {
+             "enum": [
+              "ok",
+              "degraded",
+              "learning",
+              "unknown"
+             ]
+            },
+            "frequency": {
+             "enum": [
+              "ok",
+              "degraded",
+              "unknown"
+             ]
+            }
+           }
+          },
+          "rf": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "description": "What the receiver reports of the band, null when it reports nothing",
+           "properties": {
+            "noise": {
+             "type": "number"
+            },
+            "noise_unit": {
+             "type": "string"
+            },
+            "noise_delta_db": {
+             "type": [
+              "number",
+              "null"
+             ],
+             "description": "Against the week's median"
+            },
+            "clip_pct": {
+             "type": "number"
+            },
+            "freq_offset_ppm": {
+             "type": "number",
+             "description": "The median over the last hour of each minute's mean offset"
+            }
+           }
+          },
+          "receivers": {
+           "type": "object",
+           "description": "By receiver number",
+           "additionalProperties": {
+            "type": "object",
+            "properties": {
+             "label": {
+              "type": "string"
+             },
+             "status": {
+              "enum": [
+               "ok",
+               "degraded",
+               "down"
+              ]
+             },
+             "input": {
+              "enum": [
+               "starting",
+               "streaming",
+               "lost"
+              ]
+             },
+             "last_msg_age_s": {
+              "type": [
+               "integer",
+               "null"
+              ],
+              "description": "null for an input that passed on no AIS message, as one that carries a GPS"
+             },
+             "msgs_1m": {
+              "type": "integer"
+             },
+             "bytes": {
+              "type": "integer",
+              "description": "Everything it took in since the start"
+             },
+             "carries": {
+              "enum": [
+               "ais",
+               "adsb",
+               "other"
+              ],
+              "description": "What its messages are. adsb: aircraft, from a BaseStation, Beast or raw 1090 feed; other: it streams text and never passed on an AIS message, as a GPS. Only ais counts as a receiver of the station; msgs_1m is of whatever it carries"
+             }
+            }
+           }
+          }
+         }
+        },
+        "gps": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "status": {
+           "enum": [
+            "ok",
+            "degraded",
+            "down"
+           ]
+          },
+          "fix": {
+           "enum": [
+            "3d",
+            "2d",
+            "none",
+            "unknown"
+           ]
+          },
+          "last_fix_age_s": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "last_data_age_s": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "sats": {
+           "type": "integer",
+           "description": "Satellites used"
+          },
+          "hdop": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "jamming": {
+           "enum": [
+            "none",
+            "suspected",
+            "unknown"
+           ]
+          },
+          "spoofing": {
+           "enum": [
+            "none",
+            "suspected",
+            "unknown"
+           ]
+          },
+          "pos_ok": {
+           "type": [
+            "boolean",
+            "null"
+           ],
+           "description": "The fix lies within 50 m of where the station is; the position itself is never told"
+          },
+          "pos_ref": {
+           "enum": [
+            "configured",
+            "learned",
+            "unknown"
+           ]
+          },
+          "checks": {
+           "type": "object",
+           "description": "What was judged, each ok, degraded, down, learning (not long enough yet) or unknown (cannot be told). data: the GPS reports; fix: 3D; jamming: no drop across the satellites; position: the fix within 50 m of its reference",
+           "properties": {
+            "data": {
+             "enum": [
+              "ok",
+              "down"
+             ]
+            },
+            "fix": {
+             "enum": [
+              "ok",
+              "degraded",
+              "unknown"
+             ]
+            },
+            "jamming": {
+             "enum": [
+              "ok",
+              "degraded",
+              "learning",
+              "unknown"
+             ]
+            },
+            "position": {
+             "enum": [
+              "ok",
+              "degraded",
+              "learning",
+              "unknown"
+             ]
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "outputs": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "What leaves the installation, which is no station's: its outputs, and after them its servers. A server tells of itself, and of the other servers only where it offers the system service. They never change the HTTP status",
+      "properties": {
+       "status": {
+        "enum": [
+         "ok",
+         "degraded",
+         "down"
+        ],
+        "description": "down when none of the outputs that dial out is connected"
+       },
+       "checks": {
         "type": "object",
+        "description": "Each ok, degraded, down or unknown (nothing to judge it by). connected: those that dial out; sending: something went out in the last quarter of an hour while messages came in; dropped and reconnects: not time and again; feed: the community feed; services: every server listens on its port",
         "properties": {
-         "status": {
+         "connected": {
           "enum": [
-           "pass",
-           "warn",
-           "fail"
+           "ok",
+           "degraded",
+           "down",
+           "unknown"
           ]
          },
-         "componentId": {
-          "type": "string",
-          "description": "The receiver's station"
+         "sending": {
+          "enum": [
+           "ok",
+           "degraded",
+           "unknown"
+          ]
          },
-         "output": {
-          "type": "string",
-          "description": "What is wrong"
+         "dropped": {
+          "enum": [
+           "ok",
+           "degraded",
+           "unknown"
+          ]
+         },
+         "reconnects": {
+          "enum": [
+           "ok",
+           "degraded",
+           "unknown"
+          ]
+         },
+         "feed": {
+          "enum": [
+           "ok",
+           "degraded",
+           "down",
+           "unknown"
+          ]
+         },
+         "services": {
+          "enum": [
+           "ok",
+           "degraded",
+           "unknown"
+          ]
          }
+        }
+       },
+       "items": {
+        "type": "object",
+        "description": "By number: the outputs first, then the servers",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "kind": {
+           "enum": [
+            "sender",
+            "connection",
+            "listener",
+            "service"
+           ],
+           "description": "sender: it sends without a connection of its own, as UDP or HTTP; connection: it dials out and holds a connection; listener: it listens for clients; service: a server of the installation"
+          },
+          "type": {
+           "type": "string",
+           "description": "The type of output, or Service for a server"
+          },
+          "label": {
+           "type": "string",
+           "description": "An output's description, or its type and number, never where it sends; a server's port"
+          },
+          "status": {
+           "enum": [
+            "ok",
+            "degraded",
+            "down"
+           ]
+          },
+          "state": {
+           "enum": [
+            "connected",
+            "disconnected",
+            "listening",
+            "closed",
+            "sending",
+            "idle"
+           ],
+           "description": "connected or disconnected for an output that dials out; listening for a listener and for a server, closed for a server that could not open its port; sending or idle for one that holds no connection, as UDP or HTTP"
+          },
+          "bytes_out": {
+           "type": "integer"
+          },
+          "dropped": {
+           "type": "integer"
+          },
+          "messages": {
+           "type": "integer",
+           "description": "Of an output: the messages sent"
+          },
+          "reconnects": {
+           "type": "integer",
+           "description": "Of an output that dials out"
+          },
+          "clients": {
+           "type": "integer",
+           "description": "Of a server and of a listener: connected now"
+          },
+          "offers": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Of a server: ui, api, mcp, system, geojson, kml, metrics"
+          }
+         }
+        }
+       }
+      }
+     },
+     "issues": {
+      "type": "array",
+      "description": "What holds now, each behind a status that is not ok",
+      "items": {
+       "type": "object",
+       "properties": {
+        "level": {
+         "enum": [
+          "degraded",
+          "down"
+         ]
+        },
+        "type": {
+         "enum": [
+          "ais",
+          "gps",
+          "output"
+         ]
+        },
+        "station": {
+         "type": "string"
+        },
+        "receiver": {
+         "type": "string"
+        },
+        "output": {
+         "type": "string"
+        },
+        "code": {
+         "enum": [
+          "engine_stopped",
+          "input_lost",
+          "input_not_streaming",
+          "no_messages",
+          "rate_low",
+          "channel_a_low",
+          "channel_b_low",
+          "rf_noise_high",
+          "rf_noise_low",
+          "rf_clipping",
+          "freq_offset",
+          "no_data",
+          "no_fix",
+          "fix_2d",
+          "jamming_suspected",
+          "spoofing_suspected",
+          "not_connected",
+          "not_sending",
+          "dropping",
+          "reconnecting",
+          "not_listening"
+         ]
+        },
+        "since": {
+         "type": "string",
+         "format": "date-time"
+        },
+        "value": {
+         "type": "number"
+        },
+        "unit": {
+         "type": "string"
+        },
+        "method": {
+         "type": "string"
         }
        }
       }

@@ -12,7 +12,7 @@
         <meta name="author" content="jvde.github@gmail.com">
       
       
-        <link rel="canonical" href="https://aiscatcher.org/docs/usage/json-configuration/">
+        <link rel="canonical" href="https://jvde-github.github.io/AIS-catcher-docs/usage/json-configuration/">
       
       
         <link rel="prev" href="../cli/">
@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201221752">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201174722">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201221752">
   
 
   </head>
@@ -4184,7 +4184,7 @@ Receiver 3: station 0 "Pier", no position
 <span class="w">    </span><span class="nt">"tracking"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/var/lib/ais-catcher/tracking.bin"</span><span class="p">,</span><span class="w"> </span><span class="nt">"backup"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"services"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">8110</span><span class="p">,</span><span class="w"> </span><span class="nt">"api"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
-<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">8111</span><span class="p">,</span><span class="w"> </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ui"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"api"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">8111</span><span class="p">,</span><span class="w"> </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ui"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"api"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"public"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">          </span><span class="nt">"view"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"hidden_buckets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"bm"</span><span class="p">,</span><span class="w"> </span><span class="s2">"bs"</span><span class="p">],</span><span class="w"> </span><span class="nt">"seen"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="nt">"track_time"</span><span class="p">:</span><span class="w"> </span><span class="mi">3600</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">8112</span><span class="p">,</span><span class="w"> </span><span class="nt">"tracking"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"allow_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1,2,3"</span><span class="p">,</span><span class="w"> </span><span class="nt">"history"</span><span class="p">:</span><span class="w"> </span><span class="mi">3600</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span>
@@ -4326,7 +4326,22 @@ Receiver 3: station 0 "Pier", no position
 <tr>
 <td><code>limited</code></td>
 <td>boolean</td>
-<td>The short form for whoever asks: lists of 25 rows at most, vessel rows without the station, one vessel in full without its stations, and 25 data calls an hour from one address. Off unless set</td>
+<td>The short form for whoever asks: lists of 100 rows a call, vessel rows without the station, one vessel in full without its stations, and 25 data calls an hour from one address. Off unless set</td>
+</tr>
+<tr>
+<td><code>area_only</code></td>
+<td>boolean</td>
+<td>Of the API only the vessels within a bounding box (<code>bbox=west,south,east,north</code>, at most 4 degrees a side), up to 100 vessels by MMSI (<code>mmsi=a,b,c</code>) and one vessel in full, at most 300 rows a page: the public form of a server with many ships. Off unless set</td>
+</tr>
+<tr>
+<td><code>public_url</code></td>
+<td>string</td>
+<td>Where clients reach this server, as a reverse proxy presents it, such as <code>https://api.example.org/v1</code>: what the API's links and its OpenAPI document say in place of <code>/api/v1</code></td>
+</tr>
+<tr>
+<td><code>api_v0</code></td>
+<td>boolean</td>
+<td>A server with the map also answers the ship list and statistics as v0.70 did, for scripts: <code>/ships.json</code>, <code>/stat.json</code>, <code>/api/ships.json</code> and <code>/api/ships_full.json</code>. On for <code>-N</code> and a <code>server</code> section, off for an entry of <code>services</code> unless set; <code>limited</code> does not cap them</td>
 </tr>
 <tr>
 <td><code>tracking</code></td>
@@ -4336,7 +4351,7 @@ Receiver 3: station 0 "Pier", no position
 <tr>
 <td><code>keys</code></td>
 <td>array</td>
-<td>The keys the server accepts, each <code>{ "name", "sha256", "scopes" }</code>: see <a href="../../api/overview/#keys">Keys</a></td>
+<td>The keys the server accepts, each <code>{ "name", "sha256", "scopes" }</code>, with <code>calls_hour</code> for the data calls a key may make an hour: see <a href="../../api/overview/#keys">Keys</a></td>
 </tr>
 <tr>
 <td><code>public</code></td>

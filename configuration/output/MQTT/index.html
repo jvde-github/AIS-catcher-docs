@@ -12,7 +12,7 @@
         <meta name="author" content="jvde.github@gmail.com">
       
       
-        <link rel="canonical" href="https://aiscatcher.org/docs/configuration/output/MQTT/">
+        <link rel="canonical" href="https://jvde-github.github.io/AIS-catcher-docs/configuration/output/MQTT/">
       
       
         <link rel="prev" href="../HTTP/">
@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../../styles/custom.css?v=20261201174722">
+    <link rel="stylesheet" href="../../../styles/custom.css?v=20261201221751">
   
-    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261201174722">
+    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261201221751">
   
-    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261201174722">
+    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261201221751">
   
 
   </head>
@@ -3993,10 +3993,10 @@ AIS-catcher<span class="w"> </span>-Q<span class="w"> </span>mqtt://127.0.0.1:18
 AIS-catcher<span class="w"> </span>-Q<span class="w"> </span>wsmqtt://127.0.0.1:1883
 
 <span class="c1"># With message format and topic</span>
-AIS-catcher<span class="w"> </span>-Q<span class="w"> </span>mqtt://127.0.0.1:1883<span class="w"> </span>admin<span class="w"> </span>msgformat<span class="w"> </span>JSON_FULL<span class="w"> </span>topic<span class="w"> </span>data/ais
+AIS-catcher<span class="w"> </span>-Q<span class="w"> </span>mqtt://127.0.0.1:1883<span class="w"> </span>msgformat<span class="w"> </span>JSON_FULL<span class="w"> </span>topic<span class="w"> </span>data/ais
 
 <span class="c1"># With authentication and client ID</span>
-AIS-catcher<span class="w"> </span>-Q<span class="w"> </span>mqtt://username:password@127.0.0.1:1883<span class="w"> </span>admin<span class="w"> </span>client<span class="w"> </span>aiscatcher
+AIS-catcher<span class="w"> </span>-Q<span class="w"> </span>mqtt://username:password@127.0.0.1:1883<span class="w"> </span>client_id<span class="w"> </span>aiscatcher
 </code></pre></div>
 <h2 id="topic-templates">Topic Templates<a class="headerlink" href="#topic-templates" title="Permanent link">&para;</a></h2>
 <p>AIS-catcher supports template strings for MQTT topics, allowing dynamic topic construction based on AIS message content. This enables more efficient message filtering and targeted subscriptions.</p>
