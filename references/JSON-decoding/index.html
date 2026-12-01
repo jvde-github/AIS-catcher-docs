@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261201222550">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201223424">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201222550">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201223424">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201222550">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201223424">
   
 
   </head>
@@ -7908,7 +7908,7 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 </tbody>
 </table>
 <h4 id="fid-22-23-area-notice-broadcast-msg-8-fid-22-and-addressed-msg-6-fid-23-itu-r-m1371-5-imo-circ289-5">FID = 22 / 23: Area notice — broadcast (msg 8, FID 22) and addressed (msg 6, FID 23) — ITU-R M.1371-5 / IMO Circ.289 §5<a class="headerlink" href="#fid-22-23-area-notice-broadcast-msg-8-fid-22-and-addressed-msg-6-fid-23-itu-r-m1371-5-imo-circ289-5" title="Permanent link">&para;</a></h4>
-<p>Both FIDs share the same layout: a header followed by up to ten sub-areas of 87 bits. Circle, rectangle and sector sub-areas are decoded into <code>area_shapes</code>, text sub-areas are joined into <code>area_notice_name</code>, polyline and polygon sub-areas are skipped.</p>
+<p>Both FIDs share the same layout: a header followed by up to ten sub-areas of 87 bits. A FID 23 that arrives in a msg 8 is decoded the same way. Circle, rectangle and sector sub-areas are decoded into <code>area_shapes</code>, text sub-areas are joined into <code>area_notice_name</code>, polyline and polygon sub-areas are skipped.</p>
 <table>
 <thead>
 <tr>
