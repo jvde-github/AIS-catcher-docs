@@ -577,7 +577,7 @@ Up to four synthetic targets (120 bits each) are decoded and packed into a singl
 
 #### FID = 22 / 23: Area notice — broadcast (msg 8, FID 22) and addressed (msg 6, FID 23) — ITU-R M.1371-5 / IMO Circ.289 §5
 
-Both FIDs share the same layout: a header followed by up to ten sub-areas of 87 bits. Circle, rectangle and sector sub-areas are decoded into `area_shapes`, text sub-areas are joined into `area_notice_name`, polyline and polygon sub-areas are skipped.
+Both FIDs share the same layout: a header followed by up to ten sub-areas of 87 bits. A FID 23 that arrives in a msg 8 is decoded the same way. Circle, rectangle and sector sub-areas are decoded into `area_shapes`, text sub-areas are joined into `area_notice_name`, polyline and polygon sub-areas are skipped.
 
 | Field | Type | Unit | Description |
 |-------|------|------|-------------|
