@@ -58,10 +58,6 @@ For a text file with NMEA input, we can use:
 ```bash
 AIS-catcher -r txt nmea-file
 ```
-Or equivalently for illustration purposes:
-```bash
-AIS-catcher -r -ga FORMAT txt file nmea-file
-```
 
 ## Summary Settings
 

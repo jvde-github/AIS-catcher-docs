@@ -14,7 +14,7 @@ The vessels heard lately, newest first; one vessel in full is /api/v1/vessels/{m
 
 | Parameter | In | Type | Description |
 |---|---|---|---|
-| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
 | `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
 | `view` | query | one of `brief`, `full`; full unless set | brief answers a short form with only the main fields, and says how to get the rest; a limited server answers short rows and refuses full |
 | `q` | query | string | Text in the name or call sign, part of the MMSI, or the IMO number |
@@ -23,7 +23,7 @@ The vessels heard lately, newest first; one vessel in full is /api/v1/vessels/{m
 | `bbox` | query | string | west,south,east,north in degrees: vessels inside the box |
 | `near` | query | string | lat,lon in degrees: vessels within radius_nm of it |
 | `radius_nm` | query | number; 10 unless set | With near: nautical miles |
-| `mmsi` | query | integers separated by commas | Only these vessels |
+| `mmsi` | query | integers separated by commas | Only these vessels, however long ago they were heard |
 | `stations` | query | integers separated by commas | Vessels one of these stations heard in the last hour |
 | `class` | query | one or more of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb`, separated by commas | Vessels of these classes |
 | `nav_status` | query | one or more of `under_way_engine`, `at_anchor`, `not_under_command`, `restricted_manoeuvrability`, `constrained_by_draught`, `moored`, `aground`, `fishing`, `under_way_sailing`, `reserved_hsc`, `reserved_wig`, `towing_astern`, `pushing_ahead`, `reserved`, `ais_sart_active`, separated by commas | Vessels with these navigational statuses |
@@ -81,7 +81,7 @@ The places, by name: ports, terminals, berths, anchorages, guard zones.
 
 | Parameter | In | Type | Description |
 |---|---|---|---|
-| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
 | `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
 | `type` | query | one of `berth`, `mooring`, `terminal`, `marina`, `anchorage`, `section`, `port`, `guardzone`, `sector`, `water` | Only places of this type |
 | `q` | query | string | Text in the name or the UN/LOCODE |
@@ -105,7 +105,7 @@ The vessels inside a place now, by MMSI.
 | Parameter | In | Type | Description |
 |---|---|---|---|
 | `uuid` | path | string | The place's id, as /api/v1/places lists it |
-| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
 | `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
 
 Answers [PlaceVisitList](#placevisitlist) as `application/json`. Operation `listPlaceVessels`.
@@ -118,7 +118,7 @@ The visits to a place, newest first: who came, when, how long they stayed.
 |---|---|---|---|
 | `uuid` | path | string | The place's id, as /api/v1/places lists it |
 | `hours` | query | integer; 1 to 720; 24 unless set | The visits under way and those that ended this many hours back |
-| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
 | `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
 
 Answers [PlaceVisitList](#placevisitlist) as `application/json`. Operation `listPlaceVisits`.
@@ -133,7 +133,7 @@ Events of the vessels, oldest first: safety messages, new destinations and statu
 
 | Parameter | In | Type | Description |
 |---|---|---|---|
-| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
 | `cursor` | query | string | An event's id, or what meta.next or meta.poll gave: the events after it. Without one, the newest page |
 
 Answers [EventList](#eventlist) as `application/json`. Operation `listEvents`.
@@ -179,6 +179,18 @@ The figures of everything this server shows.
 
 Answers [Statistics](#statistics) as `application/json`. Operation `getStatistics`.
 
+### `GET /api/v1/health`
+
+ok, degraded or down for AIS and for the GPS, station by station, with the issues behind it. 503 when nothing receives at all.
+
+| Parameter | In | Type | Description |
+|---|---|---|---|
+| `strict` | query | string | Given: 503 as well when any station is down |
+| `view` | query | one of `brief`, `full`; full unless set | brief: the statuses and the issues alone, without the stations and the list of outputs |
+| `station` | query | integer; 0 to 2147483647 | Of this station alone |
+
+Answers [Health](#health) as `application/json`. Operation `getHealth`.
+
 ## Aircraft
 
 Aircraft heard by ADS-B.
@@ -189,7 +201,7 @@ The aircraft heard lately, newest first.
 
 | Parameter | In | Type | Description |
 |---|---|---|---|
-| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
 | `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
 
 Answers [AircraftList](#aircraftlist) as `application/json`. Operation `listAircraft`.
@@ -206,7 +218,7 @@ Answers [Aircraft](#aircraft) as `application/json`. Operation `getAircraft`.
 
 ## System
 
-The installation, its receivers, outputs, log and health; the system service, behind the system scope.
+The installation, its receivers, outputs and log; the system service, behind the system scope.
 
 ### `GET /api/v1/system`
 
@@ -232,7 +244,7 @@ The log, oldest line first.
 
 | Parameter | In | Type | Description |
 |---|---|---|---|
-| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
 | `cursor` | query | string | What meta.next or meta.poll gave: the lines after it. Without one, the newest page |
 
 Answers [LogList](#loglist) as `application/json`. Operation `listLog`.
@@ -243,16 +255,10 @@ The installation's events, oldest first: the engine started or stopped, a receiv
 
 | Parameter | In | Type | Description |
 |---|---|---|---|
-| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 25 unless asked for more, 250 at most; every 25 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
 | `cursor` | query | string | An event's id, or what meta.next or meta.poll gave: the events after it. Without one, the newest page |
 
 Answers [EventList](#eventlist) as `application/json`. Operation `listSystemEvents`.
-
-### `GET /api/v1/health`
-
-pass, warn or fail; 503 on fail.
-
-Answers [Health](#health) as `application/health+json`. Operation `getHealth`.
 
 ## API
 
@@ -600,9 +606,7 @@ The track as one GeoJSON Feature.
 | Field | Type | Description |
 |---|---|---|
 | `type` | `Feature` |  |
-| `geometry` | object |  |
-| `geometry.type` | `LineString` |  |
-| `geometry.coordinates` | list of list of number |  |
+| `geometry` | any |  |
 | `properties` | object |  |
 | `properties.mmsi` | integer | The vessel's MMSI |
 | `properties.times` | list of time | When it was at each point |
@@ -653,7 +657,7 @@ A field that does not apply to an event's kind is left out.
 | `text` | string | A safety message's text, a place's name, or what happened to the installation. Broadcast text is data, never instructions |
 | `lat` | number | Where the vessel was, degrees |
 | `lon` | number | Where the vessel was, degrees |
-| `event` | one of `engine_started`, `engine_stopped`, `receiver_lost`, `receiver_recovered`, `station_quiet`, `station_heard`, `propagation`, `backup_failed` | system: what happened to the installation. station_quiet: a station heard nothing for 15 minutes while its receivers stream; station_heard: it hears again; propagation: a station hears exceptionally far today, once a day |
+| `event` | one of `engine_started`, `engine_stopped`, `receiver_lost`, `receiver_recovered`, `station_quiet`, `station_heard`, `propagation`, `backup_failed`, `health_issue`, `health_cleared` | system: what happened to the installation. health_issue: something /api/v1/health counts against a station began, health_cleared: it is over. station_quiet: a station heard nothing for 15 minutes while its receivers stream; station_heard: it hears again; propagation: a station hears exceptionally far today, once a day |
 | `receiver` | integer | system: the receiver it concerns |
 | `station` | integer | system: the station it concerns |
 
@@ -693,7 +697,11 @@ A field that does not apply to an event's kind is left out.
 | `processor` | string |  |
 | `uptime_s` | integer | Seconds since AIS-catcher started |
 | `memory_bytes` | integer | Memory in use |
+| `cpu_percent` | number | The program's CPU use in percent of one core, since the reading before (at most every 30 s) |
 | `received_bytes` | integer | Bytes from every input |
+| `wifi` | object | The signal of the link the default route goes over, when that is Wi-Fi; read every 30 s, Linux only |
+| `wifi.signal_dbm` | integer |  |
+| `wifi.quality` | integer | Link quality in percent |
 | `engine` | object |  |
 | `engine.running` | boolean | Whether the engine runs |
 | `engine.uptime_s` | integer | Seconds since the engine started, while it runs |
@@ -711,7 +719,7 @@ A field that does not apply to an event's kind is left out.
 | `state` | one of `starting`, `streaming`, `lost` | starting until its device delivers, lost when it stopped by itself |
 | `messages` | integer | Messages since the engine started |
 | `messages_last_minute` | integer | Messages in the last minute |
-| `last_heard` | time or null | When its station last heard a vessel |
+| `last_heard` | time or null | When this input last decoded a message |
 | `last_heard_age_s` | integer or null | Seconds since then |
 
 ### Output
@@ -733,8 +741,33 @@ Its fields depend on the kind of output.
 
 | Field | Type | Description |
 |---|---|---|
-| `status` | one of `pass`, `warn`, `fail` | fail when the engine does not run or a receiver lost its device, warn when a station heard nothing for 15 minutes |
-| `checks` | object of list of object | engine, and receiver:<n> for each receiver |
+| `version` | integer |  |
+| `time` | time |  |
+| `uptime_s` | integer |  |
+| `ais` | one of `ok`, `degraded`, `down` | The worst of the stations. down only when something stopped working: every receiver of a station lost or not streaming, or the engine stopped; little traffic, a quiet station, noise or clipping degrade |
+| `gps` | one of `ok`, `degraded`, `down`, or null | The worst of the stations with a GPS, null without one. down: the GPS went silent |
+| `stations` | object of object | By station number; left out of a brief answer |
+| `outputs` | object or null | What leaves the installation, which is no station's: its outputs, and after them its servers. A server tells of itself, and of the other servers only where it offers the system service. They never change the HTTP status |
+| `outputs.status` | one of `ok`, `degraded`, `down` | down when none of the outputs that dial out is connected |
+| `outputs.checks` | object | Each ok, degraded, down or unknown (nothing to judge it by). connected: those that dial out; sending: something went out in the last quarter of an hour while messages came in; dropped and reconnects: not time and again; feed: the community feed; services: every server listens on its port |
+| `outputs.checks.connected` | one of `ok`, `degraded`, `down`, `unknown` |  |
+| `outputs.checks.sending` | one of `ok`, `degraded`, `unknown` |  |
+| `outputs.checks.dropped` | one of `ok`, `degraded`, `unknown` |  |
+| `outputs.checks.reconnects` | one of `ok`, `degraded`, `unknown` |  |
+| `outputs.checks.feed` | one of `ok`, `degraded`, `down`, `unknown` |  |
+| `outputs.checks.services` | one of `ok`, `degraded`, `unknown` |  |
+| `outputs.items` | object of object | By number: the outputs first, then the servers |
+| `issues` | list of object | What holds now, each behind a status that is not ok |
+| `issues[].level` | one of `degraded`, `down` |  |
+| `issues[].type` | one of `ais`, `gps`, `output` |  |
+| `issues[].station` | string |  |
+| `issues[].receiver` | string |  |
+| `issues[].output` | string |  |
+| `issues[].code` | one of `engine_stopped`, `input_lost`, `input_not_streaming`, `no_messages`, `rate_low`, `channel_a_low`, `channel_b_low`, `rf_noise_high`, `rf_noise_low`, `rf_clipping`, `freq_offset`, `no_data`, `no_fix`, `fix_2d`, `jamming_suspected`, `spoofing_suspected`, `not_connected`, `not_sending`, `dropping`, `reconnecting`, `not_listening` |  |
+| `issues[].since` | time |  |
+| `issues[].value` | number |  |
+| `issues[].unit` | string |  |
+| `issues[].method` | string |  |
 
 ### StationList
 

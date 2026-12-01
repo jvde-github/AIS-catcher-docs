@@ -27,10 +27,10 @@ AIS-catcher -Q mqtt://127.0.0.1:1883
 AIS-catcher -Q wsmqtt://127.0.0.1:1883
 
 # With message format and topic
-AIS-catcher -Q mqtt://127.0.0.1:1883 admin msgformat JSON_FULL topic data/ais
+AIS-catcher -Q mqtt://127.0.0.1:1883 msgformat JSON_FULL topic data/ais
 
 # With authentication and client ID
-AIS-catcher -Q mqtt://username:password@127.0.0.1:1883 admin client aiscatcher
+AIS-catcher -Q mqtt://username:password@127.0.0.1:1883 client_id aiscatcher
 ```
 
 ## Topic Templates

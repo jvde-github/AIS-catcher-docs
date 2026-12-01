@@ -154,7 +154,7 @@ AIS-catcher keeps one picture of everything its receivers hear, the **tracker**,
     "tracking": { "file": "/var/lib/ais-catcher/tracking.bin", "backup": 10 },
     "services": [
         { "port": 8110, "api": true },
-        { "port": 8111, "bind": "0.0.0.0", "ui": false, "api": true,
+        { "port": 8111, "bind": "0.0.0.0", "ui": false, "api": true, "public": true,
           "view": { "hidden_buckets": ["bm", "bs"], "seen": 30, "track_time": 3600 } },
         { "port": 8112, "tracking": { "allow_type": "1,2,3", "history": 3600 } }
     ]
@@ -190,9 +190,12 @@ Each entry of `services`, one server:
 | `geojson` | boolean | The ships as GeoJSON at `/geojson` |
 | `metrics` | boolean | Message counts for Prometheus at `/metrics`; `prome` says the same |
 | `share_loc` | boolean | Whether this server shows where the stations are: their positions, each vessel's distance and bearing, and the range. A server that does not say goes by each station's own `share_loc` |
-| `limited` | boolean | The short form for whoever asks: lists of 25 rows at most, vessel rows without the station, one vessel in full without its stations, and 25 data calls an hour from one address. Off unless set |
+| `limited` | boolean | The short form for whoever asks: lists of 100 rows a call, vessel rows without the station, one vessel in full without its stations, and 25 data calls an hour from one address. Off unless set |
+| `area_only` | boolean | Of the API only the vessels within a bounding box (`bbox=west,south,east,north`, at most 4 degrees a side), up to 100 vessels by MMSI (`mmsi=a,b,c`) and one vessel in full, at most 300 rows a page: the public form of a server with many ships. Off unless set |
+| `public_url` | string | Where clients reach this server, as a reverse proxy presents it, such as `https://api.example.org/v1`: what the API's links and its OpenAPI document say in place of `/api/v1` |
+| `api_v0` | boolean | A server with the map also answers the ship list and statistics as v0.70 did, for scripts: `/ships.json`, `/stat.json`, `/api/ships.json` and `/api/ships_full.json`. On for `-N` and a `server` section, off for an entry of `services` unless set; `limited` does not cap them |
 | `tracking` | object | Ships of the server's own, behind a filter on the messages: the terms of an output's filter (`allow_type`, `block_mmsi`, `stations`, `unique`, …) and `zone` or `groups_in` for the receivers that feed it, with `history` and `track_time` for what it keeps. The backup and the places are the site's. Without it the server reads the site's tracker. A server whose filter names stations (`stations`, or `id` on the command line) shows those stations alone: their markers, pages and figures |
-| `keys` | array | The keys the server accepts, each `{ "name", "sha256", "scopes" }`: see [Keys](../api/overview.md#keys) |
+| `keys` | array | The keys the server accepts, each `{ "name", "sha256", "scopes" }`, with `calls_hour` for the data calls a key may make an hour: see [Keys](../api/overview.md#keys) |
 | `public` | boolean | Its data is for anyone, without a key; never its `system` |
 | `view` | object | Which ships this server shows of what its tracker keeps, and how far back: `stations`, `mmsi_allow`, `mmsi_deny`, `hidden_buckets`, `hidden_classes`, `hidden_statuses`, `speed_min`, `speed_max`, `distance_min`, `distance_max`, `seen` (minutes since heard), `validated`, `repeated`, `track_time` (seconds of track served, at most what the tracker keeps), and `place_geometry` (`false` serves places with their marker position only, keeping their outlines on this machine; on unless set). What it leaves out no route of the server sends: the map, the API, MCP and GeoJSON. A view never makes a tracker; only a message filter does (`filter` on with its terms, or `zone`, `groups_in`). Leave it out to show all |
 

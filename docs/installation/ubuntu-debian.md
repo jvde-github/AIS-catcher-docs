@@ -28,7 +28,7 @@ Then open the dashboard in your browser, as in the [Quick Start](../getting-star
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p"
 ```
 
-The service then runs the settings in `/etc/AIS-catcher`. See [Running as a Service](../usage/service.md).
+The service uses the settings in `/etc/AIS-catcher`. On a new installation it is not started yet: `sudo systemctl enable --now ais-catcher.service` starts it now and at every boot. See [Running as a Service](../usage/service.md).
 
 ### Pre-built or from source
 
@@ -59,6 +59,8 @@ sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-cat
 - a stopped service stopped, and a service that does not start at boot that way.
 
 If the script cannot tell which mode the service uses, it stops and changes nothing.
+
+To see what is installed, `AIS-catcher -h 2>&1 | head -n 1` shows the version and `systemctl cat ais-catcher | grep ExecStart` how the service starts it: with `-E` it is managed mode.
 
 !!! warning "Do not leave out `--update`"
     Without it, the script sets up the mode and kind of installation its options ask for. Without `-M`, that is manual mode, also on a managed station. Without `-p`, it builds from source.

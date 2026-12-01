@@ -17,6 +17,14 @@ docker run --rm -it --network=host --device-cgroup-rule='c 189:* rmw' -v /dev/bu
 
 Then open the dashboard in your browser, as in the [Quick Start](../getting-started/overview.md#open-the-dashboard).
 
+That command stops when you close the terminal. To keep AIS-catcher running in the background, also after a restart of the computer, give the container a name and let Docker restart it:
+
+```console
+docker run -d --name ais-catcher --restart unless-stopped --network=host --device-cgroup-rule='c 189:* rmw' -v /dev/bus/usb:/dev/bus/usb -v ais-config:/config ghcr.io/jvde-github/ais-catcher:edge -E /config/config.json 127.0.0.1:8118
+```
+
+`docker logs ais-catcher` shows what it prints.
+
 ## Manual mode
 
 Run the container with your AIS-catcher options at the end:
@@ -32,8 +40,16 @@ For the web viewer (`-N 8100`), make its port available with `-p 8100:8100`, or 
 
 ## Updating
 
-Pull the image again:
+Pull the image again, `edge` or `latest`, whichever you run:
 
 ```console
 docker pull ghcr.io/jvde-github/ais-catcher:edge
 ```
+
+A running container keeps the old image, so start a new one. Stop the container, with Ctrl-C in its terminal, and run the same `docker run` command again. For the container that runs in the background:
+
+```console
+docker rm -f ais-catcher
+```
+
+and then its `docker run -d` command again. In managed mode the settings are in the `ais-config` volume, which a new container takes over.

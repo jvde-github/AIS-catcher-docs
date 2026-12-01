@@ -9,9 +9,9 @@ All of it is offered by the `services` of the [JSON configuration](../usage/json
 
 | Service | What it offers | Key scope |
 |---------|----------------|-----------|
-| `api` | The read API: stations, statistics, vessels with their tracks and visits, places, events, aircraft; `/api/v1/openapi.json` describes it | `data` |
+| `api` | The read API: stations, statistics, health, vessels with their tracks and visits, places, events, aircraft; `/api/v1/openapi.json` describes it | `data` |
 | `mcp` | The same data as tools for an assistant, on `POST /mcp` | `data` |
-| `system` | The installation: receivers, outputs, health, the log and its own events | `system` |
+| `system` | The installation: receivers, outputs, the log and its own events | `system` |
 | `geojson` | The ships as GeoJSON at `/geojson`, their tracks at `/allpath.geojson` | `data` |
 | `kml` | The ships as KML at `/kml`, for Google Earth | `data` |
 | `metrics` | Message counts for Prometheus at `/metrics` | `data` |
@@ -51,13 +51,13 @@ curl -H "Authorization: Bearer $KEY" http://station.local:8111/api/v1/vessels?li
 |-----------|-------------|
 | `name` | Shown in a refusal, so you know which key it was |
 | `sha256` | The SHA-256 of the key, 64 hex digits |
-| `scopes` | `data` (the `api` and `mcp` services), `system` (the `system` service and health); `data` unless set |
+| `scopes` | `data` (the `api` and `mcp` services, health among them), `system` (the `system` service); `data` unless set |
 
 A request without a key, or with one the server does not know, gets `401`; a key without the scope gets `403`. A key made with **New key** in the dashboard is 48 random hex digits, which no one can guess however often they try, so a key you write yourself should be just as long and random. The viewer (`ui`) is not behind keys: give a server with keys only the services that need them.
 
 A key travels in the `Authorization` header over plain HTTP, so anyone who can watch the connection can read it. Beyond your own network, put a TLS reverse proxy (Caddy, nginx) or a VPN (WireGuard, Tailscale) in front of the server; the proxy is also the place to limit how many requests a client may make.
 
-A server switched to `limited` answers the short form whoever asks, with or without keys: lists of 25 rows at most, vessel rows without the station that heard them, one vessel in full but without its stations, and 25 data calls an hour from one address, after which one `429` says when the hour turns and further calls get no answer. The API's index, its OpenAPI document, and MCP's handshake and tool list are not counted. Off unless set; in managed mode it is the **Limited** switch under **Access**. It does not cap the v0.70 ship lists (`/ships.json` and the others, see [The ship list for scripts](../configuration/output/web-viewer.md#the-ship-list-for-scripts-api-v0)), which answer every ship in full: switch `api_v0` off on a limited server that should not give them.
+A server switched to `limited` answers the short form whoever asks, with or without keys: lists of 100 rows unless `limit` asks for more, 1000 at most, with every 100 rows of a page counted as one call, vessel rows without the station that heard them, one vessel in full but without its stations, and 25 data calls an hour from one address (a key with `calls_hour` is counted by itself instead), after which one `429` says when the hour turns and further calls get no answer. The API's index, its OpenAPI document, and MCP's handshake and tool list are not counted. Off unless set; in managed mode it is the **Limited** switch under **Access**. It does not cap the v0.70 ship lists (`/ships.json` and the others, see [The ship list for scripts](../configuration/output/web-viewer.md#the-ship-list-for-scripts-api-v0)), which answer every ship in full: switch `api_v0` off on a limited server that should not give them.
 
 ## The read API
 
@@ -83,7 +83,7 @@ Every list answers the same way:
   "meta": { "count": 100, "complete": false, "next": "/api/v1/vessels?cursor=v_1792762068_1792760268_1792762060_244123456&limit=100" } }
 ```
 
-`limit` sets the rows on a page, 1 to 1000, 100 unless set, and 25 at most on a limited server. Follow `meta.next` until it is `null`; `complete` is then `true`. Send the `cursor` in it back as it came: what it holds may change between versions. A page can hold fewer rows than `limit` and still have a `next`.
+`limit` sets the rows on a page, 1 to 1000, 100 unless set; an `area_only` server gives 300 at most. Follow `meta.next` until it is `null`; `complete` is then `true`. Send the `cursor` in it back as it came: what it holds may change between versions. A page can hold fewer rows than `limit` and still have a `next`.
 
 | List | Order |
 |------|-------|
@@ -202,10 +202,11 @@ With `mcp` among its services a server speaks the [Model Context Protocol](https
 | `get_vessel`, `vessel_track`, `vessel_visits` | One vessel in full, where it went (100 points unless `limit` says otherwise, `step` seconds apart), where it called |
 | `find_places`, `get_place`, `place_visits` | Ports and other places, who is inside, who came and went |
 | `list_stations`, `station_statistics`, `data_status` | The stations, one station's figures, and how fresh the data is |
+| `health` | `ok`, `degraded` or `down` for AIS and the GPS, station by station, with the issues behind it |
 | `recent_events` | Safety messages, new destinations and statuses, arrivals and departures |
 | `list_aircraft`, `get_aircraft` | The aircraft an ADS-B receiver hears, and one of them |
 
-The tools that list take `limit` and `cursor` as the API does; the vessel tools answer 25 short rows unless `limit` says otherwise, the others 30, and `vessels_in_area` and `vessels_near` also take `class`. On a limited server the handshake and the tool list are free and a tool call counts as its request to the API does: one of the hour's data calls, or one for every 25 rows of a larger page.
+The tools that list take `limit` and `cursor` as the API does; the vessel tools answer 25 short rows unless `limit` says otherwise, the others 30, and `vessels_in_area` and `vessels_near` also take `class`. On a limited server the handshake and the tool list are free and a tool call counts as its request to the API does: one of the hour's data calls, or one for every 100 rows of a larger page.
 
 On a server that also offers `system`, and for a caller that may read it (a server without keys, or a key with the `system` scope), the installation's own tools come with them, so an assistant asks the station rather than reading its configuration:
 
@@ -213,7 +214,6 @@ On a server that also offers `system`, and for a caller that may read it (a serv
 |------|-----------------|
 | `system_status` | Version, uptime, memory, whether the engine runs |
 | `list_receivers`, `list_outputs` | Each input with its station and state; each output and how it fares |
-| `health` | pass, warn or fail, with the checks behind it |
 | `read_log`, `system_events` | The log, and the installation's own events |
 
 A model running on your own machine needs room for the tools: their definitions take about 2,200 tokens. Give it a context of 8k tokens or more, and 16k in Open WebUI, which adds tools of its own. With less, the tool list is cut off before the model sees it, and it calls the wrong tool or none.
@@ -240,9 +240,10 @@ A server without keys takes MCP requests only from programs, or from browsers on
 | `/api/v1/system/receivers` | Each receiver: its station, input, state (`starting`, `streaming`, `lost`), messages since the start and in the last minute, when its station was last heard |
 | `/api/v1/system/outputs` | Each output: what it sends where, and its counts |
 | `/api/v1/system/log` | The log, oldest line first: the newest page, then `meta.poll` for the lines after it |
-| `/api/v1/system/events` | The installation's events: `engine_started`, `engine_stopped`, `receiver_lost`, `receiver_recovered`, `station_quiet` and `station_heard` (a station heard nothing for 15 minutes, and hears again), `propagation` (a station hears exceptionally far today), `backup_failed`; paged and polled as the events are |
-| `/api/v1/health` | `pass`, `warn` or `fail` as `application/health+json` |
+| `/api/v1/system/events` | The installation's events: `engine_started`, `engine_stopped`, `receiver_lost`, `receiver_recovered`, `station_quiet` and `station_heard` (a station heard nothing for 15 minutes, and hears again), `propagation` (a station hears exceptionally far today), `backup_failed`, `health_issue` and `health_cleared`; paged and polled as the events are |
 
-Health fails, with status `503`, when the engine does not run or a receiver lost its device, and warns when a station has heard nothing for 15 minutes; the journal says so then, as `station_quiet`, so a webhook or Home Assistant hears of it without asking. Point Uptime Kuma, Home Assistant or any monitor that reads HTTP status codes at it, with a key that has the `system` scope.
+`/api/v1/health` belongs to the `api` service, not to `system`: a key with the `data` scope reads it. It answers `ok`, `degraded` or `down` for AIS and for the GPS, station by station, with the outputs and the `issues` behind it, as `application/json`. `view=brief` gives the statuses and the issues alone, `station=<id>` one station.
+
+The status is `503` when nothing receives at all, and `200` otherwise, also while one of several stations is down. With `strict` it is `503` as soon as any station is down, so give `strict` to Uptime Kuma, Home Assistant or any monitor that only reads the HTTP status code. A station that has heard nothing for 15 minutes is in the journal as `station_quiet`, so a webhook or Home Assistant hears of it without asking.
 
 The system service only reads: settings never leave AIS-catcher through it.

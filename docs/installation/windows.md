@@ -2,6 +2,8 @@
 
 AIS-catcher for Windows is a ZIP file: download it from the [downloads](#downloads) below and unzip it to a folder. Take the **Edge** build.
 
+<p class="ais-notice"><strong>Already installed?</strong> Go to <a href="#updating">Updating</a>.</p>
+
 ## Managed mode
 
 1. With an RTL-SDR, use [Zadig](https://www.rtl-sdr.com/tag/zadig/) to give it the WinUSB driver, once per dongle.
@@ -14,6 +16,15 @@ Run `AIS-catcher.exe` from a command prompt in the unzipped folder, or put your 
 
 !!! tip "Does not start?"
     Install the Microsoft [Visual C++ runtime](https://docs.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170). It is usually already there.
+
+## Updating
+
+1. Close AIS-catcher: close its window.
+2. If you put your own options in `start.bat`, copy that file somewhere else first. The ZIP has a `start.bat` of its own and would replace yours.
+3. Download the **Edge** ZIP from the [downloads](#downloads) below and unzip it into the same folder, replacing the files there.
+4. Start AIS-catcher again, and put your `start.bat` back if you kept one.
+
+In managed mode your settings are in `config.json` in that folder. The ZIP has no such file, so they stay.
 
 ## Downloads
 

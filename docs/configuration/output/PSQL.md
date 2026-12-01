@@ -29,7 +29,7 @@ AIS-catcher -D csv:/var/log/ais/
 ```
 
 !!! warning "Schema change"
-    The schema was reorganised and the old per-message-type tables (`ais_vessel_pos`, `ais_basestation`, `ais_sar_position`, `ais_aton`, `ais_vessel_static`, `ais_vessel`, `ais_property`, `ais_keys`) were replaced. The settings that selected them (`v`, `msgs`, `vp`, `vs`, `bs`, `sar`, `aton`) were removed and now produce an error naming their replacement. Run the new `create_pg.sql` to migrate; it drops the old tables for you.
+    The schema was reorganised and the old per-message-type tables (`ais_vessel_pos`, `ais_basestation`, `ais_sar_position`, `ais_aton`, `ais_vessel_static`, `ais_vessel`, `ais_property`, `ais_keys`) were replaced. The settings that selected them (`v`, `msgs`, `vp`, `vs`, `bs`, `sar`, `aton`) were removed and now produce an error naming their replacement. Running the new `create_pg.sql` does not carry your data over: it drops the old tables **and** the current ones, and creates empty tables. Run it on a new database, or only after you have saved what you want to keep.
 
 ## Setting up
 

@@ -5,7 +5,7 @@ document a running AIS-catcher serves, so the reference says what the code does.
 
 The server must offer api and system (with a key, set KEY in the environment).
 """
-import json, os, sys, urllib.request
+import json, os, sys, urllib.parse, urllib.request
 
 here = os.path.dirname(os.path.abspath(__file__))
 out_dir = os.path.join(here, "..", "docs", "api")
@@ -20,6 +20,8 @@ else:
     doc = json.load(open(source))
 
 schemas = doc["components"]["schemas"]
+# the paths are relative to the server's base, /api/v1 unless a public_url says otherwise
+base = urllib.parse.urlparse((doc.get("servers") or [{}])[0].get("url", "")).path.rstrip("/")
 LISTS = {}  # a list schema: the object of its rows and its meta
 for name, s in schemas.items():
     props = s.get("properties", {})
@@ -124,7 +126,7 @@ for tag in tags:
     description = next(t.get("description", "") for t in doc["tags"] if t["name"] == tag)
     lines += [f"## {tag}", "", description + ("." if description and not description.endswith(".") else ""), ""]
     for _, path, op in group:
-        lines += [f"### `GET {path}`", "", op["summary"], ""]
+        lines += [f"### `GET {(base + path).rstrip('/')}`", "", op["summary"], ""]
         params = op.get("parameters", [])
         if params:
             lines += ["| Parameter | In | Type | Description |", "|---|---|---|---|"]

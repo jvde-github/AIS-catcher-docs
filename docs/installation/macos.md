@@ -123,11 +123,9 @@ nano ~/Library/LaunchAgents/com.aiscatcher.plist
     <key>ProgramArguments</key>
     <array>
         <string>/usr/local/bin/AIS-catcher</string>
-        <string>-v</string>
-        <!-- Add additional parameters as separate strings, for example: -->
-        <!-- <string>-u</string> -->
-        <!-- <string>5.9.207.224</string> -->
-        <!-- <string>2947</string> -->
+        <string>-E</string>
+        <string>/Users/YOUR_USERNAME/aiscatcher.json</string>
+        <string>127.0.0.1:8118</string>
     </array>
     <key>RunAtLoad</key>
     <true/>
@@ -144,6 +142,7 @@ nano ~/Library/LaunchAgents/com.aiscatcher.plist
 > **Important Notes:**
 > - Replace `/usr/local/bin/AIS-catcher` with the path from step 1 if different (e.g., `/opt/homebrew/bin/AIS-catcher` for Apple Silicon)
 > - Replace `YOUR_USERNAME` with your actual macOS username
+> - This starts [managed mode](#managed-mode) with the settings file from above. For manual mode, put your own options in place of those three strings
 > - Each command-line argument must be in its own `<string>` tag (e.g., `-u`, `5.9.207.224`, and `2947` as three separate strings)
 > - Logs are stored in your home directory to persist across reboots (unlike `/tmp` which is cleared on restart)
 
@@ -182,6 +181,13 @@ cd build
 cmake ..
 make
 sudo make install
+```
+
+If AIS-catcher [starts at login](#start-at-login), restart it to run the new version:
+
+```bash
+launchctl stop com.aiscatcher
+launchctl start com.aiscatcher
 ```
 
 ## Troubleshooting

@@ -1,6 +1,6 @@
 # Python — `aiscat`
 
-[`aiscat`](https://pypi.org/project/aiscat/) is a Python package that exposes the AIS-catcher decoder as a library. Output dictionaries match the [AIS-catcher JSON format](../references/JSON-decoding.md) field-for-field, so anything you've built around the documented JSON output works the same when the source becomes a Python iterator.
+[`aiscat`](https://pypi.org/project/aiscat/) is a Python package that exposes the AIS-catcher decoder as a library. Output dictionaries carry the fields of the AIS message under the names of the [AIS-catcher JSON format](../references/JSON-decoding.md), so what you built around those fields works the same when the source becomes a Python iterator. AIS-catcher's own fields about the receiver and the line (`class`, `device`, `driver`, `hardware`, `version`, `scaled`, `rxtime`, `nmea`) are left out.
 
 It is built for fast, complete decoding of AIS NMEA from Python: all standard message types (1–28), multi-part AIVDM reassembly, country-code resolution from MMSI prefix, lookup-table text fields populated from the same tables AIS-catcher uses, and decoding of binary application messages (type 6 and 8 ASMs across IMO, IALA, USA, and inland-waterway DAC/FID payloads).
 
@@ -29,7 +29,8 @@ Streaming from a file, stdin, TCP, or UDP source — the helpers wire up the I/O
 
 ```python
 for msg in aiscat.from_file("session.nmea"):
-    print(msg["mmsi"], msg["lat"], msg["lon"])
+    if "lat" in msg:   # not every message carries a position
+        print(msg["mmsi"], msg["lat"], msg["lon"])
 
 for msg in aiscat.from_tcp("ais.example.com", 4001):
     handle(msg)

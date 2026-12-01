@@ -67,7 +67,7 @@ Ensure that you have ```vcpkg``` [installed](https://vcpkg.io/en/getting-started
 ```
 vcpkg install rtlsdr rtlsdr:x64-windows soxr soxr:x64-windows
 ```
-The included solution file in the mscv directory allows you to build AIS-catcher with RTL-SDR support in the Visual Studio IDE.
+The included solution file in the msvc directory allows you to build AIS-catcher with RTL-SDR support in the Visual Studio IDE.
 
 ## Managed mode
 

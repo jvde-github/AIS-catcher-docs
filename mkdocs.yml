@@ -1,7 +1,7 @@
 site_name: AIS-catcher Docs
 site_description: Comprehensive guide to installing, configuring, and using AIS-catcher.
 site_author: jvde.github@gmail.com
-site_url: https://aiscatcher.org/docs
+site_url: https://jvde-github.github.io/AIS-catcher-docs/
 
 theme:
   name: 'material'
