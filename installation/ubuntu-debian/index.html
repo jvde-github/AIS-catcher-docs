@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261201161419">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201174722">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201161419">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201174722">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201161419">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201174722">
   
 
   </head>
@@ -1610,6 +1610,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#new-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="New installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#managed-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1619,8 +1631,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#manual-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1630,8 +1642,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#pre-built-or-from-source" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1639,6 +1651,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3832,6 +3849,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#new-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="New installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#managed-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3841,8 +3870,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#manual-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3852,8 +3881,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#pre-built-or-from-source" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3861,6 +3890,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3977,19 +4011,26 @@
 
 <h1 id="raspberry-pi-and-linux">Raspberry Pi and Linux<a class="headerlink" href="#raspberry-pi-and-linux" title="Permanent link">&para;</a></h1>
 <p>One script installs AIS-catcher and what it needs, and sets it up as a service that starts at boot. It works on Raspberry Pi OS, Debian, Ubuntu and Fedora. If <code>curl</code> is missing, install it first with <code>sudo apt install curl</code> (or <code>sudo dnf install curl</code> on Fedora).</p>
-<h2 id="managed-mode">Managed mode<a class="headerlink" href="#managed-mode" title="Permanent link">&para;</a></h2>
+<div class="ais-path-grid">
+
+<a class="ais-path-card" href="#new-installation"><strong>New installation</strong><span class="ais-path-card__desc">AIS-catcher is not on this computer yet.</span></a>
+
+<a class="ais-path-card" href="#updating"><strong>Update</strong><span class="ais-path-card__desc">Get the latest version and keep your settings and mode.</span></a>
+
+<a class="ais-path-card" href="#switching-between-modes"><strong>Switch modes</strong><span class="ais-path-card__desc">Go from manual to managed mode, or back.</span></a>
+
+</div>
+
+<h2 id="new-installation">New installation<a class="headerlink" href="#new-installation" title="Permanent link">&para;</a></h2>
+<h3 id="managed-mode">Managed mode<a class="headerlink" href="#managed-mode" title="Permanent link">&para;</a></h3>
 <div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p -M"</span>
 </code></pre></div>
 <p>Then open the dashboard in your browser, as in the <a href="../../getting-started/overview/#open-the-dashboard">Quick Start</a>. The first visit asks you to choose an admin password, with the setup code the installer prints when it finishes; <code>journalctl -u ais-catcher | grep 'setup code'</code> finds it later. There is no default password.</p>
-<div class="admonition note">
-<p class="admonition-title">Already installed?</p>
-<p>To update, see <a href="#updating">Updating</a>. To change from manual to managed mode, or back, see <a href="#switching-between-modes">Switching between modes</a>.</p>
-</div>
-<h2 id="manual-mode">Manual mode<a class="headerlink" href="#manual-mode" title="Permanent link">&para;</a></h2>
+<h3 id="manual-mode">Manual mode<a class="headerlink" href="#manual-mode" title="Permanent link">&para;</a></h3>
 <div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p"</span>
 </code></pre></div>
 <p>The service then runs the settings in <code>/etc/AIS-catcher</code>. See <a href="../../usage/service/">Running as a Service</a>.</p>
-<h2 id="pre-built-or-from-source">Pre-built or from source<a class="headerlink" href="#pre-built-or-from-source" title="Permanent link">&para;</a></h2>
+<h3 id="pre-built-or-from-source">Pre-built or from source<a class="headerlink" href="#pre-built-or-from-source" title="Permanent link">&para;</a></h3>
 <p>The <code>-p</code> option installs a pre-built package: a <code>.deb</code> on Debian, Ubuntu and Raspberry Pi OS, or an <code>.rpm</code> on Fedora 43 and 44 (<code>x86_64</code> and <code>aarch64</code>). Leave out <code>-p</code> to build AIS-catcher from source instead, for example in managed mode:</p>
 <div class="language-console highlight"><pre><span></span><code><span class="go">sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -M"</span>
 </code></pre></div>
