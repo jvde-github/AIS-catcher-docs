@@ -54,7 +54,7 @@ These fields are present in every emitted message:
 |-------|------|-------------|---------|
 | class | String | Always "AIS" | "AIS" |
 | device | String | Always "AIS-catcher" | "AIS-catcher" |
-| version | Integer | AIS-catcher version number that produced this output | 70 |
+| version | Integer | AIS-catcher version number that produced this output | 71 |
 | driver | Integer | Numeric device driver identifier | 3 |
 | hardware | String | Hardware/device product name reported by the driver | "RTL-SDR" |
 | scaled | Boolean | Values scaled to engineering units | true |
@@ -73,6 +73,7 @@ Optional fields, added depending on input mode and message contents:
 | signalpower | Float | dB | Signal power level. Added when stats are enabled (`-M D`). |
 | ppm | Float | ppm | Estimated frequency offset of the receiver during decoding. Added with `signalpower`. |
 | toa | Float | seconds | Upstream time of arrival, if the input carried one. For JSON input that is the source's `toa` or `rxuxtime` field (`toa` wins when both are present); for NMEA it is the tag-block `c:` timestamp. Omitted when the input had no upstream time. |
+| toa_ns | Integer | nanoseconds | The same time of arrival as a whole number of nanoseconds, which keeps the digits a float loses. Written together with `toa`. |
 | station_id | Integer or String | – | Station identifier (numeric, or 7-char ASCII for SLS). |
 | quality | Integer | – | Quality flags, present only when non-zero. Error flags: checksum `0x0200`, undersized `0x0400`, oversized `0x0800`. Bits 0–5 carry reception-quality marks (plausible, confirmed, suspect, duplicate, echo, late, dense). A flagged message is still forwarded to every output unless that output's filter is on (`FILTER on`, default exclusions `undersized,checksum`). |
 | country | String | – | Flag country name derived from MMSI MID. Added with `-M M`. |
@@ -646,15 +647,37 @@ Only the non-WMO variant (variant 0) is decoded.
 
 #### FID = 26: Environmental (msg 8, IMO Circ.289 §12)
 
-Only the first sensor report's common header is decoded; per-sensor bodies are not.
+A message holds up to eight sensor reports of 112 bits. The header fields below are those of the first report. The reports of that same site are then decoded one by one into the fields of the second table, each written only when its value is available; a report of another site in the same message is skipped.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| sensor_report_type | Integer | Sensor report type (Table 12.4) |
+| sensor_report_type | Integer | Sensor report type of the first report (Table 12.4) |
 | day | Integer | UTC day |
 | hour | Integer | UTC hour |
 | minute | Integer | UTC minute |
 | site_id | Integer | Site identifier |
+
+| Report type | Field | Type | Unit | Description |
+|-------------|-------|------|------|-------------|
+| 0 Site location | lon | Float | degrees | Longitude of the site |
+| | lat | Float | degrees | Latitude of the site |
+| 1 Station ID | station_name | String | – | Name of the station, up to 14 characters |
+| 2 Wind | wspeed | Integer | knots | Wind speed |
+| | wgust | Integer | knots | Wind gust |
+| | wdir | Integer | degrees | Wind direction |
+| | wgustdir | Integer | degrees | Wind gust direction |
+| 3 Water level | waterlevel | Float | metres | Water level, 0.01 m resolution |
+| | leveltrend | Integer | – | Water level trend (0 steady, 1 decreasing, 2 increasing) |
+| 8 Salinity | watertemp | Float | °C | Water temperature |
+| | salinity | Float | ‰ | Salinity, 0.1 ‰ resolution |
+| 9 Weather | airtemp | Float | °C | Air temperature |
+| | visibility | Float | nm | Horizontal visibility |
+| | dewpoint | Float | °C | Dew point |
+| | pressure | Integer | hPa | Atmospheric pressure |
+| | pressuretend | Integer | – | Pressure tendency |
+| 10 Air gap | air_gap | Float | metres | Air gap, the clearance under a bridge or cable, 0.01 m resolution |
+
+The other report types (current flow, horizontal flow, sea state) are not decoded.
 
 #### FID = 27 / 28: Route information — broadcast (msg 8, FID 27) and addressed (msg 6, FID 28) — IMO Circ.289 §13
 
@@ -869,6 +892,21 @@ Up to four water-level gauges are decoded per message. Each gauge appears only w
 | bridge_clearance | Integer | cm | Bridge clearance from water surface |
 | measurement_age | Integer | minutes | Age of measurement |
 | clearance_accuracy | Integer | cm | Bridge clearance accuracy (±cm) |
+| object_id | String | – | The object's ISRS location code, put together from the fields above: country, fairway section in five digits, object code and hectometre in five digits, as in `NL00123BRU0100456`. The UN location code is not transmitted and is left out |
+
+#### FID = 26: Water level (msg 8)
+
+Up to three water-level gauges are decoded per message. A gauge appears only when its ID is non-zero and its level is available.
+
+| Field | Type | Unit | Description |
+|-------|------|------|-------------|
+| asm_version | Integer | – | ASM version indicator |
+| un_country | String | – | UN country code |
+| gauge1_id | Integer | – | Gauge 1 ID |
+| gauge1_reference | Integer | – | Reference level the value of gauge 1 is measured against, as the code transmitted |
+| gauge1_level | Integer | cm | Water level at gauge 1 (signed) |
+| gauge2_id, gauge2_reference, gauge2_level | | | The same for gauge 2 |
+| gauge3_id, gauge3_reference, gauge3_level | | | The same for gauge 3 |
 
 #### FID = 40: Signal station status (msg 8, Table 2.16)
 
@@ -883,7 +921,7 @@ Status of a fairway signal station (lock, bridge, terminal entry signal).
 | signal_impact | Integer | – | Direction of impact of the signal |
 | signal_status | Integer | – | Raw signal light status (30-bit, multiple lights packed) |
 
-#### FID = 55: Persons on board, detailed (msg 6, Table 2.10)
+#### FID = 55: Persons on board, detailed (msg 6 and 8, Table 2.10)
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -975,7 +1013,7 @@ Common header (all variants):
 |-------|------|------|-------------|
 | water_flow | Integer | – | Water flow |
 
-#### FID = 2: Lock scheduling (msg 8)
+#### FID = 2: Lock scheduling (msg 6 and 8)
 
 | Field | Type | Unit | Description |
 |-------|------|------|-------------|
@@ -1009,7 +1047,7 @@ Common header (all variants):
 
 Seaway text fields pack several tokens into one field with `@` separators; `@` is read as a space, so `B@ N@ D@` becomes `B N D`. Empty strings are omitted.
 
-#### FID = 32: Seaway version (msg 8)
+#### FID = 32: Seaway version (msg 6 and 8)
 
 | Field | Type | Unit | Description |
 |-------|------|------|-------------|

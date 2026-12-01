@@ -51,12 +51,14 @@ Every file starts with `"config": "aiscatcher"` and `"version": 1`. With nothing
 | `udp`, `tcp`, `tcp_listener` | UDP, TCP client and TCP server outputs | [UDP](../configuration/output/UDP.md), [TCP client](../configuration/output/TCP-client.md), [TCP server](../configuration/output/TCP-server.md) |
 | `http`, `mqtt` | HTTP and MQTT outputs | [HTTP](../configuration/output/HTTP.md), [MQTT](../configuration/output/MQTT.md) |
 | `db` | Databases | [Database](../configuration/output/PSQL.md) |
+| `file_output` | NMEA lines written to a file, as `-f` does: each entry has `file` and optionally `mode`, `APPEND` (the default) or `OUT` to start the file anew | |
+| `nmea2000_output` | Messages sent to a NMEA 2000 bus, as `-I` does: each entry has `device`, the socketCAN interface | [NMEA2000](../configuration/output/NMEA2000.md) |
 | `server` | Web viewers | [Web Viewer](../configuration/output/web-viewer.md) |
 | `tracking`, `services` | The ship tracker and the servers that read it | [below](#tracking-and-services-tracking-services) |
 | `webhooks` | Addresses each event is posted to | [Webhooks](../api/webhooks.md) |
 | `mqtt_state` | The station's state on an MQTT broker | [Home Assistant](../api/home-assistant.md) |
 
-The generated [Configuration Keys](../references/config-keys.md) list every key with its type, default and values.
+The generated [Configuration Keys](../references/config-keys.md) list the keys the dashboard edits, each with its type, default and values. The pages linked above have the others.
 
 ## Receivers (`receiver`)
 
@@ -80,6 +82,7 @@ Each entry of `receiver` is one receiver. `input` picks the kind of device, and 
 | `serial` | Picks one device of that kind by its serial number | |
 | `description` | The receiver's name in the viewer and the statistics | |
 | `station` | The number of the station in `stations` it stands at | [Stations](#stations-stations) |
+| `station_upstream` | For a receiver that reads messages from another program: a message that arrives with a station number keeps it, and `station` is only for messages without one. Off unless set | |
 | `lat`, `lon` | Its position, when it names no station | |
 | `channel` | `AB`, the standard pair, or `CD`, the long-range pair | [Long Range AIS](../advanced/long-range.md) |
 | `sample_rate`, `bandwidth`, `freqoffset` | The settings every SDR has | [Inputs](../configuration/input/overview.md) |
