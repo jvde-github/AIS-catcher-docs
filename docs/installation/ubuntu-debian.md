@@ -2,7 +2,19 @@
 
 One script installs AIS-catcher and what it needs, and sets it up as a service that starts at boot. It works on Raspberry Pi OS, Debian, Ubuntu and Fedora. If `curl` is missing, install it first with `sudo apt install curl` (or `sudo dnf install curl` on Fedora).
 
-## Managed mode
+<div class="ais-path-grid">
+
+<a class="ais-path-card" href="#new-installation"><strong>New installation</strong><span class="ais-path-card__desc">AIS-catcher is not on this computer yet.</span></a>
+
+<a class="ais-path-card" href="#updating"><strong>Update</strong><span class="ais-path-card__desc">Get the latest version and keep your settings and mode.</span></a>
+
+<a class="ais-path-card" href="#switching-between-modes"><strong>Switch modes</strong><span class="ais-path-card__desc">Go from manual to managed mode, or back.</span></a>
+
+</div>
+
+## New installation
+
+### Managed mode
 
 ```console
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p -M"
@@ -10,10 +22,7 @@ sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-cat
 
 Then open the dashboard in your browser, as in the [Quick Start](../getting-started/overview.md#open-the-dashboard). The first visit asks you to choose an admin password, with the setup code the installer prints when it finishes; `journalctl -u ais-catcher | grep 'setup code'` finds it later. There is no default password.
 
-!!! note "Already installed?"
-    To update, see [Updating](#updating). To change from manual to managed mode, or back, see [Switching between modes](#switching-between-modes).
-
-## Manual mode
+### Manual mode
 
 ```console
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-catcher/main/scripts/aiscatcher-install) -p"
@@ -21,7 +30,7 @@ sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/jvde-github/AIS-cat
 
 The service then runs the settings in `/etc/AIS-catcher`. See [Running as a Service](../usage/service.md).
 
-## Pre-built or from source
+### Pre-built or from source
 
 The `-p` option installs a pre-built package: a `.deb` on Debian, Ubuntu and Raspberry Pi OS, or an `.rpm` on Fedora 43 and 44 (`x86_64` and `aarch64`). Leave out `-p` to build AIS-catcher from source instead, for example in managed mode:
 

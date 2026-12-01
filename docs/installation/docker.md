@@ -2,6 +2,8 @@
 
 Container images are on the GitHub Container Registry: `edge` is the latest build of the `main` branch, `latest` the latest release. See the [package page](https://github.com/jvde-github/AIS-catcher/pkgs/container/ais-catcher) for all tags. The images do not support SDRplay devices.
 
+<p class="ais-notice"><strong>Already installed?</strong> Go to <a href="#updating">Updating</a>.</p>
+
 ## Managed mode
 
 ```console

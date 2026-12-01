@@ -2,6 +2,8 @@
 
 Pick your system. Each page shows the install for managed mode and for manual mode.
 
+<p class="ais-notice"><strong>Already installed?</strong> Update on <a href="../ubuntu-debian/#updating">Raspberry Pi and Linux</a>, <a href="../docker/#updating">Docker</a> or <a href="../macos/#updating-ais-catcher">macOS</a>. On Raspberry Pi and Linux you can also <a href="../ubuntu-debian/#switching-between-modes">switch between managed and manual mode</a>.</p>
+
 <div class="install-grid">
 
 <a class="install-card" href="../ubuntu-debian/">

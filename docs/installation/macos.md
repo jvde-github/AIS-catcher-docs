@@ -2,6 +2,8 @@
 
 On a Mac, AIS-catcher is built from source with Homebrew, so the program is made for your machine.
 
+<p class="ais-notice"><strong>Already installed?</strong> Go to <a href="#updating-ais-catcher">Updating</a>.</p>
+
 ## Prerequisites
 
 ### Install Homebrew
