@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261201221752">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201222550">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201221752">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201222550">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201221752">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201222550">
   
 
   </head>
@@ -4205,6 +4205,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fid-26-water-level-msg-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FID = 26: Water level (msg 8)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fid-40-signal-station-status-msg-8-table-216" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4216,10 +4227,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fid-55-persons-on-board-detailed-msg-6-table-210" class="md-nav__link">
+  <a href="#fid-55-persons-on-board-detailed-msg-6-and-8-table-210" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FID = 55: Persons on board, detailed (msg 6, Table 2.10)
+        FID = 55: Persons on board, detailed (msg 6 and 8, Table 2.10)
       
     </span>
   </a>
@@ -4294,10 +4305,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fid-2-lock-scheduling-msg-8" class="md-nav__link">
+  <a href="#fid-2-lock-scheduling-msg-6-and-8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FID = 2: Lock scheduling (msg 8)
+        FID = 2: Lock scheduling (msg 6 and 8)
       
     </span>
   </a>
@@ -4305,10 +4316,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fid-32-seaway-version-msg-8" class="md-nav__link">
+  <a href="#fid-32-seaway-version-msg-6-and-8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FID = 32: Seaway version (msg 8)
+        FID = 32: Seaway version (msg 6 and 8)
       
     </span>
   </a>
@@ -5304,6 +5315,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fid-26-water-level-msg-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FID = 26: Water level (msg 8)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fid-40-signal-station-status-msg-8-table-216" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5315,10 +5337,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fid-55-persons-on-board-detailed-msg-6-table-210" class="md-nav__link">
+  <a href="#fid-55-persons-on-board-detailed-msg-6-and-8-table-210" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FID = 55: Persons on board, detailed (msg 6, Table 2.10)
+        FID = 55: Persons on board, detailed (msg 6 and 8, Table 2.10)
       
     </span>
   </a>
@@ -5393,10 +5415,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fid-2-lock-scheduling-msg-8" class="md-nav__link">
+  <a href="#fid-2-lock-scheduling-msg-6-and-8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FID = 2: Lock scheduling (msg 8)
+        FID = 2: Lock scheduling (msg 6 and 8)
       
     </span>
   </a>
@@ -5404,10 +5426,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fid-32-seaway-version-msg-8" class="md-nav__link">
+  <a href="#fid-32-seaway-version-msg-6-and-8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FID = 32: Seaway version (msg 8)
+        FID = 32: Seaway version (msg 6 and 8)
       
     </span>
   </a>
@@ -5642,7 +5664,7 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 <td>version</td>
 <td>Integer</td>
 <td>AIS-catcher version number that produced this output</td>
-<td>70</td>
+<td>71</td>
 </tr>
 <tr>
 <td>driver</td>
@@ -5734,6 +5756,12 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 <td>Float</td>
 <td>seconds</td>
 <td>Upstream time of arrival, if the input carried one. For JSON input that is the source's <code>toa</code> or <code>rxuxtime</code> field (<code>toa</code> wins when both are present); for NMEA it is the tag-block <code>c:</code> timestamp. Omitted when the input had no upstream time.</td>
+</tr>
+<tr>
+<td>toa_ns</td>
+<td>Integer</td>
+<td>nanoseconds</td>
+<td>The same time of arrival as a whole number of nanoseconds, which keeps the digits a float loses. Written together with <code>toa</code>.</td>
 </tr>
 <tr>
 <td>station_id</td>
@@ -8199,7 +8227,7 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 </tbody>
 </table>
 <h4 id="fid-26-environmental-msg-8-imo-circ289-12">FID = 26: Environmental (msg 8, IMO Circ.289 §12)<a class="headerlink" href="#fid-26-environmental-msg-8-imo-circ289-12" title="Permanent link">&para;</a></h4>
-<p>Only the first sensor report's common header is decoded; per-sensor bodies are not.</p>
+<p>A message holds up to eight sensor reports of 112 bits. The header fields below are those of the first report. The reports of that same site are then decoded one by one into the fields of the second table, each written only when its value is available; a report of another site in the same message is skipped.</p>
 <table>
 <thead>
 <tr>
@@ -8212,7 +8240,7 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 <tr>
 <td>sensor_report_type</td>
 <td>Integer</td>
-<td>Sensor report type (Table 12.4)</td>
+<td>Sensor report type of the first report (Table 12.4)</td>
 </tr>
 <tr>
 <td>day</td>
@@ -8236,6 +8264,139 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Report type</th>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Site location</td>
+<td>lon</td>
+<td>Float</td>
+<td>degrees</td>
+<td>Longitude of the site</td>
+</tr>
+<tr>
+<td></td>
+<td>lat</td>
+<td>Float</td>
+<td>degrees</td>
+<td>Latitude of the site</td>
+</tr>
+<tr>
+<td>1 Station ID</td>
+<td>station_name</td>
+<td>String</td>
+<td>–</td>
+<td>Name of the station, up to 14 characters</td>
+</tr>
+<tr>
+<td>2 Wind</td>
+<td>wspeed</td>
+<td>Integer</td>
+<td>knots</td>
+<td>Wind speed</td>
+</tr>
+<tr>
+<td></td>
+<td>wgust</td>
+<td>Integer</td>
+<td>knots</td>
+<td>Wind gust</td>
+</tr>
+<tr>
+<td></td>
+<td>wdir</td>
+<td>Integer</td>
+<td>degrees</td>
+<td>Wind direction</td>
+</tr>
+<tr>
+<td></td>
+<td>wgustdir</td>
+<td>Integer</td>
+<td>degrees</td>
+<td>Wind gust direction</td>
+</tr>
+<tr>
+<td>3 Water level</td>
+<td>waterlevel</td>
+<td>Float</td>
+<td>metres</td>
+<td>Water level, 0.01 m resolution</td>
+</tr>
+<tr>
+<td></td>
+<td>leveltrend</td>
+<td>Integer</td>
+<td>–</td>
+<td>Water level trend (0 steady, 1 decreasing, 2 increasing)</td>
+</tr>
+<tr>
+<td>8 Salinity</td>
+<td>watertemp</td>
+<td>Float</td>
+<td>°C</td>
+<td>Water temperature</td>
+</tr>
+<tr>
+<td></td>
+<td>salinity</td>
+<td>Float</td>
+<td>‰</td>
+<td>Salinity, 0.1 ‰ resolution</td>
+</tr>
+<tr>
+<td>9 Weather</td>
+<td>airtemp</td>
+<td>Float</td>
+<td>°C</td>
+<td>Air temperature</td>
+</tr>
+<tr>
+<td></td>
+<td>visibility</td>
+<td>Float</td>
+<td>nm</td>
+<td>Horizontal visibility</td>
+</tr>
+<tr>
+<td></td>
+<td>dewpoint</td>
+<td>Float</td>
+<td>°C</td>
+<td>Dew point</td>
+</tr>
+<tr>
+<td></td>
+<td>pressure</td>
+<td>Integer</td>
+<td>hPa</td>
+<td>Atmospheric pressure</td>
+</tr>
+<tr>
+<td></td>
+<td>pressuretend</td>
+<td>Integer</td>
+<td>–</td>
+<td>Pressure tendency</td>
+</tr>
+<tr>
+<td>10 Air gap</td>
+<td>air_gap</td>
+<td>Float</td>
+<td>metres</td>
+<td>Air gap, the clearance under a bridge or cable, 0.01 m resolution</td>
+</tr>
+</tbody>
+</table>
+<p>The other report types (current flow, horizontal flow, sea state) are not decoded.</p>
 <h4 id="fid-27-28-route-information-broadcast-msg-8-fid-27-and-addressed-msg-6-fid-28-imo-circ289-13">FID = 27 / 28: Route information — broadcast (msg 8, FID 27) and addressed (msg 6, FID 28) — IMO Circ.289 §13<a class="headerlink" href="#fid-27-28-route-information-broadcast-msg-8-fid-27-and-addressed-msg-6-fid-28-imo-circ289-13" title="Permanent link">&para;</a></h4>
 <p>Both FIDs share the same payload layout.</p>
 <table>
@@ -9149,6 +9310,68 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 <td>cm</td>
 <td>Bridge clearance accuracy (±cm)</td>
 </tr>
+<tr>
+<td>object_id</td>
+<td>String</td>
+<td>–</td>
+<td>The object's ISRS location code, put together from the fields above: country, fairway section in five digits, object code and hectometre in five digits, as in <code>NL00123BRU0100456</code>. The UN location code is not transmitted and is left out</td>
+</tr>
+</tbody>
+</table>
+<h4 id="fid-26-water-level-msg-8">FID = 26: Water level (msg 8)<a class="headerlink" href="#fid-26-water-level-msg-8" title="Permanent link">&para;</a></h4>
+<p>Up to three water-level gauges are decoded per message. A gauge appears only when its ID is non-zero and its level is available.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>asm_version</td>
+<td>Integer</td>
+<td>–</td>
+<td>ASM version indicator</td>
+</tr>
+<tr>
+<td>un_country</td>
+<td>String</td>
+<td>–</td>
+<td>UN country code</td>
+</tr>
+<tr>
+<td>gauge1_id</td>
+<td>Integer</td>
+<td>–</td>
+<td>Gauge 1 ID</td>
+</tr>
+<tr>
+<td>gauge1_reference</td>
+<td>Integer</td>
+<td>–</td>
+<td>Reference level the value of gauge 1 is measured against, as the code transmitted</td>
+</tr>
+<tr>
+<td>gauge1_level</td>
+<td>Integer</td>
+<td>cm</td>
+<td>Water level at gauge 1 (signed)</td>
+</tr>
+<tr>
+<td>gauge2_id, gauge2_reference, gauge2_level</td>
+<td></td>
+<td></td>
+<td>The same for gauge 2</td>
+</tr>
+<tr>
+<td>gauge3_id, gauge3_reference, gauge3_level</td>
+<td></td>
+<td></td>
+<td>The same for gauge 3</td>
+</tr>
 </tbody>
 </table>
 <h4 id="fid-40-signal-station-status-msg-8-table-216">FID = 40: Signal station status (msg 8, Table 2.16)<a class="headerlink" href="#fid-40-signal-station-status-msg-8-table-216" title="Permanent link">&para;</a></h4>
@@ -9201,7 +9424,7 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 </tr>
 </tbody>
 </table>
-<h4 id="fid-55-persons-on-board-detailed-msg-6-table-210">FID = 55: Persons on board, detailed (msg 6, Table 2.10)<a class="headerlink" href="#fid-55-persons-on-board-detailed-msg-6-table-210" title="Permanent link">&para;</a></h4>
+<h4 id="fid-55-persons-on-board-detailed-msg-6-and-8-table-210">FID = 55: Persons on board, detailed (msg 6 and 8, Table 2.10)<a class="headerlink" href="#fid-55-persons-on-board-detailed-msg-6-and-8-table-210" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -9552,7 +9775,7 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 </tr>
 </tbody>
 </table>
-<h4 id="fid-2-lock-scheduling-msg-8">FID = 2: Lock scheduling (msg 8)<a class="headerlink" href="#fid-2-lock-scheduling-msg-8" title="Permanent link">&para;</a></h4>
+<h4 id="fid-2-lock-scheduling-msg-6-and-8">FID = 2: Lock scheduling (msg 6 and 8)<a class="headerlink" href="#fid-2-lock-scheduling-msg-6-and-8" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -9694,7 +9917,7 @@ With format <code>JSON_NMEA</code> only the common fields will be included in th
 </tbody>
 </table>
 <p>Seaway text fields pack several tokens into one field with <code>@</code> separators; <code>@</code> is read as a space, so <code>B@ N@ D@</code> becomes <code>B N D</code>. Empty strings are omitted.</p>
-<h4 id="fid-32-seaway-version-msg-8">FID = 32: Seaway version (msg 8)<a class="headerlink" href="#fid-32-seaway-version-msg-8" title="Permanent link">&para;</a></h4>
+<h4 id="fid-32-seaway-version-msg-6-and-8">FID = 32: Seaway version (msg 6 and 8)<a class="headerlink" href="#fid-32-seaway-version-msg-6-and-8" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>

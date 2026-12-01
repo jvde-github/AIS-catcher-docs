@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261201221752">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261201222550">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201221752">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261201222550">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201221752">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261201222550">
   
 
   </head>
@@ -4001,6 +4001,16 @@
 <td><a href="../../configuration/output/PSQL/">Database</a></td>
 </tr>
 <tr>
+<td><code>file_output</code></td>
+<td>NMEA lines written to a file, as <code>-f</code> does: each entry has <code>file</code> and optionally <code>mode</code>, <code>APPEND</code> (the default) or <code>OUT</code> to start the file anew</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nmea2000_output</code></td>
+<td>Messages sent to a NMEA 2000 bus, as <code>-I</code> does: each entry has <code>device</code>, the socketCAN interface</td>
+<td><a href="../../configuration/output/NMEA2000/">NMEA2000</a></td>
+</tr>
+<tr>
 <td><code>server</code></td>
 <td>Web viewers</td>
 <td><a href="../../configuration/output/web-viewer/">Web Viewer</a></td>
@@ -4022,7 +4032,7 @@
 </tr>
 </tbody>
 </table>
-<p>The generated <a href="../../references/config-keys/">Configuration Keys</a> list every key with its type, default and values.</p>
+<p>The generated <a href="../../references/config-keys/">Configuration Keys</a> list the keys the dashboard edits, each with its type, default and values. The pages linked above have the others.</p>
 <h2 id="receivers-receiver">Receivers (<code>receiver</code>)<a class="headerlink" href="#receivers-receiver" title="Permanent link">&para;</a></h2>
 <p>Each entry of <code>receiver</code> is one receiver. <code>input</code> picks the kind of device, and a section of the same name holds its settings:</p>
 <div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
@@ -4063,6 +4073,11 @@
 <td><code>station</code></td>
 <td>The number of the station in <code>stations</code> it stands at</td>
 <td><a href="#stations-stations">Stations</a></td>
+</tr>
+<tr>
+<td><code>station_upstream</code></td>
+<td>For a receiver that reads messages from another program: a message that arrives with a station number keeps it, and <code>station</code> is only for messages without one. Off unless set</td>
+<td></td>
 </tr>
 <tr>
 <td><code>lat</code>, <code>lon</code></td>
