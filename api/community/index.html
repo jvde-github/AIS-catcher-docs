@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261203203131">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261203205802">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261203203131">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261203205802">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261203203131">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261203205802">
   
 
   </head>
@@ -4730,8 +4730,8 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 </code></pre></div>
 <p>In the full record a field that is not known is <code>null</code> rather than left out. The fields are listed under <a href="#vesseldetail">VesselDetail</a>.</p>
 <h2 id="what-kind-of-vessel-transponder_type-ship_type-and-class">What kind of vessel: <code>transponder_type</code>, <code>ship_type</code> and <code>class</code><a class="headerlink" href="#what-kind-of-vessel-transponder_type-ship_type-and-class" title="Permanent link">&para;</a></h2>
-<p>Three fields say what a row is. They are in the short rows and in the full record.</p>
-<p><strong><code>transponder_type</code></strong> is the kind of AIS transponder, from its MMSI and the messages it sends:</p>
+<p>Three fields say what a row is. They are in the short rows and in the full record. The AIS class, A or B, is in <code>transponder_type</code>. <code>class</code> is not the AIS class: it is the group the map draws the vessel in.</p>
+<p><strong><code>transponder_type</code></strong> is the kind of AIS transponder, and so the AIS class of a vessel. It is derived from the MMSI number and the types of messages received:</p>
 <table>
 <thead>
 <tr>
@@ -4865,7 +4865,7 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 </tr>
 </tbody>
 </table>
-<p><strong><code>class</code></strong> is one word for what the map draws, worked out from the other two:</p>
+<p><strong><code>class</code></strong> is one word for how the map draws it, worked out from the other two:</p>
 <ul>
 <li>a vessel whose ship type has a group of its own is <code>cargo</code>, <code>tanker</code>, <code>passenger</code>, <code>high_speed</code>, <code>fishing</code> or <code>special</code> (the types 50 to 59), whichever transponder it has;</li>
 <li>a class B vessel with another type, or none, is <code>class_b</code>;</li>
