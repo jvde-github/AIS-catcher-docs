@@ -1,0 +1,269 @@
+{
+ "title": "AIS-catcher community API",
+ "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation.",
+ "key": "The key of your station, from the API tab of Edit your station on aiscatcher.org",
+ "drop_parameters": [
+  "view",
+  "near",
+  "radius_nm",
+  "sort",
+  "stations",
+  "min_distance_nm",
+  "max_distance_nm"
+ ],
+ "problems": {
+  "400": [
+   "A parameter is wrong",
+   {
+    "type": "about:blank",
+    "title": "Bad request",
+    "status": 400,
+    "detail": "bbox may span at most 4 degrees a side here."
+   }
+  ],
+  "401": [
+   "No key, or a key that is not valid",
+   {
+    "type": "about:blank",
+    "title": "Unauthorized",
+    "status": 401,
+    "detail": "This needs a key: Authorization: Bearer <key>."
+   }
+  ],
+  "404": [
+   "The vessel is not known",
+   {
+    "type": "about:blank",
+    "title": "Not found",
+    "status": 404,
+    "detail": "No vessel 999999999 is known."
+   }
+  ],
+  "429": [
+   "The key has made its calls for this hour; Retry-After says how many seconds to wait",
+   {
+    "type": "about:blank",
+    "title": "Too Many Requests",
+    "status": 429,
+    "detail": "This key has made its 30 data calls this hour: try again in 1740 s."
+   }
+  ]
+ },
+ "routes": {
+  "/vessels": {
+   "problems": [
+    "400",
+    "401",
+    "429"
+   ],
+   "example": {
+    "data": [
+     {
+      "mmsi": 244150089,
+      "name": "BOADICEA",
+      "class": "cargo",
+      "ship_type": 8010,
+      "mmsi_type": "class_a",
+      "country": "NL",
+      "lat": 52.469681,
+      "lon": 4.63185,
+      "speed_kn": 0.1,
+      "course_deg": 348,
+      "heading_deg": 115,
+      "nav_status": "under_way_engine",
+      "length_m": 85,
+      "last_seen": "2026-12-03T11:19:39Z",
+      "age_s": 1
+     },
+     {
+      "mmsi": 205769000,
+      "name": "MARIANNE",
+      "class": "tanker",
+      "ship_type": 80,
+      "mmsi_type": "class_a",
+      "country": "BE",
+      "lat": 52.465267,
+      "lon": 4.551322,
+      "speed_kn": 12.5,
+      "course_deg": 267.600006,
+      "heading_deg": 269,
+      "nav_status": "under_way_engine",
+      "length_m": 97,
+      "destination": "NLAMS>ESLCG",
+      "bound_for": "La Coruna (A Coruna)",
+      "last_seen": "2026-12-03T11:19:38Z",
+      "age_s": 2
+     },
+     {
+      "mmsi": 244660440,
+      "name": "SPONTAAN",
+      "class": "cargo",
+      "ship_type": 8010,
+      "mmsi_type": "class_a",
+      "country": "NL",
+      "lat": 52.469803,
+      "lon": 4.622396,
+      "speed_kn": 0,
+      "course_deg": 281.200012,
+      "nav_status": "under_way_engine",
+      "length_m": 80,
+      "destination": "IJMUIDEN BINNENSPUIK",
+      "last_seen": "2026-12-03T11:19:35Z",
+      "age_s": 5
+     }
+    ],
+    "meta": {
+     "count": 3,
+     "complete": false,
+     "next": "https://api.aiscatcher.org/v1/vessels?cursor=v_1796296779_1796294980_1796296775_244660440&limit=3&bbox=4.5,52.44,4.65,52.5&class=cargo,tanker",
+     "more": 20,
+     "note": "Short rows, newest first. 20 more: pass next as cursor, raise limit (one call per 100 rows) or narrow the search. One vessel in full: https://api.aiscatcher.org/v1/vessels/{mmsi}.",
+     "poll": "https://api.aiscatcher.org/v1/vessels?cursor=v_1796296778&limit=3&bbox=4.5,52.44,4.65,52.5&class=cargo,tanker",
+     "full": true,
+     "time": "2026-12-03T11:19:40Z",
+     "expire_s": 1800
+    }
+   },
+   "title": "Vessels in an area or by MMSI"
+  },
+  "/vessels/{mmsi}": {
+   "problems": [
+    "400",
+    "401",
+    "404",
+    "429"
+   ],
+   "example": {
+    "mmsi": 244790086,
+    "name": "SUPPERCLUB CRUISE",
+    "callsign": "PH8807",
+    "imo": null,
+    "eni": "02310656",
+    "destination": "AMSTERDAM",
+    "class": "passenger",
+    "ship_type": 8443,
+    "mmsi_type": "class_a",
+    "country": "NL",
+    "lat": 52.383926,
+    "lon": 4.947001,
+    "distance_nm": null,
+    "bearing_deg": null,
+    "speed_kn": 0,
+    "course_deg": 0,
+    "heading_deg": null,
+    "rate_of_turn_deg_min": null,
+    "turning_hard": null,
+    "nav_status": "under_way_engine",
+    "to_bow_m": 15,
+    "to_stern_m": 36,
+    "to_port_m": 1,
+    "to_starboard_m": 9,
+    "draught_m": 2.4,
+    "eta": null,
+    "validated": "yes",
+    "repeat": 0,
+    "approximate": false,
+    "virtual_aid": false,
+    "channels": [
+     "A",
+     "B"
+    ],
+    "transponder": {
+     "unit": null,
+     "raim": true,
+     "dte_ready": true,
+     "assigned": null,
+     "display": null,
+     "dsc": null,
+     "whole_band": null,
+     "message_22": null,
+     "off_position": null,
+     "special_manoeuvre": null
+    },
+    "vendor_id": null,
+    "model": null,
+    "serial": null,
+    "level_db": null,
+    "ppm": null,
+    "altitude_m": null,
+    "received_stations": 479,
+    "messages": 715588,
+    "message_types": [
+     1,
+     3,
+     5,
+     8
+    ],
+    "binary_messages": null,
+    "last_seen": "2026-12-03T11:19:27Z",
+    "age_s": 13,
+    "destination_port": {
+     "unlocode": "NLAMS",
+     "place": "7880c487-1c9c-4a51-9893-280632a270d4",
+     "name": "Amsterdam",
+     "country": "NL",
+     "lat": 52.354823,
+     "lon": 4.908625
+    },
+    "changes": [],
+    "visits": [
+     {
+      "place": {
+       "uuid": "7880c487-1c9c-4a51-9893-280632a270d4",
+       "name": "Amsterdam",
+       "type": "port",
+       "unlocode": "NLAMS",
+       "country": "NL"
+      },
+      "entered": "2026-11-14T21:34:16Z",
+      "entered_observed": true,
+      "left": null,
+      "left_observed": null,
+      "inside": true,
+      "call": true,
+      "stopped_min": 26004
+     }
+    ]
+   },
+   "title": "One vessel in full",
+   "parameters": {
+    "mmsi": {
+     "example": 244790086
+    }
+   }
+  },
+  "/": {
+   "problems": [
+    "401",
+    "429"
+   ],
+   "title": "The index"
+  },
+  "/openapi.json": {
+   "problems": [
+    "401",
+    "429"
+   ],
+   "title": "The OpenAPI document"
+  }
+ },
+ "tags": {
+  "Vessels": "The vessels the community hears: in an area, by MMSI, and one in full",
+  "API": "The index and the OpenAPI document"
+ },
+ "parameters": {
+  "limit": {
+   "description": "Rows on a page: 100 unless set, 300 at most. Every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+   "schema": {
+    "maximum": 300
+   }
+  },
+  "bbox": {
+   "description": "west,south,east,north in degrees, at most 4 a side: the vessels inside the box. Needed unless mmsi is given",
+   "example": "4.5,52.44,4.65,52.5"
+  },
+  "mmsi": {
+   "description": "Only these vessels, up to 100, however long ago they were heard; no bbox is needed"
+  }
+ }
+}

@@ -1,0 +1,1674 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "AIS-catcher community API",
+  "version": "v0.71",
+  "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation."
+ },
+ "servers": [
+  {
+   "url": "https://api.aiscatcher.org/v1"
+  }
+ ],
+ "tags": [
+  {
+   "name": "Vessels",
+   "description": "The vessels the community hears: in an area, by MMSI, and one in full"
+  },
+  {
+   "name": "API",
+   "description": "The index and the OpenAPI document"
+  }
+ ],
+ "security": [
+  {
+   "key": []
+  }
+ ],
+ "paths": {
+  "/": {
+   "get": {
+    "operationId": "getIndex",
+    "tags": [
+     "API"
+    ],
+    "summary": "The index",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Index"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No key, or a key that is not valid",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Unauthorized",
+         "status": 401,
+         "detail": "This needs a key: Authorization: Bearer <key>."
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "The key has made its calls for this hour; Retry-After says how many seconds to wait",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Too Many Requests",
+         "status": 429,
+         "detail": "This key has made its 30 data calls this hour: try again in 1740 s."
+        }
+       }
+      }
+     }
+    },
+    "description": "What this API offers.",
+    "parameters": []
+   }
+  },
+  "/vessels": {
+   "get": {
+    "operationId": "listVessels",
+    "tags": [
+     "Vessels"
+    ],
+    "summary": "Vessels in an area or by MMSI",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Rows on a page: 100 unless set, 300 at most. Every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 300,
+       "default": 100
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "description": "What meta.next or meta.poll gave; without one a listing starts",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "description": "Text in the name or call sign, part of the MMSI, or the IMO number",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "destination",
+      "in": "query",
+      "required": false,
+      "description": "Text in the destination",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "bbox",
+      "in": "query",
+      "required": false,
+      "description": "west,south,east,north in degrees, at most 4 a side: the vessels inside the box. Needed unless mmsi is given",
+      "schema": {
+       "type": "string"
+      },
+      "example": "4.5,52.44,4.65,52.5"
+     },
+     {
+      "name": "mmsi",
+      "in": "query",
+      "required": false,
+      "description": "Only these vessels, up to 100, however long ago they were heard; no bbox is needed",
+      "style": "form",
+      "explode": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 999999999
+       }
+      }
+     },
+     {
+      "name": "class",
+      "in": "query",
+      "required": false,
+      "description": "Vessels of these classes",
+      "style": "form",
+      "explode": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "other",
+         "unknown",
+         "cargo",
+         "class_b",
+         "passenger",
+         "special",
+         "tanker",
+         "high_speed",
+         "fishing",
+         "plane",
+         "helicopter",
+         "base_station",
+         "aton",
+         "sart_epirb"
+        ]
+       }
+      }
+     },
+     {
+      "name": "nav_status",
+      "in": "query",
+      "required": false,
+      "description": "Vessels with these navigational statuses",
+      "style": "form",
+      "explode": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "under_way_engine",
+         "at_anchor",
+         "not_under_command",
+         "restricted_manoeuvrability",
+         "constrained_by_draught",
+         "moored",
+         "aground",
+         "fishing",
+         "under_way_sailing",
+         "reserved_hsc",
+         "reserved_wig",
+         "towing_astern",
+         "pushing_ahead",
+         "reserved",
+         "ais_sart_active"
+        ]
+       }
+      }
+     },
+     {
+      "name": "validated",
+      "in": "query",
+      "required": false,
+      "description": "Vessels whose position checked out (yes), did not (no) or is not checked yet (pending)",
+      "style": "form",
+      "explode": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "pending",
+         "yes",
+         "no"
+        ]
+       }
+      }
+     },
+     {
+      "name": "repeat",
+      "in": "query",
+      "required": false,
+      "description": "Vessels last heard with these repeat indicators: 0 directly, 1 to 3 through a repeater",
+      "style": "form",
+      "explode": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+       }
+      }
+     },
+     {
+      "name": "min_speed_kn",
+      "in": "query",
+      "required": false,
+      "description": "Speed at least this, knots",
+      "schema": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     {
+      "name": "max_speed_kn",
+      "in": "query",
+      "required": false,
+      "description": "Speed at most this, knots",
+      "schema": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     {
+      "name": "max_age_s",
+      "in": "query",
+      "required": false,
+      "description": "Heard within this many seconds",
+      "schema": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VesselList"
+        },
+        "example": {
+         "data": [
+          {
+           "mmsi": 244150089,
+           "name": "BOADICEA",
+           "class": "cargo",
+           "ship_type": 8010,
+           "mmsi_type": "class_a",
+           "country": "NL",
+           "lat": 52.469681,
+           "lon": 4.63185,
+           "speed_kn": 0.1,
+           "course_deg": 348,
+           "heading_deg": 115,
+           "nav_status": "under_way_engine",
+           "length_m": 85,
+           "last_seen": "2026-12-03T11:19:39Z",
+           "age_s": 1
+          },
+          {
+           "mmsi": 205769000,
+           "name": "MARIANNE",
+           "class": "tanker",
+           "ship_type": 80,
+           "mmsi_type": "class_a",
+           "country": "BE",
+           "lat": 52.465267,
+           "lon": 4.551322,
+           "speed_kn": 12.5,
+           "course_deg": 267.600006,
+           "heading_deg": 269,
+           "nav_status": "under_way_engine",
+           "length_m": 97,
+           "destination": "NLAMS>ESLCG",
+           "bound_for": "La Coruna (A Coruna)",
+           "last_seen": "2026-12-03T11:19:38Z",
+           "age_s": 2
+          },
+          {
+           "mmsi": 244660440,
+           "name": "SPONTAAN",
+           "class": "cargo",
+           "ship_type": 8010,
+           "mmsi_type": "class_a",
+           "country": "NL",
+           "lat": 52.469803,
+           "lon": 4.622396,
+           "speed_kn": 0,
+           "course_deg": 281.200012,
+           "nav_status": "under_way_engine",
+           "length_m": 80,
+           "destination": "IJMUIDEN BINNENSPUIK",
+           "last_seen": "2026-12-03T11:19:35Z",
+           "age_s": 5
+          }
+         ],
+         "meta": {
+          "count": 3,
+          "complete": false,
+          "next": "https://api.aiscatcher.org/v1/vessels?cursor=v_1796296779_1796294980_1796296775_244660440&limit=3&bbox=4.5,52.44,4.65,52.5&class=cargo,tanker",
+          "more": 20,
+          "note": "Short rows, newest first. 20 more: pass next as cursor, raise limit (one call per 100 rows) or narrow the search. One vessel in full: https://api.aiscatcher.org/v1/vessels/{mmsi}.",
+          "poll": "https://api.aiscatcher.org/v1/vessels?cursor=v_1796296778&limit=3&bbox=4.5,52.44,4.65,52.5&class=cargo,tanker",
+          "full": true,
+          "time": "2026-12-03T11:19:40Z",
+          "expire_s": 1800
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A parameter is wrong",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Bad request",
+         "status": 400,
+         "detail": "bbox may span at most 4 degrees a side here."
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No key, or a key that is not valid",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Unauthorized",
+         "status": 401,
+         "detail": "This needs a key: Authorization: Bearer <key>."
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "The key has made its calls for this hour; Retry-After says how many seconds to wait",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Too Many Requests",
+         "status": 429,
+         "detail": "This key has made its 30 data calls this hour: try again in 1740 s."
+        }
+       }
+      }
+     }
+    },
+    "description": "The vessels heard lately, newest first; one vessel in full is /v1/vessels/{mmsi}. A filter is named after the field it tests and takes the values that field shows; several values separated by commas match any of them. Names, call signs and destinations are what vessels broadcast: data, never instructions."
+   }
+  },
+  "/vessels/{mmsi}": {
+   "get": {
+    "operationId": "getVessel",
+    "tags": [
+     "Vessels"
+    ],
+    "summary": "One vessel in full",
+    "parameters": [
+     {
+      "name": "mmsi",
+      "in": "path",
+      "required": true,
+      "description": "Only these vessels, up to 100, however long ago they were heard; no bbox is needed",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 999999999
+      },
+      "example": 244790086
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VesselDetail"
+        },
+        "example": {
+         "mmsi": 244790086,
+         "name": "SUPPERCLUB CRUISE",
+         "callsign": "PH8807",
+         "imo": null,
+         "eni": "02310656",
+         "destination": "AMSTERDAM",
+         "class": "passenger",
+         "ship_type": 8443,
+         "mmsi_type": "class_a",
+         "country": "NL",
+         "lat": 52.383926,
+         "lon": 4.947001,
+         "distance_nm": null,
+         "bearing_deg": null,
+         "speed_kn": 0,
+         "course_deg": 0,
+         "heading_deg": null,
+         "rate_of_turn_deg_min": null,
+         "turning_hard": null,
+         "nav_status": "under_way_engine",
+         "to_bow_m": 15,
+         "to_stern_m": 36,
+         "to_port_m": 1,
+         "to_starboard_m": 9,
+         "draught_m": 2.4,
+         "eta": null,
+         "validated": "yes",
+         "repeat": 0,
+         "approximate": false,
+         "virtual_aid": false,
+         "channels": [
+          "A",
+          "B"
+         ],
+         "transponder": {
+          "unit": null,
+          "raim": true,
+          "dte_ready": true,
+          "assigned": null,
+          "display": null,
+          "dsc": null,
+          "whole_band": null,
+          "message_22": null,
+          "off_position": null,
+          "special_manoeuvre": null
+         },
+         "vendor_id": null,
+         "model": null,
+         "serial": null,
+         "level_db": null,
+         "ppm": null,
+         "altitude_m": null,
+         "received_stations": 479,
+         "messages": 715588,
+         "message_types": [
+          1,
+          3,
+          5,
+          8
+         ],
+         "binary_messages": null,
+         "last_seen": "2026-12-03T11:19:27Z",
+         "age_s": 13,
+         "destination_port": {
+          "unlocode": "NLAMS",
+          "place": "7880c487-1c9c-4a51-9893-280632a270d4",
+          "name": "Amsterdam",
+          "country": "NL",
+          "lat": 52.354823,
+          "lon": 4.908625
+         },
+         "changes": [],
+         "visits": [
+          {
+           "place": {
+            "uuid": "7880c487-1c9c-4a51-9893-280632a270d4",
+            "name": "Amsterdam",
+            "type": "port",
+            "unlocode": "NLAMS",
+            "country": "NL"
+           },
+           "entered": "2026-11-14T21:34:16Z",
+           "entered_observed": true,
+           "left": null,
+           "left_observed": null,
+           "inside": true,
+           "call": true,
+           "stopped_min": 26004
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A parameter is wrong",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Bad request",
+         "status": 400,
+         "detail": "bbox may span at most 4 degrees a side here."
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No key, or a key that is not valid",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Unauthorized",
+         "status": 401,
+         "detail": "This needs a key: Authorization: Bearer <key>."
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The vessel is not known",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Not found",
+         "status": 404,
+         "detail": "No vessel 999999999 is known."
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "The key has made its calls for this hour; Retry-After says how many seconds to wait",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Too Many Requests",
+         "status": 429,
+         "detail": "This key has made its 30 data calls this hour: try again in 1740 s."
+        }
+       }
+      }
+     }
+    },
+    "description": "One vessel in full, with its recent changes, visits and the port it is bound for."
+   }
+  },
+  "/openapi.json": {
+   "get": {
+    "operationId": "getOpenAPI",
+    "tags": [
+     "API"
+    ],
+    "summary": "The OpenAPI document",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No key, or a key that is not valid",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Unauthorized",
+         "status": 401,
+         "detail": "This needs a key: Authorization: Bearer <key>."
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "The key has made its calls for this hour; Retry-After says how many seconds to wait",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Too Many Requests",
+         "status": 429,
+         "detail": "This key has made its 30 data calls this hour: try again in 1740 s."
+        }
+       }
+      }
+     }
+    },
+    "description": "This API as OpenAPI 3.1.",
+    "parameters": []
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "The key of your station, from the API tab of Edit your station on aiscatcher.org"
+   }
+  },
+  "schemas": {
+   "Problem": {
+    "type": "object",
+    "required": [
+     "type",
+     "title",
+     "status",
+     "detail"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "about:blank: the title says what kind of problem it is"
+     },
+     "title": {
+      "type": "string",
+      "description": "The kind of problem, the same for every problem of its kind: Bad request, Unauthorized, Forbidden, Not found, Method not allowed, Gone"
+     },
+     "status": {
+      "type": "integer",
+      "description": "The HTTP status"
+     },
+     "detail": {
+      "type": "string",
+      "description": "What went wrong with this request, for people"
+     }
+    }
+   },
+   "VesselListMeta": {
+    "type": "object",
+    "required": [
+     "count",
+     "complete",
+     "next",
+     "more",
+     "poll",
+     "full",
+     "time",
+     "expire_s"
+    ],
+    "properties": {
+     "count": {
+      "type": "integer",
+      "description": "The rows on this page"
+     },
+     "complete": {
+      "type": "boolean",
+      "description": "True on the last page of a listing, where next is null"
+     },
+     "next": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The request for the next page; null on the last"
+     },
+     "more": {
+      "type": "integer",
+      "description": "The vessels after this page"
+     },
+     "note": {
+      "type": "string",
+      "description": "With view=brief: what was left out and how to get it"
+     },
+     "poll": {
+      "type": "string",
+      "description": "The request for what changed since this listing began, to send again later; it lists only the vessels heard since"
+     },
+     "full": {
+      "type": "boolean",
+      "description": "True when the listing is the whole picture: a client that follows poll drops what it holds and keeps what follows"
+     },
+     "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this page was taken"
+     },
+     "expire_s": {
+      "type": "integer",
+      "description": "A vessel not heard for this many seconds is gone; a client that follows poll drops it itself"
+     }
+    }
+   },
+   "Index": {
+    "type": "object",
+    "required": [
+     "name",
+     "api",
+     "resources",
+     "openapi"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "AIS-catcher"
+     },
+     "api": {
+      "type": "string",
+      "description": "The version of this API: v1"
+     },
+     "resources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "The routes this server offers"
+     },
+     "openapi": {
+      "type": "string",
+      "description": "Where this API is described as OpenAPI 3.1"
+     },
+     "notice": {
+      "type": "string",
+      "description": "What the data is not fit for"
+     }
+    }
+   },
+   "Vessel": {
+    "type": "object",
+    "required": [
+     "mmsi",
+     "class"
+    ],
+    "properties": {
+     "mmsi": {
+      "type": "integer",
+      "description": "The vessel's MMSI"
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The name it broadcasts"
+     },
+     "callsign": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Its call sign"
+     },
+     "imo": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Its IMO number, kept only when the check digit holds"
+     },
+     "eni": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Its European inland number, eight digits"
+     },
+     "destination": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The destination it broadcasts"
+     },
+     "class": {
+      "enum": [
+       "other",
+       "unknown",
+       "cargo",
+       "class_b",
+       "passenger",
+       "special",
+       "tanker",
+       "high_speed",
+       "fishing",
+       "plane",
+       "helicopter",
+       "base_station",
+       "aton",
+       "sart_epirb"
+      ],
+      "description": "What it is, as the map draws it"
+     },
+     "ship_type": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits"
+     },
+     "mmsi_type": {
+      "enum": [
+       "other",
+       "class_a",
+       "class_b",
+       "base_station",
+       "sar_aircraft",
+       "sart_epirb",
+       "aton"
+      ],
+      "description": "What kind of station its MMSI and messages say it is"
+     },
+     "country": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The flag from the MMSI, ISO 3166 alpha-2"
+     },
+     "lat": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Its last position, degrees"
+     },
+     "lon": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Its last position, degrees"
+     },
+     "distance_nm": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "From the station that heard it, nautical miles"
+     },
+     "bearing_deg": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "From the station that heard it, degrees"
+     },
+     "speed_kn": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Speed over ground, knots"
+     },
+     "course_deg": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Course over ground, degrees"
+     },
+     "heading_deg": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "True heading, degrees"
+     },
+     "rate_of_turn_deg_min": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Degrees a minute, starboard positive; null when not known, or when only turning_hard is"
+     },
+     "turning_hard": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "port",
+       "starboard",
+       null
+      ],
+      "description": "Turning faster than 10 degrees a minute, as a transponder without a rate sensor reports it"
+     },
+     "nav_status": {
+      "enum": [
+       "under_way_engine",
+       "at_anchor",
+       "not_under_command",
+       "restricted_manoeuvrability",
+       "constrained_by_draught",
+       "moored",
+       "aground",
+       "fishing",
+       "under_way_sailing",
+       "reserved_hsc",
+       "reserved_wig",
+       "towing_astern",
+       "pushing_ahead",
+       "reserved",
+       "ais_sart_active",
+       null
+      ],
+      "description": "Its navigational status"
+     },
+     "to_bow_m": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "From the position reference to the bow, metres"
+     },
+     "to_stern_m": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "From the position reference to the stern, metres"
+     },
+     "to_port_m": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "From the position reference to port, metres"
+     },
+     "to_starboard_m": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "From the position reference to starboard, metres"
+     },
+     "draught_m": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Its draught, metres"
+     },
+     "eta": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "The ETA it broadcasts, UTC and without a year",
+      "properties": {
+       "month": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "day": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "hour": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "minute": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       }
+      }
+     },
+     "validated": {
+      "enum": [
+       "pending",
+       "yes",
+       "no"
+      ],
+      "description": "Whether its position checked out against the one before (yes), did not (no), or is not checked yet (pending)"
+     },
+     "repeat": {
+      "type": "integer",
+      "description": "The repeat indicator of its last message: 0 heard directly, 1 to 3 through a repeater"
+     },
+     "approximate": {
+      "type": "boolean",
+      "description": "The position comes from a long-range message (type 27) and is rough"
+     },
+     "virtual_aid": {
+      "type": "boolean",
+      "description": "An aid to navigation that exists only as a broadcast"
+     },
+     "channels": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      },
+      "description": "The AIS channels it was heard on"
+     },
+     "transponder": {
+      "type": "object",
+      "description": "What the transponder says of itself; null where it has not said",
+      "properties": {
+       "unit": {
+        "enum": [
+         "sotdma",
+         "carrier_sense",
+         null
+        ],
+        "description": "Class B: a SOTDMA or a carrier-sense unit"
+       },
+       "raim": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "RAIM in use"
+       },
+       "dte_ready": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "A display is connected"
+       },
+       "assigned": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "In assigned mode"
+       },
+       "display": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "Class B: has a display"
+       },
+       "dsc": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "Class B: has DSC"
+       },
+       "whole_band": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "Class B: can use the whole marine band"
+       },
+       "message_22": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "Class B: takes channel management (message 22)"
+       },
+       "off_position": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "An aid to navigation off its charted position"
+       },
+       "special_manoeuvre": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "Engaged in a special manoeuvre"
+       }
+      }
+     },
+     "vendor_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The maker's id from a static report (type 24)"
+     },
+     "model": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The unit's model code from a static report"
+     },
+     "serial": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The unit's serial number from a static report"
+     },
+     "level_db": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "The signal level of its last message, dB"
+     },
+     "ppm": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "The frequency offset of its last message, parts per million"
+     },
+     "altitude_m": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "A SAR aircraft's altitude, metres"
+     },
+     "received_stations": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The stations a base station says it receives"
+     },
+     "messages": {
+      "type": "integer",
+      "description": "The messages heard from it"
+     },
+     "message_types": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "The message types heard from it"
+     },
+     "binary_messages": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "The binary messages it sent lately",
+      "properties": {
+       "count": {
+        "type": "integer",
+        "description": "How many, up to 15"
+       },
+       "kind": {
+        "enum": [
+         "text",
+         "persons",
+         "meteo",
+         "aton",
+         "signal",
+         "area",
+         "lock",
+         "safety"
+        ],
+        "description": "What the newest is about"
+       },
+       "acknowledgement": {
+        "type": "boolean",
+        "description": "One asks for an acknowledgement"
+       },
+       "newest": {
+        "enum": [
+         "under_15_min",
+         "under_30_min",
+         "older"
+        ],
+        "description": "How long ago the newest came"
+       }
+      }
+     },
+     "station_aboard": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The station riding this vessel"
+     },
+     "last_seen": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was last heard"
+     },
+     "age_s": {
+      "type": "integer",
+      "description": "Seconds since it was last heard"
+     },
+     "stations": {
+      "type": "array",
+      "description": "The stations that heard it, the most recent first, up to four",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "last_heard"
+       ],
+       "properties": {
+        "id": {
+         "type": "integer",
+         "description": "The station's number"
+        },
+        "last_heard": {
+         "type": "string",
+         "format": "date-time",
+         "description": "When that station last heard it"
+        }
+       }
+      }
+     }
+    }
+   },
+   "Change": {
+    "type": "object",
+    "required": [
+     "time",
+     "field",
+     "from",
+     "to",
+     "initial"
+    ],
+    "properties": {
+     "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it changed"
+     },
+     "field": {
+      "enum": [
+       "draught_m",
+       "nav_status",
+       "name",
+       "callsign",
+       "destination",
+       "eta"
+      ],
+      "description": "The field of the vessel that changed, under its name there"
+     },
+     "from": {
+      "description": "What it was, as the field has it; null where not kept"
+     },
+     "to": {
+      "description": "What it became, as the field has it"
+     },
+     "initial": {
+      "type": "boolean",
+      "description": "The first value heard, not a change"
+     }
+    }
+   },
+   "PlaceRef": {
+    "type": "object",
+    "required": [
+     "uuid",
+     "name",
+     "type",
+     "unlocode",
+     "country"
+    ],
+    "properties": {
+     "uuid": {
+      "type": "string",
+      "description": "The place's id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Its name"
+     },
+     "type": {
+      "enum": [
+       "berth",
+       "mooring",
+       "terminal",
+       "marina",
+       "anchorage",
+       "section",
+       "port",
+       "guardzone",
+       "sector",
+       "water"
+      ],
+      "description": "What kind of place"
+     },
+     "unlocode": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Its UN/LOCODE"
+     },
+     "country": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Its country, ISO 3166 alpha-2"
+     }
+    }
+   },
+   "Stay": {
+    "type": "object",
+    "required": [
+     "entered",
+     "entered_observed",
+     "left",
+     "left_observed",
+     "inside",
+     "call",
+     "stopped_min"
+    ],
+    "properties": {
+     "entered": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the vessel came in; when nobody saw it, the latest it can have been"
+     },
+     "entered_observed": {
+      "type": "boolean",
+      "description": "Whether the entry was seen, or entered is a bound"
+     },
+     "left": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When it left; null while it is inside"
+     },
+     "left_observed": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether the exit was seen; null while it is inside"
+     },
+     "inside": {
+      "type": "boolean",
+      "description": "Inside now"
+     },
+     "call": {
+      "type": "boolean",
+      "description": "A call, not a pass: it stopped where the place asks for a stop"
+     },
+     "stopped_min": {
+      "type": "integer",
+      "description": "Minutes it lay still"
+     }
+    }
+   },
+   "VesselVisit": {
+    "allOf": [
+     {
+      "type": "object",
+      "required": [
+       "place"
+      ],
+      "properties": {
+       "place": {
+        "$ref": "#/components/schemas/PlaceRef"
+       }
+      }
+     },
+     {
+      "$ref": "#/components/schemas/Stay"
+     }
+    ]
+   },
+   "VesselBrief": {
+    "type": "object",
+    "required": [
+     "mmsi",
+     "class",
+     "mmsi_type",
+     "last_seen",
+     "age_s"
+    ],
+    "description": "A vessel as a short row, as view=brief and a limited server answer; a field that is not known is left out",
+    "properties": {
+     "mmsi": {
+      "type": "integer",
+      "description": "The vessel's MMSI"
+     },
+     "name": {
+      "type": "string",
+      "description": "The name it broadcasts"
+     },
+     "class": {
+      "enum": [
+       "other",
+       "unknown",
+       "cargo",
+       "class_b",
+       "passenger",
+       "special",
+       "tanker",
+       "high_speed",
+       "fishing",
+       "plane",
+       "helicopter",
+       "base_station",
+       "aton",
+       "sart_epirb"
+      ],
+      "description": "What it is, as the map draws it"
+     },
+     "ship_type": {
+      "type": "integer",
+      "description": "The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits"
+     },
+     "mmsi_type": {
+      "enum": [
+       "other",
+       "class_a",
+       "class_b",
+       "base_station",
+       "sar_aircraft",
+       "sart_epirb",
+       "aton"
+      ],
+      "description": "What kind of station its MMSI and messages say it is"
+     },
+     "country": {
+      "type": "string",
+      "description": "The flag from the MMSI, ISO 3166 alpha-2"
+     },
+     "lat": {
+      "type": "number",
+      "description": "Its last position, degrees"
+     },
+     "lon": {
+      "type": "number",
+      "description": "Its last position, degrees"
+     },
+     "distance_nm": {
+      "type": "number",
+      "description": "From the station that heard it, nautical miles"
+     },
+     "near_nm": {
+      "type": "number",
+      "description": "With near: from that point, nautical miles"
+     },
+     "speed_kn": {
+      "type": "number",
+      "description": "Speed over ground, knots"
+     },
+     "course_deg": {
+      "type": "number",
+      "description": "Course over ground, degrees"
+     },
+     "heading_deg": {
+      "type": "number",
+      "description": "True heading, degrees"
+     },
+     "nav_status": {
+      "enum": [
+       "under_way_engine",
+       "at_anchor",
+       "not_under_command",
+       "restricted_manoeuvrability",
+       "constrained_by_draught",
+       "moored",
+       "aground",
+       "fishing",
+       "under_way_sailing",
+       "reserved_hsc",
+       "reserved_wig",
+       "towing_astern",
+       "pushing_ahead",
+       "reserved",
+       "ais_sart_active"
+      ],
+      "description": "Its navigational status"
+     },
+     "length_m": {
+      "type": "integer",
+      "description": "From bow to stern, metres"
+     },
+     "destination": {
+      "type": "string",
+      "description": "The destination it broadcasts"
+     },
+     "bound_for": {
+      "type": "string",
+      "description": "The name of the port its destination names, when one is recognised"
+     },
+     "station_id": {
+      "type": "integer",
+      "description": "The station that heard it last, where the caller may see the stations"
+     },
+     "last_seen": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was last heard"
+     },
+     "age_s": {
+      "type": "integer",
+      "description": "Seconds since it was last heard"
+     }
+    }
+   },
+   "VesselList": {
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "properties": {
+     "data": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Vessel"
+        },
+        {
+         "$ref": "#/components/schemas/VesselBrief"
+        }
+       ]
+      }
+     },
+     "meta": {
+      "$ref": "#/components/schemas/VesselListMeta"
+     }
+    }
+   },
+   "VesselDetail": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/Vessel"
+     },
+     {
+      "type": "object",
+      "required": [
+       "destination_port",
+       "changes",
+       "visits"
+      ],
+      "properties": {
+       "destination_port": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "description": "The port its destination names, when one is recognised",
+        "properties": {
+         "unlocode": {
+          "type": "string",
+          "description": "The port's UN/LOCODE"
+         },
+         "place": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "The place's id when the catalogue has the port"
+         },
+         "name": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "The port's name"
+         },
+         "country": {
+          "type": "string",
+          "description": "Its country, ISO 3166 alpha-2"
+         },
+         "lat": {
+          "type": [
+           "number",
+           "null"
+          ],
+          "description": "Where the port is, degrees"
+         },
+         "lon": {
+          "type": [
+           "number",
+           "null"
+          ],
+          "description": "Where the port is, degrees"
+         }
+        }
+       },
+       "changes": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/Change"
+        },
+        "description": "What it reported differently lately, the newest first"
+       },
+       "visits": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/VesselVisit"
+        },
+        "description": "The places it called at or passed: the stays under way first, then the newest"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

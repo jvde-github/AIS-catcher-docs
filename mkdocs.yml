@@ -159,6 +159,8 @@ nav:
       - API:
           - Overview: api/overview.md
           - Reference: api/reference.md
+          - Community API: api/community.md
+          - Community API Reference: api/community-reference.html
           - Webhooks: api/webhooks.md
           - Home Assistant and MQTT: api/home-assistant.md
           - Python (aiscat): tools/python.md

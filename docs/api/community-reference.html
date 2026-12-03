@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Community API reference - AIS-catcher</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Every request of the AIS-catcher community API with its parameters, answers and examples." />
+    <link rel="icon" href="../assets/logo.svg" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.86.1"></script>
+    <script>
+      Scalar.createApiReference('#app', {
+        url: 'community-openapi.json',
+        telemetry: false,
+        showDeveloperTools: 'never',
+        agent: { disabled: true },
+        mcp: { disabled: true },
+        hideTestRequestButton: true,
+        hideClientButton: true,
+        defaultHttpClient: { targetKey: 'shell', clientKey: 'curl' },
+        metaData: { title: 'Community API reference - AIS-catcher' },
+      })
+    </script>
+  </body>
+</html>
