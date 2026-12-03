@@ -463,7 +463,7 @@ Every field of [Figures](#figures), and:
 | `destination` | string or null | The destination it broadcasts |
 | `class` | one of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb` | What it is, as the map draws it |
 | `ship_type` | integer or null | The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits |
-| `mmsi_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of station its MMSI and messages say it is |
+| `transponder_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of AIS transponder its MMSI and messages say it is |
 | `country` | string or null | The flag from the MMSI, ISO 3166 alpha-2 |
 | `lat` | number or null | Its last position, degrees |
 | `lon` | number or null | Its last position, degrees |
@@ -570,6 +570,39 @@ Every field of [Stay](#stay), and:
 |---|---|---|
 | `mmsi` | integer | The vessel's MMSI |
 | `name` | string or null | The name it broadcasts |
+
+### VesselBrief
+
+A vessel as a short row, as view=brief and a limited server answer; a field that is not known is left out.
+
+| Field | Type | Description |
+|---|---|---|
+| `mmsi` | integer | The vessel's MMSI |
+| `name` | string | The name it broadcasts |
+| `callsign` | string | Its call sign |
+| `class` | one of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb` | What it is, as the map draws it |
+| `ship_type` | integer | The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits |
+| `transponder_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of AIS transponder its MMSI and messages say it is |
+| `country` | string | The flag from the MMSI, ISO 3166 alpha-2 |
+| `lat` | number | Its last position, degrees |
+| `lon` | number | Its last position, degrees |
+| `distance_nm` | number | From the station that heard it, nautical miles |
+| `near_nm` | number | With near: from that point, nautical miles |
+| `speed_kn` | number | Speed over ground, knots |
+| `course_deg` | number | Course over ground, degrees |
+| `heading_deg` | number | True heading, degrees |
+| `nav_status` | one of `under_way_engine`, `at_anchor`, `not_under_command`, `restricted_manoeuvrability`, `constrained_by_draught`, `moored`, `aground`, `fishing`, `under_way_sailing`, `reserved_hsc`, `reserved_wig`, `towing_astern`, `pushing_ahead`, `reserved`, `ais_sart_active` | Its navigational status |
+| `length_m` | integer | From bow to stern, metres |
+| `beam_m` | integer | Its beam, from port to starboard, metres |
+| `destination` | string | The destination it broadcasts |
+| `bound_for` | string | The name of the port its destination names, when one is recognised |
+| `station_id` | integer | The station that heard it last, where the caller may see the stations |
+| `last_seen` | time | When it was last heard |
+| `age_s` | integer | Seconds since it was last heard |
+
+### VesselList
+
+A list: `data` holds [Vessel](#vessel) or [VesselBrief](#vesselbrief) rows, `meta` is [VesselListMeta](#vessellistmeta).
 
 ### VesselDetail
 
@@ -772,10 +805,6 @@ Its fields depend on the kind of output.
 ### StationList
 
 A list: `data` holds [Station](#station) rows, `meta` is [ListMeta](#listmeta).
-
-### VesselList
-
-A list: `data` holds [Vessel](#vessel) rows, `meta` is [VesselListMeta](#vessellistmeta).
 
 ### Track
 

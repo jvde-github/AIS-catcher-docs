@@ -296,7 +296,7 @@
            "name": "BOADICEA",
            "class": "cargo",
            "ship_type": 8010,
-           "mmsi_type": "class_a",
+           "transponder_type": "class_a",
            "country": "NL",
            "lat": 52.469681,
            "lon": 4.63185,
@@ -313,7 +313,7 @@
            "name": "MARIANNE",
            "class": "tanker",
            "ship_type": 80,
-           "mmsi_type": "class_a",
+           "transponder_type": "class_a",
            "country": "BE",
            "lat": 52.465267,
            "lon": 4.551322,
@@ -332,7 +332,7 @@
            "name": "SPONTAAN",
            "class": "cargo",
            "ship_type": 8010,
-           "mmsi_type": "class_a",
+           "transponder_type": "class_a",
            "country": "NL",
            "lat": 52.469803,
            "lon": 4.622396,
@@ -450,7 +450,7 @@
          "destination": "AMSTERDAM",
          "class": "passenger",
          "ship_type": 8443,
-         "mmsi_type": "class_a",
+         "transponder_type": "class_a",
          "country": "NL",
          "lat": 52.383926,
          "lon": 4.947001,
@@ -857,7 +857,7 @@
       ],
       "description": "The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits"
      },
-     "mmsi_type": {
+     "transponder_type": {
       "enum": [
        "other",
        "class_a",
@@ -867,7 +867,7 @@
        "sart_epirb",
        "aton"
       ],
-      "description": "What kind of station its MMSI and messages say it is"
+      "description": "What kind of AIS transponder its MMSI and messages say it is"
      },
      "country": {
       "type": [
@@ -1440,7 +1440,7 @@
     "required": [
      "mmsi",
      "class",
-     "mmsi_type",
+     "transponder_type",
      "last_seen",
      "age_s"
     ],
@@ -1453,6 +1453,10 @@
      "name": {
       "type": "string",
       "description": "The name it broadcasts"
+     },
+     "callsign": {
+      "type": "string",
+      "description": "Its call sign"
      },
      "class": {
       "enum": [
@@ -1477,7 +1481,7 @@
       "type": "integer",
       "description": "The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits"
      },
-     "mmsi_type": {
+     "transponder_type": {
       "enum": [
        "other",
        "class_a",
@@ -1487,7 +1491,7 @@
        "sart_epirb",
        "aton"
       ],
-      "description": "What kind of station its MMSI and messages say it is"
+      "description": "What kind of AIS transponder its MMSI and messages say it is"
      },
      "country": {
       "type": "string",
@@ -1544,6 +1548,10 @@
      "length_m": {
       "type": "integer",
       "description": "From bow to stern, metres"
+     },
+     "beam_m": {
+      "type": "integer",
+      "description": "Its beam, from port to starboard, metres"
      },
      "destination": {
       "type": "string",

@@ -58,7 +58,7 @@ A request that is refused for its parameters (`400`, `403`, `404`) counts as a c
                      headers={"Authorization": "Bearer " + os.environ["KEY"]})
     r.raise_for_status()
     for v in r.json()["data"]:
-        print(v["mmsi"], v.get("name"), v["mmsi_type"], v.get("ship_type"), v.get("speed_kn"))
+        print(v["mmsi"], v.get("name"), v["transponder_type"], v.get("ship_type"), v.get("speed_kn"))
     print(r.headers["X-RateLimit-Remaining"], "calls left this hour")
     ```
 
@@ -69,7 +69,7 @@ A request that is refused for its parameters (`400`, `403`, `404`) counts as a c
       headers: { Authorization: `Bearer ${process.env.KEY}` }
     });
     const { data, meta } = await res.json();
-    for (const v of data) console.log(v.mmsi, v.name, v.mmsi_type, v.ship_type, v.speed_kn);
+    for (const v of data) console.log(v.mmsi, v.name, v.transponder_type, v.ship_type, v.speed_kn);
     ```
 
 The answer is a list of short rows and a `meta` block (here with `limit=3`):
@@ -78,17 +78,17 @@ The answer is a list of short rows and a `meta` block (here with `limit=3`):
 {
   "data": [
     { "mmsi": 244150089, "name": "BOADICEA", "class": "cargo", "ship_type": 8010,
-      "mmsi_type": "class_a", "country": "NL", "lat": 52.469681, "lon": 4.63185,
+      "transponder_type": "class_a", "country": "NL", "lat": 52.469681, "lon": 4.63185,
       "speed_kn": 0.1, "course_deg": 348, "heading_deg": 115,
       "nav_status": "under_way_engine", "length_m": 85, "last_seen": "2026-12-03T11:19:39Z",
       "age_s": 1 },
     { "mmsi": 205769000, "name": "MARIANNE", "class": "tanker", "ship_type": 80,
-      "mmsi_type": "class_a", "country": "BE", "lat": 52.465267, "lon": 4.551322,
+      "transponder_type": "class_a", "country": "BE", "lat": 52.465267, "lon": 4.551322,
       "speed_kn": 12.5, "course_deg": 267.600006, "heading_deg": 269,
       "nav_status": "under_way_engine", "length_m": 97, "destination": "NLAMS>ESLCG",
       "bound_for": "La Coruna (A Coruna)", "last_seen": "2026-12-03T11:19:38Z", "age_s": 2 },
     { "mmsi": 244660440, "name": "SPONTAAN", "class": "cargo", "ship_type": 8010,
-      "mmsi_type": "class_a", "country": "NL", "lat": 52.469803, "lon": 4.622396,
+      "transponder_type": "class_a", "country": "NL", "lat": 52.469803, "lon": 4.622396,
       "speed_kn": 0, "course_deg": 281.200012, "nav_status": "under_way_engine",
       "length_m": 80, "destination": "IJMUIDEN BINNENSPUIK",
       "last_seen": "2026-12-03T11:19:35Z", "age_s": 5 }
@@ -107,8 +107,8 @@ The answer is a list of short rows and a `meta` block (here with `limit=3`):
 }
 ```
 
-- **Short rows**: a list always answers [short rows](#vesselbrief). A field that is not known is left out, so read `name`, `ship_type`, `lat` and the others as optional. `mmsi`, `class`, `mmsi_type`, `last_seen` and `age_s` are always there.
-- **Everything with a position**: a box also holds base stations and aids to navigation. Filter with `class` or read `mmsi_type` to keep the ships.
+- **Short rows**: a list always answers [short rows](#vesselbrief). A field that is not known is left out, so read `name`, `ship_type`, `lat` and the others as optional. `mmsi`, `class`, `transponder_type`, `last_seen` and `age_s` are always there.
+- **Everything with a position**: a box also holds base stations and aids to navigation. Filter with `class` or read `transponder_type` to keep the ships.
 - **Filters**: `class`, `nav_status`, `q`, `destination`, `max_age_s` and the speed filters narrow the list; see [the parameters](#get-v1vessels).
 - **More rows**: `meta.next` is the request for the next page, `null` on the last; `meta.more` says how many rows remain.
 
@@ -144,7 +144,7 @@ curl -H "Authorization: Bearer $KEY" "https://api.aiscatcher.org/v1/vessels/2447
   "destination": "AMSTERDAM",
   "class": "passenger",
   "ship_type": 8443,
-  "mmsi_type": "class_a",
+  "transponder_type": "class_a",
   "country": "NL",
   "lat": 52.383926,
   "lon": 4.947001,
@@ -223,11 +223,11 @@ curl -H "Authorization: Bearer $KEY" "https://api.aiscatcher.org/v1/vessels/2447
 
 In the full record a field that is not known is `null` rather than left out. The fields are listed under [VesselDetail](#vesseldetail).
 
-## What kind of vessel: `mmsi_type`, `ship_type` and `class`
+## What kind of vessel: `transponder_type`, `ship_type` and `class`
 
 Three fields say what a row is. They are in the short rows and in the full record.
 
-**`mmsi_type`** is the kind of AIS station, from its MMSI and the messages it sends:
+**`transponder_type`** is the kind of AIS transponder, from its MMSI and the messages it sends:
 
 | Value | Meaning |
 |---|---|
@@ -269,10 +269,10 @@ Three fields say what a row is. They are in the short rows and in the full recor
 
 - a vessel whose ship type has a group of its own is `cargo`, `tanker`, `passenger`, `high_speed`, `fishing` or `special` (the types 50 to 59), whichever transponder it has;
 - a class B vessel with another type, or none, is `class_b`;
-- a class A vessel with another type is `other`, and one that has sent no type is `unknown`, as is anything whose `mmsi_type` is `other`;
+- a class A vessel with another type is `other`, and one that has sent no type is `unknown`, as is anything whose `transponder_type` is `other`;
 - what is not a vessel is `base_station`, `aton`, `sart_epirb`, `plane` or `helicopter`.
 
-So a class B yacht that reports type 36 reads `"class": "class_b", "ship_type": 36, "mmsi_type": "class_b"`, and a class B ferry that reports type 60 reads `"class": "passenger", "ship_type": 60, "mmsi_type": "class_b"`.
+So a class B yacht that reports type 36 reads `"class": "class_b", "ship_type": 36, "transponder_type": "class_b"`, and a class B ferry that reports type 60 reads `"class": "passenger", "ship_type": 60, "transponder_type": "class_b"`.
 
 ## Keeping up to date
 
@@ -425,7 +425,7 @@ Answers the document as `application/json`. Operation `getOpenAPI`.
 | `destination` | string or null | The destination it broadcasts |
 | `class` | one of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb` | What it is, as the map draws it |
 | `ship_type` | integer or null | The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits |
-| `mmsi_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of station its MMSI and messages say it is |
+| `transponder_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of AIS transponder its MMSI and messages say it is |
 | `country` | string or null | The flag from the MMSI, ISO 3166 alpha-2 |
 | `lat` | number or null | Its last position, degrees |
 | `lon` | number or null | Its last position, degrees |
@@ -532,9 +532,10 @@ A vessel as a short row, as view=brief and a limited server answer; a field that
 |---|---|---|
 | `mmsi` | integer | The vessel's MMSI |
 | `name` | string | The name it broadcasts |
+| `callsign` | string | Its call sign |
 | `class` | one of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb` | What it is, as the map draws it |
 | `ship_type` | integer | The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits |
-| `mmsi_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of station its MMSI and messages say it is |
+| `transponder_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of AIS transponder its MMSI and messages say it is |
 | `country` | string | The flag from the MMSI, ISO 3166 alpha-2 |
 | `lat` | number | Its last position, degrees |
 | `lon` | number | Its last position, degrees |
@@ -545,6 +546,7 @@ A vessel as a short row, as view=brief and a limited server answer; a field that
 | `heading_deg` | number | True heading, degrees |
 | `nav_status` | one of `under_way_engine`, `at_anchor`, `not_under_command`, `restricted_manoeuvrability`, `constrained_by_draught`, `moored`, `aground`, `fishing`, `under_way_sailing`, `reserved_hsc`, `reserved_wig`, `towing_astern`, `pushing_ahead`, `reserved`, `ais_sart_active` | Its navigational status |
 | `length_m` | integer | From bow to stern, metres |
+| `beam_m` | integer | Its beam, from port to starboard, metres |
 | `destination` | string | The destination it broadcasts |
 | `bound_for` | string | The name of the port its destination names, when one is recognised |
 | `station_id` | integer | The station that heard it last, where the caller may see the stations |
