@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261203164204">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261203203131">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261203164204">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261203203131">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261203164204">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261203203131">
   
 
   </head>
@@ -3496,10 +3496,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-kind-of-vessel-mmsi_type-ship_type-and-class" class="md-nav__link">
+  <a href="#what-kind-of-vessel-transponder_type-ship_type-and-class" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What kind of vessel: mmsi_type, ship_type and class
+        What kind of vessel: transponder_type, ship_type and class
       
     </span>
   </a>
@@ -4160,10 +4160,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-kind-of-vessel-mmsi_type-ship_type-and-class" class="md-nav__link">
+  <a href="#what-kind-of-vessel-transponder_type-ship_type-and-class" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What kind of vessel: mmsi_type, ship_type and class
+        What kind of vessel: transponder_type, ship_type and class
       
     </span>
   </a>
@@ -4576,7 +4576,7 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
                  <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="s2">"Bearer "</span> <span class="o">+</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"KEY"</span><span class="p">]})</span>
 <span class="n">r</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"data"</span><span class="p">]:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">"mmsi"</span><span class="p">],</span> <span class="n">v</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">),</span> <span class="n">v</span><span class="p">[</span><span class="s2">"mmsi_type"</span><span class="p">],</span> <span class="n">v</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ship_type"</span><span class="p">),</span> <span class="n">v</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"speed_kn"</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">"mmsi"</span><span class="p">],</span> <span class="n">v</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">),</span> <span class="n">v</span><span class="p">[</span><span class="s2">"transponder_type"</span><span class="p">],</span> <span class="n">v</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ship_type"</span><span class="p">),</span> <span class="n">v</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"speed_kn"</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"X-RateLimit-Remaining"</span><span class="p">],</span> <span class="s2">"calls left this hour"</span><span class="p">)</span>
 </code></pre></div>
 </div>
@@ -4585,7 +4585,7 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">KEY</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">}</span>
 <span class="p">});</span>
 <span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">meta</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">data</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">v</span><span class="p">.</span><span class="nx">mmsi</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">mmsi_type</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">ship_type</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">speed_kn</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">data</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">v</span><span class="p">.</span><span class="nx">mmsi</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">transponder_type</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">ship_type</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">speed_kn</span><span class="p">);</span>
 </code></pre></div>
 </div>
 </div>
@@ -4594,17 +4594,17 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"mmsi"</span><span class="p">:</span><span class="w"> </span><span class="mi">244150089</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BOADICEA"</span><span class="p">,</span><span class="w"> </span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cargo"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ship_type"</span><span class="p">:</span><span class="w"> </span><span class="mi">8010</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mmsi_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"class_a"</span><span class="p">,</span><span class="w"> </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">52.469681</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.63185</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transponder_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"class_a"</span><span class="p">,</span><span class="w"> </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">52.469681</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.63185</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"speed_kn"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="nt">"course_deg"</span><span class="p">:</span><span class="w"> </span><span class="mi">348</span><span class="p">,</span><span class="w"> </span><span class="nt">"heading_deg"</span><span class="p">:</span><span class="w"> </span><span class="mi">115</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"nav_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"under_way_engine"</span><span class="p">,</span><span class="w"> </span><span class="nt">"length_m"</span><span class="p">:</span><span class="w"> </span><span class="mi">85</span><span class="p">,</span><span class="w"> </span><span class="nt">"last_seen"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-03T11:19:39Z"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"age_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"mmsi"</span><span class="p">:</span><span class="w"> </span><span class="mi">205769000</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MARIANNE"</span><span class="p">,</span><span class="w"> </span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tanker"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ship_type"</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mmsi_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"class_a"</span><span class="p">,</span><span class="w"> </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BE"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">52.465267</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.551322</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transponder_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"class_a"</span><span class="p">,</span><span class="w"> </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BE"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">52.465267</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.551322</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"speed_kn"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.5</span><span class="p">,</span><span class="w"> </span><span class="nt">"course_deg"</span><span class="p">:</span><span class="w"> </span><span class="mf">267.600006</span><span class="p">,</span><span class="w"> </span><span class="nt">"heading_deg"</span><span class="p">:</span><span class="w"> </span><span class="mi">269</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"nav_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"under_way_engine"</span><span class="p">,</span><span class="w"> </span><span class="nt">"length_m"</span><span class="p">:</span><span class="w"> </span><span class="mi">97</span><span class="p">,</span><span class="w"> </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NLAMS&gt;ESLCG"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"bound_for"</span><span class="p">:</span><span class="w"> </span><span class="s2">"La Coruna (A Coruna)"</span><span class="p">,</span><span class="w"> </span><span class="nt">"last_seen"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-03T11:19:38Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"age_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"mmsi"</span><span class="p">:</span><span class="w"> </span><span class="mi">244660440</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SPONTAAN"</span><span class="p">,</span><span class="w"> </span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cargo"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ship_type"</span><span class="p">:</span><span class="w"> </span><span class="mi">8010</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mmsi_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"class_a"</span><span class="p">,</span><span class="w"> </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">52.469803</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.622396</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transponder_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"class_a"</span><span class="p">,</span><span class="w"> </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">52.469803</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.622396</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"speed_kn"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"course_deg"</span><span class="p">:</span><span class="w"> </span><span class="mf">281.200012</span><span class="p">,</span><span class="w"> </span><span class="nt">"nav_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"under_way_engine"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"length_m"</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IJMUIDEN BINNENSPUIK"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"last_seen"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-03T11:19:35Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"age_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">}</span>
@@ -4623,8 +4623,8 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <span class="p">}</span>
 </code></pre></div>
 <ul>
-<li><strong>Short rows</strong>: a list always answers <a href="#vesselbrief">short rows</a>. A field that is not known is left out, so read <code>name</code>, <code>ship_type</code>, <code>lat</code> and the others as optional. <code>mmsi</code>, <code>class</code>, <code>mmsi_type</code>, <code>last_seen</code> and <code>age_s</code> are always there.</li>
-<li><strong>Everything with a position</strong>: a box also holds base stations and aids to navigation. Filter with <code>class</code> or read <code>mmsi_type</code> to keep the ships.</li>
+<li><strong>Short rows</strong>: a list always answers <a href="#vesselbrief">short rows</a>. A field that is not known is left out, so read <code>name</code>, <code>ship_type</code>, <code>lat</code> and the others as optional. <code>mmsi</code>, <code>class</code>, <code>transponder_type</code>, <code>last_seen</code> and <code>age_s</code> are always there.</li>
+<li><strong>Everything with a position</strong>: a box also holds base stations and aids to navigation. Filter with <code>class</code> or read <code>transponder_type</code> to keep the ships.</li>
 <li><strong>Filters</strong>: <code>class</code>, <code>nav_status</code>, <code>q</code>, <code>destination</code>, <code>max_age_s</code> and the speed filters narrow the list; see <a href="#get-v1vessels">the parameters</a>.</li>
 <li><strong>More rows</strong>: <code>meta.next</code> is the request for the next page, <code>null</code> on the last; <code>meta.more</code> says how many rows remain.</li>
 </ul>
@@ -4652,7 +4652,7 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <span class="w">  </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AMSTERDAM"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passenger"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"ship_type"</span><span class="p">:</span><span class="w"> </span><span class="mi">8443</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"mmsi_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"class_a"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"transponder_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"class_a"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">52.383926</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.947001</span><span class="p">,</span>
@@ -4729,9 +4729,9 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <span class="p">}</span>
 </code></pre></div>
 <p>In the full record a field that is not known is <code>null</code> rather than left out. The fields are listed under <a href="#vesseldetail">VesselDetail</a>.</p>
-<h2 id="what-kind-of-vessel-mmsi_type-ship_type-and-class">What kind of vessel: <code>mmsi_type</code>, <code>ship_type</code> and <code>class</code><a class="headerlink" href="#what-kind-of-vessel-mmsi_type-ship_type-and-class" title="Permanent link">&para;</a></h2>
+<h2 id="what-kind-of-vessel-transponder_type-ship_type-and-class">What kind of vessel: <code>transponder_type</code>, <code>ship_type</code> and <code>class</code><a class="headerlink" href="#what-kind-of-vessel-transponder_type-ship_type-and-class" title="Permanent link">&para;</a></h2>
 <p>Three fields say what a row is. They are in the short rows and in the full record.</p>
-<p><strong><code>mmsi_type</code></strong> is the kind of AIS station, from its MMSI and the messages it sends:</p>
+<p><strong><code>transponder_type</code></strong> is the kind of AIS transponder, from its MMSI and the messages it sends:</p>
 <table>
 <thead>
 <tr>
@@ -4869,10 +4869,10 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <ul>
 <li>a vessel whose ship type has a group of its own is <code>cargo</code>, <code>tanker</code>, <code>passenger</code>, <code>high_speed</code>, <code>fishing</code> or <code>special</code> (the types 50 to 59), whichever transponder it has;</li>
 <li>a class B vessel with another type, or none, is <code>class_b</code>;</li>
-<li>a class A vessel with another type is <code>other</code>, and one that has sent no type is <code>unknown</code>, as is anything whose <code>mmsi_type</code> is <code>other</code>;</li>
+<li>a class A vessel with another type is <code>other</code>, and one that has sent no type is <code>unknown</code>, as is anything whose <code>transponder_type</code> is <code>other</code>;</li>
 <li>what is not a vessel is <code>base_station</code>, <code>aton</code>, <code>sart_epirb</code>, <code>plane</code> or <code>helicopter</code>.</li>
 </ul>
-<p>So a class B yacht that reports type 36 reads <code>"class": "class_b", "ship_type": 36, "mmsi_type": "class_b"</code>, and a class B ferry that reports type 60 reads <code>"class": "passenger", "ship_type": 60, "mmsi_type": "class_b"</code>.</p>
+<p>So a class B yacht that reports type 36 reads <code>"class": "class_b", "ship_type": 36, "transponder_type": "class_b"</code>, and a class B ferry that reports type 60 reads <code>"class": "passenger", "ship_type": 60, "transponder_type": "class_b"</code>.</p>
 <h2 id="keeping-up-to-date">Keeping up to date<a class="headerlink" href="#keeping-up-to-date" title="Permanent link">&para;</a></h2>
 <p>The first listing is the whole picture. Its <code>meta.poll</code> is the request for what changed since: send it later, put each row in place of the one you hold for its MMSI, and go on with the <code>poll</code> of that answer.</p>
 <ul>
@@ -5243,9 +5243,9 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <td>The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits</td>
 </tr>
 <tr>
-<td><code>mmsi_type</code></td>
+<td><code>transponder_type</code></td>
 <td>one of <code>other</code>, <code>class_a</code>, <code>class_b</code>, <code>base_station</code>, <code>sar_aircraft</code>, <code>sart_epirb</code>, <code>aton</code></td>
-<td>What kind of station its MMSI and messages say it is</td>
+<td>What kind of AIS transponder its MMSI and messages say it is</td>
 </tr>
 <tr>
 <td><code>country</code></td>
@@ -5695,6 +5695,11 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <td>The name it broadcasts</td>
 </tr>
 <tr>
+<td><code>callsign</code></td>
+<td>string</td>
+<td>Its call sign</td>
+</tr>
+<tr>
 <td><code>class</code></td>
 <td>one of <code>other</code>, <code>unknown</code>, <code>cargo</code>, <code>class_b</code>, <code>passenger</code>, <code>special</code>, <code>tanker</code>, <code>high_speed</code>, <code>fishing</code>, <code>plane</code>, <code>helicopter</code>, <code>base_station</code>, <code>aton</code>, <code>sart_epirb</code></td>
 <td>What it is, as the map draws it</td>
@@ -5705,9 +5710,9 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <td>The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits</td>
 </tr>
 <tr>
-<td><code>mmsi_type</code></td>
+<td><code>transponder_type</code></td>
 <td>one of <code>other</code>, <code>class_a</code>, <code>class_b</code>, <code>base_station</code>, <code>sar_aircraft</code>, <code>sart_epirb</code>, <code>aton</code></td>
-<td>What kind of station its MMSI and messages say it is</td>
+<td>What kind of AIS transponder its MMSI and messages say it is</td>
 </tr>
 <tr>
 <td><code>country</code></td>
@@ -5758,6 +5763,11 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <td><code>length_m</code></td>
 <td>integer</td>
 <td>From bow to stern, metres</td>
+</tr>
+<tr>
+<td><code>beam_m</code></td>
+<td>integer</td>
+<td>Its beam, from port to starboard, metres</td>
 </tr>
 <tr>
 <td><code>destination</code></td>
