@@ -225,9 +225,9 @@ In the full record a field that is not known is `null` rather than left out. The
 
 ## What kind of vessel: `transponder_type`, `ship_type` and `class`
 
-Three fields say what a row is. They are in the short rows and in the full record.
+Three fields say what a row is. They are in the short rows and in the full record. The AIS class, A or B, is in `transponder_type`. `class` is not the AIS class: it is the group the map draws the vessel in.
 
-**`transponder_type`** is the kind of AIS transponder, from its MMSI and the messages it sends:
+**`transponder_type`** is the kind of AIS transponder, and so the AIS class of a vessel. It is derived from the MMSI number and the types of messages received:
 
 | Value | Meaning |
 |---|---|
@@ -265,7 +265,7 @@ Three fields say what a row is. They are in the short rows and in the full recor
 | 90 to 99 | Other |
 | Four digits | An inland vessel's ERI type, such as 8010 for a motor freighter and 8020 for a motor tanker |
 
-**`class`** is one word for what the map draws, worked out from the other two:
+**`class`** is one word for how the map draws it, worked out from the other two:
 
 - a vessel whose ship type has a group of its own is `cargo`, `tanker`, `passenger`, `high_speed`, `fishing` or `special` (the types 50 to 59), whichever transponder it has;
 - a class B vessel with another type, or none, is `class_b`;
