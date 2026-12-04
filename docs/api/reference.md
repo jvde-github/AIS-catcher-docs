@@ -71,6 +71,23 @@ The places a vessel called at or passed: the stays under way first, then the new
 
 Answers [VesselVisitList](#vesselvisitlist) as `application/json`. Operation `listVesselVisits`.
 
+## Markers
+
+Weather and water reports with a place of their own.
+
+### `GET /api/v1/markers`
+
+What ships and shore stations report about a spot rather than about themselves, one row a site, newest first. For now the weather and water reports that say where they were measured; meta.expire_s says how long a report is kept.
+
+| Parameter | In | Type | Description |
+|---|---|---|---|
+| `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
+| `bbox` | query | string | west,south,east,north in degrees: markers inside the box |
+| `kind` | query | one of `meteo` | Only markers of this kind |
+
+Answers [MarkerList](#markerlist) as `application/json`. Operation `listMarkers`.
+
 ## Places
 
 Ports, terminals, berths and zones, the vessels inside and the visits.
@@ -188,6 +205,7 @@ ok, degraded or down for AIS and for the GPS, station by station, with the issue
 | `strict` | query | string | Given: 503 as well when any station is down |
 | `view` | query | one of `brief`, `full`; full unless set | brief: the statuses and the issues alone, without the stations and the list of outputs |
 | `station` | query | integer; 0 to 2147483647 | Of this station alone |
+| `history` | query | integer; 0 to 2147483647 | Given: with each output its history of the last day, from this time on (Unix seconds); 0 for the whole day |
 
 Answers [Health](#health) as `application/json`. Operation `getHealth`.
 
@@ -327,6 +345,38 @@ Answers the document as `application/json`. Operation `getOpenAPI`.
 | `full` | boolean | True when the listing is the whole picture: a client that follows poll drops what it holds and keeps what follows |
 | `time` | time | When this page was taken |
 | `expire_s` | integer | A vessel not heard for this many seconds is gone; a client that follows poll drops it itself |
+
+### MarkerListMeta
+
+| Field | Type | Description |
+|---|---|---|
+| `count` | integer | The rows on this page |
+| `complete` | boolean | True on the last page of a listing, where next is null |
+| `next` | string or null | The request for the next page; null on the last |
+| `more` | integer | The markers after this page |
+| `time` | time | When this page was taken |
+| `expire_s` | integer | A marker is gone this many seconds after its last report |
+
+### Marker
+
+A site that reports: a weather station, a tide gauge, a buoy with sensors.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | string | The site: its kind, name and position; the same as long as those stay the same |
+| `kind` | one of `meteo` | What it reports |
+| `name` | string | The site's name or station id, when it sends one |
+| `lat` | number | Latitude of the site, degrees |
+| `lon` | number | Longitude of the site, degrees |
+| `mmsi` | integer | Who sent the newest report |
+| `messages` | integer | The reports heard of it and still kept |
+| `first_seen` | time | When the oldest report still kept was first heard |
+| `last_seen` | time | When it was last heard |
+| `age_s` | integer | Seconds since it was last heard |
+| `report` | object | The newest report as decoded, with the names of AIS-catcher's JSON output; a value that was not sent is left out. Among them: wspeed and wgust in knots, wdir and wgustdir in degrees, airtemp, dewpoint and watertemp in degrees Celsius, humidity in percent, pressure in hPa, visibility in nautical miles, waterlevel, waveheight and swellheight in metres, cspeed in knots, cdir in degrees |
+| `report.mmsi` | integer |  |
+| `report.dac` | integer | The designated area code of the message |
+| `report.fid` | integer | Its function id |
 
 ### AircraftListMeta
 
@@ -782,6 +832,8 @@ Its fields depend on the kind of output.
 | `stations` | object of object | By station number; left out of a brief answer |
 | `outputs` | object or null | What leaves the installation, which is no station's: its outputs, and after them its servers. A server tells of itself, and of the other servers only where it offers the system service. They never change the HTTP status |
 | `outputs.status` | one of `ok`, `degraded`, `down` | down when none of the outputs that dial out is connected |
+| `outputs.history_s` | integer | With history: the seconds one slot of an output's history covers |
+| `outputs.list_changed` | integer | With history: when the list of outputs last became another one, or the program began (Unix seconds). History held by an output's number from before that time may be another output's: ask for the day again |
 | `outputs.checks` | object | Each ok, degraded, down or unknown (nothing to judge it by). connected: those that dial out; sending: something went out in the last quarter of an hour while messages came in; dropped and reconnects: not time and again; feed: the community feed; services: every server listens on its port |
 | `outputs.checks.connected` | one of `ok`, `degraded`, `down`, `unknown` |  |
 | `outputs.checks.sending` | one of `ok`, `degraded`, `unknown` |  |
@@ -829,6 +881,10 @@ A list: `data` holds [Event](#event) rows, `meta` is [FeedMeta](#feedmeta).
 ### AircraftList
 
 A list: `data` holds [Aircraft](#aircraft) rows, `meta` is [AircraftListMeta](#aircraftlistmeta).
+
+### MarkerList
+
+A list: `data` holds [Marker](#marker) rows, `meta` is [MarkerListMeta](#markerlistmeta).
 
 ### ReceiverList
 

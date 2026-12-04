@@ -1,6 +1,6 @@
 {
  "title": "AIS-catcher community API",
- "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation.",
+ "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full, and the weather and water reports of an area. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation.",
  "key": "The key of your station, from the API tab of Edit your station on aiscatcher.org",
  "drop_parameters": [
   "view",
@@ -232,6 +232,58 @@
     }
    }
   },
+  "/markers": {
+   "problems": [
+    "400",
+    "401",
+    "429"
+   ],
+   "title": "Weather and water reports in an area",
+   "parameters": {
+    "bbox": {
+     "description": "west,south,east,north in degrees, at most 4 a side: the markers inside the box",
+     "example": "-3,44,1,48"
+    }
+   },
+   "example": {
+    "data": [
+     {
+      "id": "2b75976152822",
+      "kind": "meteo",
+      "lat": 46.16,
+      "lon": -1.221667,
+      "mmsi": 2276000,
+      "messages": 44,
+      "first_seen": "2026-12-04T20:04:36Z",
+      "last_seen": "2026-12-04T20:48:39Z",
+      "age_s": 0,
+      "report": {
+       "mmsi": 2276000,
+       "dac": 1,
+       "fid": 31,
+       "lon": -1.221667,
+       "lat": 46.16,
+       "wspeed": 8,
+       "wdir": 68,
+       "airtemp": 12.3,
+       "humidity": 68,
+       "pressure": 1018,
+       "waterlevel": 4.01,
+       "cspeed": 0.6,
+       "cdir": 336
+      }
+     }
+    ],
+    "meta": {
+     "count": 1,
+     "complete": true,
+     "next": null,
+     "more": 0,
+     "time": "2026-12-04T20:48:39Z",
+     "expire_s": 2700
+    }
+   }
+  },
   "/": {
    "problems": [
     "401",
@@ -249,6 +301,7 @@
  },
  "tags": {
   "Vessels": "The vessels the community hears: in an area, by MMSI, and one in full",
+  "Markers": "The weather and water reports the community hears, by the site they are about",
   "API": "The index and the OpenAPI document"
  },
  "parameters": {

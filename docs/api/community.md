@@ -1,11 +1,11 @@
 # Community API
 
-The community API tells you which vessels the stations of the [community map](https://www.aiscatcher.org) hear: in an area, by MMSI, or one vessel in full. It is hosted at `https://api.aiscatcher.org/v1` for stations that feed the map. It answers in the format of the [API of your own station](overview.md), so a program written for one reads the other.
+The community API tells you which vessels the stations of the [community map](https://www.aiscatcher.org) hear: in an area, by MMSI, or one vessel in full, and the weather and water reports they receive. It is hosted at `https://api.aiscatcher.org/v1` for stations that feed the map. It answers in the format of the [API of your own station](overview.md), so a program written for one reads the other.
 
 | | Your station | Community |
 |---|---|---|
 | Address | `http://<your station>/api/v1` | `https://api.aiscatcher.org/v1` |
-| Answers | What your receiver hears: vessels, tracks, visits, places, events, statistics | The vessels every feeding station hears |
+| Answers | What your receiver hears: vessels, tracks, visits, places, events, statistics | The vessels every feeding station hears, and the weather and water reports |
 | Key | Made in your station's dashboard | One per feeding station, requested on aiscatcher.org |
 | Described in | [The API](overview.md) and its [reference](reference.md) | This page |
 
@@ -223,6 +223,57 @@ curl -H "Authorization: Bearer $KEY" "https://api.aiscatcher.org/v1/vessels/2447
 
 In the full record a field that is not known is `null` rather than left out. The fields are listed under [VesselDetail](#vesseldetail).
 
+## Weather and water reports in an area
+
+`GET /v1/markers?bbox=west,south,east,north` lists the sites inside the box that report weather or water: weather stations, tide gauges, buoys with sensors, bridges that report their air gap. They are not vessels, so `/v1/vessels` does not list them. The box is in degrees, at most 4 a side.
+
+```sh
+# the reports around La Rochelle
+curl -H "Authorization: Bearer $KEY" \
+  "https://api.aiscatcher.org/v1/markers?bbox=-3,44,1,48"
+```
+
+```json
+{
+  "data": [
+    { "id": "2b75976152822", "kind": "meteo", "lat": 46.16, "lon": -1.221667,
+      "mmsi": 2276000, "messages": 44,
+      "first_seen": "2026-12-04T20:04:36Z", "last_seen": "2026-12-04T20:48:39Z", "age_s": 0,
+      "report": { "mmsi": 2276000, "dac": 1, "fid": 31, "lon": -1.221667, "lat": 46.16,
+                  "wspeed": 8, "wdir": 68, "airtemp": 12.3, "humidity": 68,
+                  "pressure": 1018, "waterlevel": 4.01, "cspeed": 0.6, "cdir": 336 } }
+  ],
+  "meta": { "count": 1, "complete": true, "next": null, "more": 0,
+            "time": "2026-12-04T20:48:39Z", "expire_s": 2700 }
+}
+```
+
+- **One row a site**: `id` names the site and stays the same as long as its name and position do. `name` is there when the site sends one. `messages` counts the reports heard of it that are still kept.
+- **The report**: `report` is the newest message of the site as decoded. A value that was not sent is left out, so read every value as optional.
+- **Who sent it**: `mmsi` is the sender, a base station, an aid to navigation or a ship. `GET /v1/vessels/{mmsi}` tells more about it.
+- **Keeping up to date**: ask again every few minutes. A site is left out `meta.expire_s` seconds after its last report.
+- **Only weather and water for now**: `kind` is `meteo` in every row. Other kinds of marker will get a value of their own, so pass `kind=meteo` to keep getting these alone.
+
+The values of a report carry the names of AIS-catcher's JSON output:
+
+| Value | Meaning |
+|---|---|
+| `wspeed`, `wgust` | Wind speed and gust, knots |
+| `wdir`, `wgustdir` | Where the wind and the gust come from, degrees |
+| `airtemp`, `dewpoint`, `watertemp` | Temperature of the air, dew point and temperature of the water, degrees Celsius |
+| `humidity` | Relative humidity, percent |
+| `pressure`, `pressuretend` | Air pressure in hPa, and its tendency: `0` steady, `1` decreasing, `2` increasing |
+| `visibility` | Visibility, nautical miles |
+| `waterlevel` | Water level, metres |
+| `cspeed`, `cdir` | Speed of the surface current in knots, and its direction in degrees |
+| `waveheight`, `waveperiod`, `wavedir` | Waves: height in metres, period in seconds, direction in degrees |
+| `swellheight`, `swellperiod`, `swelldir` | Swell: height in metres, period in seconds, direction in degrees |
+| `salinity` | Salinity, per mille |
+| `air_gap` | The clearance under a bridge, metres |
+| `water_flow` | Water flow, cubic metres a second |
+| `station_name`, `station_id` | What the site calls itself |
+| `dac`, `fid` | The designated area code and function id of the message |
+
 ## What kind of vessel: `transponder_type`, `ship_type` and `class`
 
 Three fields say what a row is. They are in the short rows and in the full record. The AIS class, A or B, is in `transponder_type`. `class` is not the AIS class: it is the group the map draws the vessel in.
@@ -316,7 +367,7 @@ An error is a problem document (RFC 9457) with the status in `status` and the re
 | `400` | A parameter is wrong: no `bbox` and no `mmsi`, a box of more than 4 degrees a side, more than 100 MMSIs, a `limit` out of range, a parameter the route does not have |
 | `401` | No key, or a key that is not valid |
 | `403` | `view=full` on a list: a list is short rows here |
-| `404` | The vessel is not known, or the route is not offered here: the community API has the three requests of this page, its index and its OpenAPI document |
+| `404` | The vessel is not known, or the route is not offered here: the community API has the four requests of this page, its index and its OpenAPI document |
 | `429` | The key has made its calls for this hour; `Retry-After` says how many seconds to wait |
 
 ## Terms of use
@@ -366,6 +417,19 @@ One vessel in full, with its recent changes, visits and the port it is bound for
 
 Answers [VesselDetail](#vesseldetail) as `application/json`. Operation `getVessel`.
 
+### `GET /v1/markers`
+
+What ships and shore stations report about a spot rather than about themselves, one row a site, newest first. For now the weather and water reports that say where they were measured; meta.expire_s says how long a report is kept.
+
+| Parameter | In | Type | Description |
+|---|---|---|---|
+| `limit` | query | integer; 1 to 300; 100 unless set | Rows on a page: 100 unless set, 300 at most. Every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
+| `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
+| `bbox` | query | string | west,south,east,north in degrees, at most 4 a side: the markers inside the box |
+| `kind` | query | one of `meteo` | Only markers of this kind |
+
+Answers [MarkerList](#markerlist) as `application/json`. Operation `listMarkers`.
+
 ### `GET /v1`
 
 What this API offers.
@@ -402,6 +466,38 @@ Answers the document as `application/json`. Operation `getOpenAPI`.
 | `full` | boolean | True when the listing is the whole picture: a client that follows poll drops what it holds and keeps what follows |
 | `time` | time | When this page was taken |
 | `expire_s` | integer | A vessel not heard for this many seconds is gone; a client that follows poll drops it itself |
+
+### MarkerListMeta
+
+| Field | Type | Description |
+|---|---|---|
+| `count` | integer | The rows on this page |
+| `complete` | boolean | True on the last page of a listing, where next is null |
+| `next` | string or null | The request for the next page; null on the last |
+| `more` | integer | The markers after this page |
+| `time` | time | When this page was taken |
+| `expire_s` | integer | A marker is gone this many seconds after its last report |
+
+### Marker
+
+A site that reports: a weather station, a tide gauge, a buoy with sensors.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | string | The site: its kind, name and position; the same as long as those stay the same |
+| `kind` | one of `meteo` | What it reports |
+| `name` | string | The site's name or station id, when it sends one |
+| `lat` | number | Latitude of the site, degrees |
+| `lon` | number | Longitude of the site, degrees |
+| `mmsi` | integer | Who sent the newest report |
+| `messages` | integer | The reports heard of it and still kept |
+| `first_seen` | time | When the oldest report still kept was first heard |
+| `last_seen` | time | When it was last heard |
+| `age_s` | integer | Seconds since it was last heard |
+| `report` | object | The newest report as decoded, with the names of AIS-catcher's JSON output; a value that was not sent is left out. Among them: wspeed and wgust in knots, wdir and wgustdir in degrees, airtemp, dewpoint and watertemp in degrees Celsius, humidity in percent, pressure in hPa, visibility in nautical miles, waterlevel, waveheight and swellheight in metres, cspeed in knots, cdir in degrees |
+| `report.mmsi` | integer |  |
+| `report.dac` | integer | The designated area code of the message |
+| `report.fid` | integer | Its function id |
 
 ### Index
 
@@ -572,3 +668,7 @@ Every field of [Vessel](#vessel), and:
 | `destination_port.lon` | number or null | Where the port is, degrees |
 | `changes` | list of [Change](#change) | What it reported differently lately, the newest first |
 | `visits` | list of [VesselVisit](#vesselvisit) | The places it called at or passed: the stays under way first, then the newest |
+
+### MarkerList
+
+A list: `data` holds [Marker](#marker) rows, `meta` is [MarkerListMeta](#markerlistmeta).

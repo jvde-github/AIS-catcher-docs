@@ -9,7 +9,7 @@ All of it is offered by the `services` of the [JSON configuration](../usage/json
 
 | Service | What it offers | Key scope |
 |---------|----------------|-----------|
-| `api` | The read API: stations, statistics, health, vessels with their tracks and visits, places, events, aircraft; `/api/v1/openapi.json` describes it | `data` |
+| `api` | The read API: stations, statistics, health, vessels with their tracks and visits, weather and water reports, places, events, aircraft; `/api/v1/openapi.json` describes it | `data` |
 | `mcp` | The same data as tools for an assistant, on `POST /mcp` | `data` |
 | `system` | The installation: receivers, outputs, the log and its own events | `system` |
 | `geojson` | The ships as GeoJSON at `/geojson`, their tracks at `/allpath.geojson` | `data` |
@@ -87,7 +87,7 @@ Every list answers the same way:
 
 | List | Order |
 |------|-------|
-| `/api/v1/vessels`, `/api/v1/aircraft` | Heard most recently first |
+| `/api/v1/vessels`, `/api/v1/markers`, `/api/v1/aircraft` | Heard most recently first |
 | `/api/v1/places` | By name |
 | `/api/v1/places/{uuid}/vessels` | By MMSI |
 | `/api/v1/places/{uuid}/visits` | Newest first |
