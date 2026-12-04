@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261203205802">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261204211504">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261203205802">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261204211504">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261203205802">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261204211504">
   
 
   </head>
@@ -3474,6 +3474,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Markers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-apiv1markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/v1/markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#places" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3845,6 +3873,28 @@
     <span class="md-ellipsis">
       
         VesselListMeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markerlistmeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarkerListMeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marker
       
     </span>
   </a>
@@ -4230,6 +4280,17 @@
     <span class="md-ellipsis">
       
         AircraftList
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markerlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarkerList
       
     </span>
   </a>
@@ -4719,6 +4780,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Markers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-apiv1markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/v1/markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#places" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5090,6 +5179,28 @@
     <span class="md-ellipsis">
       
         VesselListMeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markerlistmeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarkerListMeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marker
       
     </span>
   </a>
@@ -5482,6 +5593,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#markerlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarkerList
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#receiverlist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5815,6 +5937,47 @@
 </tbody>
 </table>
 <p>Answers <a href="#vesselvisitlist">VesselVisitList</a> as <code>application/json</code>. Operation <code>listVesselVisits</code>.</p>
+<h2 id="markers">Markers<a class="headerlink" href="#markers" title="Permanent link">&para;</a></h2>
+<p>Weather and water reports with a place of their own.</p>
+<h3 id="get-apiv1markers"><code>GET /api/v1/markers</code><a class="headerlink" href="#get-apiv1markers" title="Permanent link">&para;</a></h3>
+<p>What ships and shore stations report about a spot rather than about themselves, one row a site, newest first. For now the weather and water reports that say where they were measured; meta.expire_s says how long a report is kept.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer; 1 to 1000; 100 unless set</td>
+<td>Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left</td>
+</tr>
+<tr>
+<td><code>cursor</code></td>
+<td>query</td>
+<td>string</td>
+<td>What meta.next or meta.poll gave; without one a listing starts</td>
+</tr>
+<tr>
+<td><code>bbox</code></td>
+<td>query</td>
+<td>string</td>
+<td>west,south,east,north in degrees: markers inside the box</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>query</td>
+<td>one of <code>meteo</code></td>
+<td>Only markers of this kind</td>
+</tr>
+</tbody>
+</table>
+<p>Answers <a href="#markerlist">MarkerList</a> as <code>application/json</code>. Operation <code>listMarkers</code>.</p>
 <h2 id="places">Places<a class="headerlink" href="#places" title="Permanent link">&para;</a></h2>
 <p>Ports, terminals, berths and zones, the vessels inside and the visits.</p>
 <h3 id="get-apiv1places"><code>GET /api/v1/places</code><a class="headerlink" href="#get-apiv1places" title="Permanent link">&para;</a></h3>
@@ -6081,6 +6244,12 @@
 <td>query</td>
 <td>integer; 0 to 2147483647</td>
 <td>Of this station alone</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td>query</td>
+<td>integer; 0 to 2147483647</td>
+<td>Given: with each output its history of the last day, from this time on (Unix seconds); 0 for the whole day</td>
 </tr>
 </tbody>
 </table>
@@ -6391,6 +6560,131 @@
 <td><code>expire_s</code></td>
 <td>integer</td>
 <td>A vessel not heard for this many seconds is gone; a client that follows poll drops it itself</td>
+</tr>
+</tbody>
+</table>
+<h3 id="markerlistmeta">MarkerListMeta<a class="headerlink" href="#markerlistmeta" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>The rows on this page</td>
+</tr>
+<tr>
+<td><code>complete</code></td>
+<td>boolean</td>
+<td>True on the last page of a listing, where next is null</td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string or null</td>
+<td>The request for the next page; null on the last</td>
+</tr>
+<tr>
+<td><code>more</code></td>
+<td>integer</td>
+<td>The markers after this page</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>time</td>
+<td>When this page was taken</td>
+</tr>
+<tr>
+<td><code>expire_s</code></td>
+<td>integer</td>
+<td>A marker is gone this many seconds after its last report</td>
+</tr>
+</tbody>
+</table>
+<h3 id="marker">Marker<a class="headerlink" href="#marker" title="Permanent link">&para;</a></h3>
+<p>A site that reports: a weather station, a tide gauge, a buoy with sensors.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>The site: its kind, name and position; the same as long as those stay the same</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>meteo</code></td>
+<td>What it reports</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>The site's name or station id, when it sends one</td>
+</tr>
+<tr>
+<td><code>lat</code></td>
+<td>number</td>
+<td>Latitude of the site, degrees</td>
+</tr>
+<tr>
+<td><code>lon</code></td>
+<td>number</td>
+<td>Longitude of the site, degrees</td>
+</tr>
+<tr>
+<td><code>mmsi</code></td>
+<td>integer</td>
+<td>Who sent the newest report</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td>integer</td>
+<td>The reports heard of it and still kept</td>
+</tr>
+<tr>
+<td><code>first_seen</code></td>
+<td>time</td>
+<td>When the oldest report still kept was first heard</td>
+</tr>
+<tr>
+<td><code>last_seen</code></td>
+<td>time</td>
+<td>When it was last heard</td>
+</tr>
+<tr>
+<td><code>age_s</code></td>
+<td>integer</td>
+<td>Seconds since it was last heard</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>object</td>
+<td>The newest report as decoded, with the names of AIS-catcher's JSON output; a value that was not sent is left out. Among them: wspeed and wgust in knots, wdir and wgustdir in degrees, airtemp, dewpoint and watertemp in degrees Celsius, humidity in percent, pressure in hPa, visibility in nautical miles, waterlevel, waveheight and swellheight in metres, cspeed in knots, cdir in degrees</td>
+</tr>
+<tr>
+<td><code>report.mmsi</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>report.dac</code></td>
+<td>integer</td>
+<td>The designated area code of the message</td>
+</tr>
+<tr>
+<td><code>report.fid</code></td>
+<td>integer</td>
+<td>Its function id</td>
 </tr>
 </tbody>
 </table>
@@ -8213,6 +8507,16 @@
 <td>down when none of the outputs that dial out is connected</td>
 </tr>
 <tr>
+<td><code>outputs.history_s</code></td>
+<td>integer</td>
+<td>With history: the seconds one slot of an output's history covers</td>
+</tr>
+<tr>
+<td><code>outputs.list_changed</code></td>
+<td>integer</td>
+<td>With history: when the list of outputs last became another one, or the program began (Unix seconds). History held by an output's number from before that time may be another output's: ask for the day again</td>
+</tr>
+<tr>
 <td><code>outputs.checks</code></td>
 <td>object</td>
 <td>Each ok, degraded, down or unknown (nothing to judge it by). connected: those that dial out; sending: something went out in the last quarter of an hour while messages came in; dropped and reconnects: not time and again; feed: the community feed; services: every server listens on its port</td>
@@ -8323,6 +8627,8 @@
 <p>A list: <code>data</code> holds <a href="#event">Event</a> rows, <code>meta</code> is <a href="#feedmeta">FeedMeta</a>.</p>
 <h3 id="aircraftlist">AircraftList<a class="headerlink" href="#aircraftlist" title="Permanent link">&para;</a></h3>
 <p>A list: <code>data</code> holds <a href="#aircraft">Aircraft</a> rows, <code>meta</code> is <a href="#aircraftlistmeta">AircraftListMeta</a>.</p>
+<h3 id="markerlist">MarkerList<a class="headerlink" href="#markerlist" title="Permanent link">&para;</a></h3>
+<p>A list: <code>data</code> holds <a href="#marker">Marker</a> rows, <code>meta</code> is <a href="#markerlistmeta">MarkerListMeta</a>.</p>
 <h3 id="receiverlist">ReceiverList<a class="headerlink" href="#receiverlist" title="Permanent link">&para;</a></h3>
 <p>A list: <code>data</code> holds <a href="#receiver">Receiver</a> rows, <code>meta</code> is <a href="#listmeta">ListMeta</a>.</p>
 <h3 id="outputlist">OutputList<a class="headerlink" href="#outputlist" title="Permanent link">&para;</a></h3>

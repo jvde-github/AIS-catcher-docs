@@ -16,6 +16,10 @@
    "description": "The vessels heard lately, one in full, its track and its visits"
   },
   {
+   "name": "Markers",
+   "description": "Weather and water reports with a place of their own"
+  },
+  {
    "name": "Places",
    "description": "Ports, terminals, berths and zones, the vessels inside and the visits"
   },
@@ -294,6 +298,17 @@
       "in": "query",
       "required": false,
       "description": "Of this station alone",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 2147483647
+      }
+     },
+     {
+      "name": "history",
+      "in": "query",
+      "required": false,
+      "description": "Given: with each output its history of the last day, from this time on (Unix seconds); 0 for the whole day",
       "schema": {
        "type": "integer",
        "minimum": 0,
@@ -796,6 +811,81 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/VesselVisitList"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "A problem (RFC 9457)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/markers": {
+   "get": {
+    "operationId": "listMarkers",
+    "tags": [
+     "Markers"
+    ],
+    "summary": "What ships and shore stations report about a spot rather than about themselves, one row a site, newest first. For now the weather and water reports that say where they were measured; meta.expire_s says how long a report is kept.",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "description": "What meta.next or meta.poll gave; without one a listing starts",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "bbox",
+      "in": "query",
+      "required": false,
+      "description": "west,south,east,north in degrees: markers inside the box",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "description": "Only markers of this kind",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "meteo"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MarkerList"
         }
        }
       }
@@ -1639,6 +1729,127 @@
      "expire_s": {
       "type": "integer",
       "description": "A vessel not heard for this many seconds is gone; a client that follows poll drops it itself"
+     }
+    }
+   },
+   "MarkerListMeta": {
+    "type": "object",
+    "required": [
+     "count",
+     "complete",
+     "next",
+     "more",
+     "time",
+     "expire_s"
+    ],
+    "properties": {
+     "count": {
+      "type": "integer",
+      "description": "The rows on this page"
+     },
+     "complete": {
+      "type": "boolean",
+      "description": "True on the last page of a listing, where next is null"
+     },
+     "next": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The request for the next page; null on the last"
+     },
+     "more": {
+      "type": "integer",
+      "description": "The markers after this page"
+     },
+     "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this page was taken"
+     },
+     "expire_s": {
+      "type": "integer",
+      "description": "A marker is gone this many seconds after its last report"
+     }
+    }
+   },
+   "Marker": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "lat",
+     "lon",
+     "mmsi",
+     "messages",
+     "first_seen",
+     "last_seen",
+     "age_s",
+     "report"
+    ],
+    "description": "A site that reports: a weather station, a tide gauge, a buoy with sensors",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The site: its kind, name and position; the same as long as those stay the same"
+     },
+     "kind": {
+      "enum": [
+       "meteo"
+      ],
+      "description": "What it reports"
+     },
+     "name": {
+      "type": "string",
+      "description": "The site's name or station id, when it sends one"
+     },
+     "lat": {
+      "type": "number",
+      "description": "Latitude of the site, degrees"
+     },
+     "lon": {
+      "type": "number",
+      "description": "Longitude of the site, degrees"
+     },
+     "mmsi": {
+      "type": "integer",
+      "description": "Who sent the newest report"
+     },
+     "messages": {
+      "type": "integer",
+      "description": "The reports heard of it and still kept"
+     },
+     "first_seen": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the oldest report still kept was first heard"
+     },
+     "last_seen": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was last heard"
+     },
+     "age_s": {
+      "type": "integer",
+      "description": "Seconds since it was last heard"
+     },
+     "report": {
+      "type": "object",
+      "description": "The newest report as decoded, with the names of AIS-catcher's JSON output; a value that was not sent is left out. Among them: wspeed and wgust in knots, wdir and wgustdir in degrees, airtemp, dewpoint and watertemp in degrees Celsius, humidity in percent, pressure in hPa, visibility in nautical miles, waterlevel, waveheight and swellheight in metres, cspeed in knots, cdir in degrees",
+      "properties": {
+       "mmsi": {
+        "type": "integer"
+       },
+       "dac": {
+        "type": "integer",
+        "description": "The designated area code of the message"
+       },
+       "fid": {
+        "type": "integer",
+        "description": "Its function id"
+       }
+      },
+      "additionalProperties": true
      }
     }
    },
@@ -4150,6 +4361,14 @@
         ],
         "description": "down when none of the outputs that dial out is connected"
        },
+       "history_s": {
+        "type": "integer",
+        "description": "With history: the seconds one slot of an output's history covers"
+       },
+       "list_changed": {
+        "type": "integer",
+        "description": "With history: when the list of outputs last became another one, or the program began (Unix seconds). History held by an output's number from before that time may be another output's: ask for the day again"
+       },
        "checks": {
         "type": "object",
         "description": "Each ok, degraded, down or unknown (nothing to judge it by). connected: those that dial out; sending: something went out in the last quarter of an hour while messages came in; dropped and reconnects: not time and again; feed: the community feed; services: every server listens on its port",
@@ -4265,6 +4484,16 @@
             "type": "string"
            },
            "description": "Of a server: ui, api, mcp, system, geojson, kml, metrics"
+          },
+          "history": {
+           "type": "array",
+           "description": "With history: a row for each slot of the last day in which it ran, oldest first, the last one under way: when the slot began (Unix seconds), bytes, messages, dropped, reconnects, the readings that found it online, the readings taken (one in 30 seconds). A slot without a row: it did not run",
+           "items": {
+            "type": "array",
+            "items": {
+             "type": "integer"
+            }
+           }
           }
          }
         }
@@ -4465,6 +4694,24 @@
      },
      "meta": {
       "$ref": "#/components/schemas/AircraftListMeta"
+     }
+    }
+   },
+   "MarkerList": {
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "properties": {
+     "data": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Marker"
+      }
+     },
+     "meta": {
+      "$ref": "#/components/schemas/MarkerListMeta"
      }
     }
    },

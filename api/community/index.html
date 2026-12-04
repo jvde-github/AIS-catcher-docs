@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261203205802">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261204211504">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261203205802">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261204211504">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261203205802">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261204211504">
   
 
   </head>
@@ -3496,6 +3496,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#weather-and-water-reports-in-an-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weather and water reports in an area
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-kind-of-vessel-transponder_type-ship_type-and-class" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3585,6 +3596,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-v1markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-v1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3639,6 +3661,28 @@
     <span class="md-ellipsis">
       
         VesselListMeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markerlistmeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarkerListMeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marker
       
     </span>
   </a>
@@ -3738,6 +3782,17 @@
     <span class="md-ellipsis">
       
         VesselDetail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markerlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarkerList
       
     </span>
   </a>
@@ -4160,6 +4215,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#weather-and-water-reports-in-an-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weather and water reports in an area
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-kind-of-vessel-transponder_type-ship_type-and-class" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4249,6 +4315,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-v1markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-v1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4303,6 +4380,28 @@
     <span class="md-ellipsis">
       
         VesselListMeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markerlistmeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarkerListMeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marker
       
     </span>
   </a>
@@ -4408,6 +4507,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#markerlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarkerList
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4482,7 +4592,7 @@
 
 
 <h1 id="community-api">Community API<a class="headerlink" href="#community-api" title="Permanent link">&para;</a></h1>
-<p>The community API tells you which vessels the stations of the <a href="https://www.aiscatcher.org">community map</a> hear: in an area, by MMSI, or one vessel in full. It is hosted at <code>https://api.aiscatcher.org/v1</code> for stations that feed the map. It answers in the format of the <a href="../overview/">API of your own station</a>, so a program written for one reads the other.</p>
+<p>The community API tells you which vessels the stations of the <a href="https://www.aiscatcher.org">community map</a> hear: in an area, by MMSI, or one vessel in full, and the weather and water reports they receive. It is hosted at <code>https://api.aiscatcher.org/v1</code> for stations that feed the map. It answers in the format of the <a href="../overview/">API of your own station</a>, so a program written for one reads the other.</p>
 <table>
 <thead>
 <tr>
@@ -4500,7 +4610,7 @@
 <tr>
 <td>Answers</td>
 <td>What your receiver hears: vessels, tracks, visits, places, events, statistics</td>
-<td>The vessels every feeding station hears</td>
+<td>The vessels every feeding station hears, and the weather and water reports</td>
 </tr>
 <tr>
 <td>Key</td>
@@ -4729,6 +4839,103 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <span class="p">}</span>
 </code></pre></div>
 <p>In the full record a field that is not known is <code>null</code> rather than left out. The fields are listed under <a href="#vesseldetail">VesselDetail</a>.</p>
+<h2 id="weather-and-water-reports-in-an-area">Weather and water reports in an area<a class="headerlink" href="#weather-and-water-reports-in-an-area" title="Permanent link">&para;</a></h2>
+<p><code>GET /v1/markers?bbox=west,south,east,north</code> lists the sites inside the box that report weather or water: weather stations, tide gauges, buoys with sensors, bridges that report their air gap. They are not vessels, so <code>/v1/vessels</code> does not list them. The box is in degrees, at most 4 a side.</p>
+<div class="language-sh highlight"><pre><span></span><code><span class="c1"># the reports around La Rochelle</span>
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://api.aiscatcher.org/v1/markers?bbox=-3,44,1,48"</span>
+</code></pre></div>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2b75976152822"</span><span class="p">,</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"meteo"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">46.16</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">-1.221667</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mmsi"</span><span class="p">:</span><span class="w"> </span><span class="mi">2276000</span><span class="p">,</span><span class="w"> </span><span class="nt">"messages"</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"first_seen"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-04T20:04:36Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"last_seen"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-04T20:48:39Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"age_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"report"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"mmsi"</span><span class="p">:</span><span class="w"> </span><span class="mi">2276000</span><span class="p">,</span><span class="w"> </span><span class="nt">"dac"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"fid"</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">-1.221667</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">46.16</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"wspeed"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nt">"wdir"</span><span class="p">:</span><span class="w"> </span><span class="mi">68</span><span class="p">,</span><span class="w"> </span><span class="nt">"airtemp"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.3</span><span class="p">,</span><span class="w"> </span><span class="nt">"humidity"</span><span class="p">:</span><span class="w"> </span><span class="mi">68</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"pressure"</span><span class="p">:</span><span class="w"> </span><span class="mi">1018</span><span class="p">,</span><span class="w"> </span><span class="nt">"waterlevel"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.01</span><span class="p">,</span><span class="w"> </span><span class="nt">"cspeed"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.6</span><span class="p">,</span><span class="w"> </span><span class="nt">"cdir"</span><span class="p">:</span><span class="w"> </span><span class="mi">336</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"complete"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"next"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"more"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-04T20:48:39Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"expire_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">2700</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>One row a site</strong>: <code>id</code> names the site and stays the same as long as its name and position do. <code>name</code> is there when the site sends one. <code>messages</code> counts the reports heard of it that are still kept.</li>
+<li><strong>The report</strong>: <code>report</code> is the newest message of the site as decoded. A value that was not sent is left out, so read every value as optional.</li>
+<li><strong>Who sent it</strong>: <code>mmsi</code> is the sender, a base station, an aid to navigation or a ship. <code>GET /v1/vessels/{mmsi}</code> tells more about it.</li>
+<li><strong>Keeping up to date</strong>: ask again every few minutes. A site is left out <code>meta.expire_s</code> seconds after its last report.</li>
+<li><strong>Only weather and water for now</strong>: <code>kind</code> is <code>meteo</code> in every row. Other kinds of marker will get a value of their own, so pass <code>kind=meteo</code> to keep getting these alone.</li>
+</ul>
+<p>The values of a report carry the names of AIS-catcher's JSON output:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wspeed</code>, <code>wgust</code></td>
+<td>Wind speed and gust, knots</td>
+</tr>
+<tr>
+<td><code>wdir</code>, <code>wgustdir</code></td>
+<td>Where the wind and the gust come from, degrees</td>
+</tr>
+<tr>
+<td><code>airtemp</code>, <code>dewpoint</code>, <code>watertemp</code></td>
+<td>Temperature of the air, dew point and temperature of the water, degrees Celsius</td>
+</tr>
+<tr>
+<td><code>humidity</code></td>
+<td>Relative humidity, percent</td>
+</tr>
+<tr>
+<td><code>pressure</code>, <code>pressuretend</code></td>
+<td>Air pressure in hPa, and its tendency: <code>0</code> steady, <code>1</code> decreasing, <code>2</code> increasing</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>Visibility, nautical miles</td>
+</tr>
+<tr>
+<td><code>waterlevel</code></td>
+<td>Water level, metres</td>
+</tr>
+<tr>
+<td><code>cspeed</code>, <code>cdir</code></td>
+<td>Speed of the surface current in knots, and its direction in degrees</td>
+</tr>
+<tr>
+<td><code>waveheight</code>, <code>waveperiod</code>, <code>wavedir</code></td>
+<td>Waves: height in metres, period in seconds, direction in degrees</td>
+</tr>
+<tr>
+<td><code>swellheight</code>, <code>swellperiod</code>, <code>swelldir</code></td>
+<td>Swell: height in metres, period in seconds, direction in degrees</td>
+</tr>
+<tr>
+<td><code>salinity</code></td>
+<td>Salinity, per mille</td>
+</tr>
+<tr>
+<td><code>air_gap</code></td>
+<td>The clearance under a bridge, metres</td>
+</tr>
+<tr>
+<td><code>water_flow</code></td>
+<td>Water flow, cubic metres a second</td>
+</tr>
+<tr>
+<td><code>station_name</code>, <code>station_id</code></td>
+<td>What the site calls itself</td>
+</tr>
+<tr>
+<td><code>dac</code>, <code>fid</code></td>
+<td>The designated area code and function id of the message</td>
+</tr>
+</tbody>
+</table>
 <h2 id="what-kind-of-vessel-transponder_type-ship_type-and-class">What kind of vessel: <code>transponder_type</code>, <code>ship_type</code> and <code>class</code><a class="headerlink" href="#what-kind-of-vessel-transponder_type-ship_type-and-class" title="Permanent link">&para;</a></h2>
 <p>Three fields say what a row is. They are in the short rows and in the full record. The AIS class, A or B, is in <code>transponder_type</code>. <code>class</code> is not the AIS class: it is the group the map draws the vessel in.</p>
 <p><strong><code>transponder_type</code></strong> is the kind of AIS transponder, and so the AIS class of a vessel. It is derived from the MMSI number and the types of messages received:</p>
@@ -4925,7 +5132,7 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 </tr>
 <tr>
 <td><code>404</code></td>
-<td>The vessel is not known, or the route is not offered here: the community API has the three requests of this page, its index and its OpenAPI document</td>
+<td>The vessel is not known, or the route is not offered here: the community API has the four requests of this page, its index and its OpenAPI document</td>
 </tr>
 <tr>
 <td><code>429</code></td>
@@ -5059,6 +5266,45 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 </tbody>
 </table>
 <p>Answers <a href="#vesseldetail">VesselDetail</a> as <code>application/json</code>. Operation <code>getVessel</code>.</p>
+<h3 id="get-v1markers"><code>GET /v1/markers</code><a class="headerlink" href="#get-v1markers" title="Permanent link">&para;</a></h3>
+<p>What ships and shore stations report about a spot rather than about themselves, one row a site, newest first. For now the weather and water reports that say where they were measured; meta.expire_s says how long a report is kept.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer; 1 to 300; 100 unless set</td>
+<td>Rows on a page: 100 unless set, 300 at most. Every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left</td>
+</tr>
+<tr>
+<td><code>cursor</code></td>
+<td>query</td>
+<td>string</td>
+<td>What meta.next or meta.poll gave; without one a listing starts</td>
+</tr>
+<tr>
+<td><code>bbox</code></td>
+<td>query</td>
+<td>string</td>
+<td>west,south,east,north in degrees, at most 4 a side: the markers inside the box</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>query</td>
+<td>one of <code>meteo</code></td>
+<td>Only markers of this kind</td>
+</tr>
+</tbody>
+</table>
+<p>Answers <a href="#markerlist">MarkerList</a> as <code>application/json</code>. Operation <code>listMarkers</code>.</p>
 <h3 id="get-v1"><code>GET /v1</code><a class="headerlink" href="#get-v1" title="Permanent link">&para;</a></h3>
 <p>What this API offers.</p>
 <p>Answers <a href="#index">Index</a> as <code>application/json</code>. Operation <code>getIndex</code>.</p>
@@ -5152,6 +5398,131 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <td><code>expire_s</code></td>
 <td>integer</td>
 <td>A vessel not heard for this many seconds is gone; a client that follows poll drops it itself</td>
+</tr>
+</tbody>
+</table>
+<h3 id="markerlistmeta">MarkerListMeta<a class="headerlink" href="#markerlistmeta" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>The rows on this page</td>
+</tr>
+<tr>
+<td><code>complete</code></td>
+<td>boolean</td>
+<td>True on the last page of a listing, where next is null</td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string or null</td>
+<td>The request for the next page; null on the last</td>
+</tr>
+<tr>
+<td><code>more</code></td>
+<td>integer</td>
+<td>The markers after this page</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>time</td>
+<td>When this page was taken</td>
+</tr>
+<tr>
+<td><code>expire_s</code></td>
+<td>integer</td>
+<td>A marker is gone this many seconds after its last report</td>
+</tr>
+</tbody>
+</table>
+<h3 id="marker">Marker<a class="headerlink" href="#marker" title="Permanent link">&para;</a></h3>
+<p>A site that reports: a weather station, a tide gauge, a buoy with sensors.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>The site: its kind, name and position; the same as long as those stay the same</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>meteo</code></td>
+<td>What it reports</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>The site's name or station id, when it sends one</td>
+</tr>
+<tr>
+<td><code>lat</code></td>
+<td>number</td>
+<td>Latitude of the site, degrees</td>
+</tr>
+<tr>
+<td><code>lon</code></td>
+<td>number</td>
+<td>Longitude of the site, degrees</td>
+</tr>
+<tr>
+<td><code>mmsi</code></td>
+<td>integer</td>
+<td>Who sent the newest report</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td>integer</td>
+<td>The reports heard of it and still kept</td>
+</tr>
+<tr>
+<td><code>first_seen</code></td>
+<td>time</td>
+<td>When the oldest report still kept was first heard</td>
+</tr>
+<tr>
+<td><code>last_seen</code></td>
+<td>time</td>
+<td>When it was last heard</td>
+</tr>
+<tr>
+<td><code>age_s</code></td>
+<td>integer</td>
+<td>Seconds since it was last heard</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>object</td>
+<td>The newest report as decoded, with the names of AIS-catcher's JSON output; a value that was not sent is left out. Among them: wspeed and wgust in knots, wdir and wgustdir in degrees, airtemp, dewpoint and watertemp in degrees Celsius, humidity in percent, pressure in hPa, visibility in nautical miles, waterlevel, waveheight and swellheight in metres, cspeed in knots, cdir in degrees</td>
+</tr>
+<tr>
+<td><code>report.mmsi</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>report.dac</code></td>
+<td>integer</td>
+<td>The designated area code of the message</td>
+</tr>
+<tr>
+<td><code>report.fid</code></td>
+<td>integer</td>
+<td>Its function id</td>
 </tr>
 </tbody>
 </table>
@@ -5856,6 +6227,8 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 </tr>
 </tbody>
 </table>
+<h3 id="markerlist">MarkerList<a class="headerlink" href="#markerlist" title="Permanent link">&para;</a></h3>
+<p>A list: <code>data</code> holds <a href="#marker">Marker</a> rows, <code>meta</code> is <a href="#markerlistmeta">MarkerListMeta</a>.</p>
 
 
 

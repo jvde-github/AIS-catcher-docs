@@ -3,7 +3,7 @@
  "info": {
   "title": "AIS-catcher community API",
   "version": "v0.71",
-  "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation."
+  "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full, and the weather and water reports of an area. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation."
  },
  "servers": [
   {
@@ -14,6 +14,10 @@
   {
    "name": "Vessels",
    "description": "The vessels the community hears: in an area, by MMSI, and one in full"
+  },
+  {
+   "name": "Markers",
+   "description": "The weather and water reports the community hears, by the site they are about"
   },
   {
    "name": "API",
@@ -604,6 +608,159 @@
     "description": "One vessel in full, with its recent changes, visits and the port it is bound for."
    }
   },
+  "/markers": {
+   "get": {
+    "operationId": "listMarkers",
+    "tags": [
+     "Markers"
+    ],
+    "summary": "Weather and water reports in an area",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Rows on a page: 100 unless set, 300 at most. Every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 300,
+       "default": 100
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "description": "What meta.next or meta.poll gave; without one a listing starts",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "bbox",
+      "in": "query",
+      "required": false,
+      "description": "west,south,east,north in degrees, at most 4 a side: the markers inside the box",
+      "schema": {
+       "type": "string"
+      },
+      "example": "-3,44,1,48"
+     },
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "description": "Only markers of this kind",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "meteo"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MarkerList"
+        },
+        "example": {
+         "data": [
+          {
+           "id": "2b75976152822",
+           "kind": "meteo",
+           "lat": 46.16,
+           "lon": -1.221667,
+           "mmsi": 2276000,
+           "messages": 44,
+           "first_seen": "2026-12-04T20:04:36Z",
+           "last_seen": "2026-12-04T20:48:39Z",
+           "age_s": 0,
+           "report": {
+            "mmsi": 2276000,
+            "dac": 1,
+            "fid": 31,
+            "lon": -1.221667,
+            "lat": 46.16,
+            "wspeed": 8,
+            "wdir": 68,
+            "airtemp": 12.3,
+            "humidity": 68,
+            "pressure": 1018,
+            "waterlevel": 4.01,
+            "cspeed": 0.6,
+            "cdir": 336
+           }
+          }
+         ],
+         "meta": {
+          "count": 1,
+          "complete": true,
+          "next": null,
+          "more": 0,
+          "time": "2026-12-04T20:48:39Z",
+          "expire_s": 2700
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A parameter is wrong",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Bad request",
+         "status": 400,
+         "detail": "bbox may span at most 4 degrees a side here."
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No key, or a key that is not valid",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Unauthorized",
+         "status": 401,
+         "detail": "This needs a key: Authorization: Bearer <key>."
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "The key has made its calls for this hour; Retry-After says how many seconds to wait",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Too Many Requests",
+         "status": 429,
+         "detail": "This key has made its 30 data calls this hour: try again in 1740 s."
+        }
+       }
+      }
+     }
+    },
+    "description": "What ships and shore stations report about a spot rather than about themselves, one row a site, newest first. For now the weather and water reports that say where they were measured; meta.expire_s says how long a report is kept."
+   }
+  },
   "/openapi.json": {
    "get": {
     "operationId": "getOpenAPI",
@@ -748,6 +905,127 @@
      "expire_s": {
       "type": "integer",
       "description": "A vessel not heard for this many seconds is gone; a client that follows poll drops it itself"
+     }
+    }
+   },
+   "MarkerListMeta": {
+    "type": "object",
+    "required": [
+     "count",
+     "complete",
+     "next",
+     "more",
+     "time",
+     "expire_s"
+    ],
+    "properties": {
+     "count": {
+      "type": "integer",
+      "description": "The rows on this page"
+     },
+     "complete": {
+      "type": "boolean",
+      "description": "True on the last page of a listing, where next is null"
+     },
+     "next": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The request for the next page; null on the last"
+     },
+     "more": {
+      "type": "integer",
+      "description": "The markers after this page"
+     },
+     "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this page was taken"
+     },
+     "expire_s": {
+      "type": "integer",
+      "description": "A marker is gone this many seconds after its last report"
+     }
+    }
+   },
+   "Marker": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "lat",
+     "lon",
+     "mmsi",
+     "messages",
+     "first_seen",
+     "last_seen",
+     "age_s",
+     "report"
+    ],
+    "description": "A site that reports: a weather station, a tide gauge, a buoy with sensors",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The site: its kind, name and position; the same as long as those stay the same"
+     },
+     "kind": {
+      "enum": [
+       "meteo"
+      ],
+      "description": "What it reports"
+     },
+     "name": {
+      "type": "string",
+      "description": "The site's name or station id, when it sends one"
+     },
+     "lat": {
+      "type": "number",
+      "description": "Latitude of the site, degrees"
+     },
+     "lon": {
+      "type": "number",
+      "description": "Longitude of the site, degrees"
+     },
+     "mmsi": {
+      "type": "integer",
+      "description": "Who sent the newest report"
+     },
+     "messages": {
+      "type": "integer",
+      "description": "The reports heard of it and still kept"
+     },
+     "first_seen": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the oldest report still kept was first heard"
+     },
+     "last_seen": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was last heard"
+     },
+     "age_s": {
+      "type": "integer",
+      "description": "Seconds since it was last heard"
+     },
+     "report": {
+      "type": "object",
+      "description": "The newest report as decoded, with the names of AIS-catcher's JSON output; a value that was not sent is left out. Among them: wspeed and wgust in knots, wdir and wgustdir in degrees, airtemp, dewpoint and watertemp in degrees Celsius, humidity in percent, pressure in hPa, visibility in nautical miles, waterlevel, waveheight and swellheight in metres, cspeed in knots, cdir in degrees",
+      "properties": {
+       "mmsi": {
+        "type": "integer"
+       },
+       "dac": {
+        "type": "integer",
+        "description": "The designated area code of the message"
+       },
+       "fid": {
+        "type": "integer",
+        "description": "Its function id"
+       }
+      },
+      "additionalProperties": true
      }
     }
    },
@@ -1676,6 +1954,24 @@
       }
      }
     ]
+   },
+   "MarkerList": {
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "properties": {
+     "data": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Marker"
+      }
+     },
+     "meta": {
+      "$ref": "#/components/schemas/MarkerListMeta"
+     }
+    }
    }
   }
  }
