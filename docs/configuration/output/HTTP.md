@@ -60,11 +60,11 @@ AIS-catcher -H https://<token>@ais.openwaters.io/v1/receive gzip on interval 15
 ```
 Credentials never appear in the log or in the posted metadata; only the URL without them does.
 
-**Important**: to use and build AIS-catcher with HTTP support, please install the following libraries before running cmake:
+**Important**: to post to secure (`https://`) servers, AIS-catcher must be built with OpenSSL. Install it before running cmake:
 ```console
-sudo apt install libssl-dev zlib1g-dev
+sudo apt install libssl-dev
 ```
-This step is only required if you want to ZIP content and post data to secure servers.
+Compression with `gzip on` is built in and needs no library.
 
 The supported protocol switches are ``AISCATCHER`` (default), ``MINIMAL`` (NMEA lines and metadata in JSON), ``LIST`` (one JSON message per line), ``AIRFRAMES`` (Airframes.io minimal feed), ``APRS`` (to submit to APRS.fi), ``NMEA`` (simple NMEA).
 
@@ -78,7 +78,7 @@ The supported protocol switches are ``AISCATCHER`` (default), ``MINIMAL`` (NMEA 
 | <span class="cmd-setting">stationid</span> | string | <span class="cmd-value">-</span> | Station identifier (aliases: `id`, `callsign`) |
 | <span class="cmd-setting">interval</span> | integer | <span class="cmd-value">60</span> | Post interval in seconds (1-86400) |
 | <span class="cmd-setting">timeout</span> | integer | <span class="cmd-value">10</span> | Connection timeout in seconds (1-30) |
-| <span class="cmd-setting">gzip</span> | boolean | <span class="cmd-value">false</span> | Enable GZIP compression (requires zlib) |
+| <span class="cmd-setting">gzip</span> | boolean | <span class="cmd-value">false</span> | Compress the posted data with gzip; the receiving server must accept it. `AIRFRAMES` switches it on |
 | <span class="cmd-setting">response</span> | boolean | <span class="cmd-value">true</span> | Show server response on screen |
 | <span class="cmd-setting">protocol</span> | string | <span class="cmd-value">AISCATCHER</span> | Submission protocol (`AISCATCHER`, `MINIMAL`, `AIRFRAMES`, `LIST`, `NMEA`, `APRS`) |
 | <span class="cmd-setting">lat</span> | float | <span class="cmd-value">0.0</span> | Station latitude (sent in feed metadata) |

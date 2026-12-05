@@ -32,7 +32,6 @@ AIS-catcher requires libraries for the particular hardware you want to use. The 
 | **SDRplay 1A** | [API 3.x](https://www.sdrplay.com/downloads/) | - | [API 3.x](https://www.sdrplay.com/downloads/) |
 | **SoapySDR** | libsoapysdr-dev | - | - |
 | **HTTP secure** | libssl-dev | - | openssl openssl:x64-windows |
-| **ZIP** | zlib1g-dev | - | zlib zlib:x64-windows |
 
 Once the dependencies are in place, the process of installing AIS-catcher  on Linux-based systems becomes:
 ```bash
