@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../../styles/custom.css?v=20261204211504">
+    <link rel="stylesheet" href="../../../styles/custom.css?v=20261205101837">
   
-    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261204211504">
+    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261205101837">
   
-    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261204211504">
+    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261205101837">
   
 
   </head>
@@ -3955,10 +3955,10 @@ Notice that this server requires authentication with a station name and password
 <div class="language-console highlight"><pre><span></span><code><span class="go">AIS-catcher -H https://&lt;token&gt;@ais.openwaters.io/v1/receive gzip on interval 15</span>
 </code></pre></div>
 Credentials never appear in the log or in the posted metadata; only the URL without them does.</p>
-<p><strong>Important</strong>: to use and build AIS-catcher with HTTP support, please install the following libraries before running cmake:
-<div class="language-console highlight"><pre><span></span><code><span class="go">sudo apt install libssl-dev zlib1g-dev</span>
+<p><strong>Important</strong>: to post to secure (<code>https://</code>) servers, AIS-catcher must be built with OpenSSL. Install it before running cmake:
+<div class="language-console highlight"><pre><span></span><code><span class="go">sudo apt install libssl-dev</span>
 </code></pre></div>
-This step is only required if you want to ZIP content and post data to secure servers.</p>
+Compression with <code>gzip on</code> is built in and needs no library.</p>
 <p>The supported protocol switches are <code>AISCATCHER</code> (default), <code>MINIMAL</code> (NMEA lines and metadata in JSON), <code>LIST</code> (one JSON message per line), <code>AIRFRAMES</code> (Airframes.io minimal feed), <code>APRS</code> (to submit to APRS.fi), <code>NMEA</code> (simple NMEA).</p>
 <h2 id="summary-settings">Summary Settings<a class="headerlink" href="#summary-settings" title="Permanent link">&para;</a></h2>
 <table>
@@ -4011,7 +4011,7 @@ This step is only required if you want to ZIP content and post data to secure se
 <td><span class="cmd-setting">gzip</span></td>
 <td>boolean</td>
 <td><span class="cmd-value">false</span></td>
-<td>Enable GZIP compression (requires zlib)</td>
+<td>Compress the posted data with gzip; the receiving server must accept it. <code>AIRFRAMES</code> switches it on</td>
 </tr>
 <tr>
 <td><span class="cmd-setting">response</span></td>
