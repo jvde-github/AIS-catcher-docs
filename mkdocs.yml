@@ -70,12 +70,17 @@ nav:
       - What is AIS?: ais-basics.md
       - Features: getting-started/features.md
   - Use Your Station:
-      - Getting Around: managed/dashboard.md
+      - Managed or Manual Mode?: usage/modes.md
+      - Managed Mode:
+          - Getting Around: managed/dashboard.md
+          - Inputs: managed/input.md
+          - Outputs: managed/output.md
+          - Remote Access and Security: managed/remote-access.md
+      - Manual Mode:
+          - Getting Started: usage/overview.md
+          - Using the Command Line: usage/cli.md
+          - Using a Configuration File: usage/json-configuration.md
       - Web Viewer: usage/web-viewer.md
-      - Inputs: managed/input.md
-      - Outputs: managed/output.md
-      - Remote Access and Security: managed/remote-access.md
-      - Manual Mode: usage/overview.md
   - Guides:
       - Overview: guides/index.md
       - Set Up Your Station:
@@ -113,8 +118,6 @@ nav:
       - AIS-catcher-control: usage/gui.md
   - Reference:
       - Overview: configuration/overview.md
-      - Command Line: usage/cli.md
-      - Configuration File: usage/json-configuration.md
       - Configuration Keys: references/config-keys.md
       - Inputs:
           - Overview: configuration/input/overview.md

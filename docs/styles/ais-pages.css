@@ -232,6 +232,7 @@
 .md-typeset .ais-place h2 + p { margin-top: var(--s3); font-size: 16px; line-height: 1.6; color: #4f6f87; }
 .md-typeset .ais-place > img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .md-typeset .ais-place .ais-checks { margin: var(--s4) 0 0; }
+.md-typeset .ais-two > .ais-panel .ais-checks { margin: var(--s4) 0; }
 
 /* Guides overview */
 .ais-guide-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s6); padding-top: var(--s6); }

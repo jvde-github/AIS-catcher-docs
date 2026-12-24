@@ -91,9 +91,11 @@ AIS-catcher looks at an enormous stream of bits per day on both AIS channels. A 
 
 ## Dashboard
 
-The Dashboard tab shows how the station does: the message rate, the vessels and the range of the last hour, checks on the receiver, and graphs of the messages, vessels, signal level, frequency shift and distance over time, a week by the hour and the coverage by direction.
+The Dashboard tab of the viewer shows how the station does: the message rate, the vessels and the range of the last hour, checks on the receiver, and graphs of the messages, vessels, signal level, frequency shift and distance over time, a week by the hour and the coverage by direction.
 
 ![The dashboard: message rate, receivers, vessels and maximum range, the checks on the reception, a week by the hour and the coverage by direction](../assets/web-viewer-dashboard.webp)
+
+This tab only shows. The dashboard of managed mode, where the station is set up, is on [Getting Around](../managed/dashboard.md).
 
 A restart empties the graphs unless the server [keeps them in a file](../configuration/output/web-viewer.md#keeping-the-graphs).
 

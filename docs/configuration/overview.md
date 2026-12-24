@@ -2,6 +2,8 @@
 
 AIS-catcher follows a modular architecture: one or more **inputs** feed a decoding **model**, which distributes the messages to any number of **outputs**. Every setting in this reference belongs to one of these three stages — click a stage to jump to its settings:
 
+How a setting is given is on [Using the Command Line](../usage/cli.md) and [Using a Configuration File](../usage/json-configuration.md); every key of the file is in [Configuration Keys](../references/config-keys.md).
+
 <div class="flow-diagram">
 <a class="flow-node flow-node--input" href="../input/overview/">Input</a>
 <span class="flow-arrow">→</span>

@@ -90,7 +90,7 @@ Each entry of `receiver` is one receiver. `input` picks the kind of device, and 
 | `verbose`, `meta`, `own_mmsi` | Statistics on the screen, extra metadata, the station's own MMSI | [Console Output](../configuration/output/console.md) |
 | `rtlsdr`, `airspy`, … | The device section matching `input` | [Inputs](../configuration/input/overview.md) |
 
-A device section configures a device but does not select it: `input` does. A single receiver can also stand in the main section itself, as `-J` writes it: `"rtlsdr": { ... }` at the top level.
+A device section configures a device but does not select it: `input` does. `"input": "none"` names no device, so AIS-catcher takes the first one it finds; `-J` writes it for a command line without `-d`. A single receiver can also stand in the main section itself: `"rtlsdr": { ... }` at the top level.
 
 ## Stations (`stations`)
 
