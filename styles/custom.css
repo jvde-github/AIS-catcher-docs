@@ -8,7 +8,7 @@
 .ais-brand__text { display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; line-height: 1.2; }
 .ais-brand__name { margin-right: .6rem; font-size: .85rem; font-weight: 900; letter-spacing: -.01em; }
 .ais-brand__name b { color: #06a5d6; }
-.ais-brand__sub { font-size: .6rem; color: #799ab5; }
+.ais-brand__sub { font-size: .6rem; color: #587a97; }
 .ais-header-links { display: flex; gap: 1rem; margin-left: auto; padding-right: .6rem; font-size: .65rem; }
 .ais-header-links a { color: #40637e; }
 .ais-header-links a:hover { color: #0876d8; }
@@ -21,9 +21,10 @@
     .ais-brand__name { font-size: .75rem; }
     .ais-header-links { display: none; }
 }
-/* where the name and the whole search field do not both fit, the logo alone names the site */
-@media screen and (max-width: 24.3125em) {
-    .ais-brand__text { display: none; }
+/* on a phone the search button is its icon */
+@media screen and (max-width: 30em) {
+    .md-header__button.ais-search-button { flex: none; }
+    .ais-search-button span { display: none; }
 }
 @media screen and (min-width: 60em) {
     .md-search { flex: 0 1 17rem; margin-left: 1.2rem; }
@@ -37,6 +38,8 @@
 }
 
 .md-main { background-color: #f8fbfe; }
+/* links readable on the pale page */
+.md-typeset { --md-typeset-a-color: #0d6fc9; }
 
 /* From 76.25em the sections sit in a navy column at the left edge, as the home page's rail; below it they are the hamburger's drawer */
 @media screen and (min-width: 76.25em) {
@@ -51,16 +54,16 @@
     .md-sidebar--primary .md-sidebar__scrollwrap { scrollbar-color: #2e5f84 transparent; }
     .md-sidebar--primary .md-nav--primary > .md-nav__title { display: none; }
     .md-sidebar--primary .md-nav__item { padding: 0; }
-    .md-sidebar--primary .md-nav__link { margin: 2px .7rem 0; padding: .55rem .6rem; border-radius: 9px; color: #d5eaff; font-size: .65rem; font-weight: 650; }
+    .md-sidebar--primary .md-nav__link { margin: 2px .7rem 0; padding: .55rem .6rem; border-radius: 9px; color: #d5eaff; font-size: .7rem; font-weight: 650; }
     .md-sidebar--primary .md-nav__link:is(:hover, :focus-visible) { background: rgba(106, 198, 239, .17); color: #fff; }
     .md-sidebar--primary .md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__link { background: #c6f1ff; color: #07365c; }
-    .md-sidebar--primary .md-nav .md-nav .md-nav__link { margin-left: 1.35rem; padding-block: .4rem; font-size: .6rem; font-weight: 400; opacity: .88; }
+    .md-sidebar--primary .md-nav .md-nav .md-nav__link { margin-left: 1.35rem; padding-block: .4rem; font-size: .65rem; font-weight: 400; opacity: .88; }
     .md-sidebar--primary .md-nav .md-nav .md-nav__link--active { background: none; color: #83e6ff; font-weight: 700; opacity: 1; }
 }
 
 /* Where the page sits: Docs / section / page, quiet above the content */
 .md-path { font-size: .6rem; padding-top: 0; }
-.md-path__link { color: #829ab0; }
+.md-path__link { color: #58748e; }
 .md-path__item:not(:first-child):before { content: "/"; background: none; -webkit-mask-image: none; mask-image: none; width: auto; height: auto; margin: 0 .4rem; color: #b5c6d6; }
 .md-path__item:first-child .md-path__link::before { content: ""; width: .75rem; height: .75rem; margin-right: .35rem; background-color: currentColor; -webkit-mask: var(--ais-home-icon) center / contain no-repeat; mask: var(--ais-home-icon) center / contain no-repeat; }
 :root { --ais-home-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>'); }
@@ -182,7 +185,7 @@
 
 .cmd-setting {
     background: #fff3e0;
-    color: #e65100;
+    color: #bf4300;
     padding: 2px 8px;
     border-radius: 4px;
     margin: 0 4px;
@@ -396,6 +399,10 @@
     border: 1px solid #e3e9f1;
     border-radius: 10px;
     box-shadow: none;
+}
+
+.md-typeset table:not([class]) {
+    font-size: 0.68rem;
 }
 
 .md-typeset table:not([class]) th {
@@ -685,7 +692,8 @@
 .md-typeset div.highlight.language-console .s,
 .md-typeset div.highlight.language-console .s1,
 .md-typeset div.highlight.language-console .s2,
-.md-typeset div.highlight.language-console .sb {
+.md-typeset div.highlight.language-console .sb,
+.md-typeset div.highlight:is(.language-bash, .language-console) :is(.m, .mi, .mf) {
     color: #f2c97d;
 }
 
