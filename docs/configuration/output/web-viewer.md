@@ -73,6 +73,18 @@ Most fields on the ship card are self-explanatory and come directly from the ves
 
 Clicking a row on the maximized ship card selects it as the row that remains visible when the card is minimized/collapsed, so you can pick the information that matters most to you for the compact view.
 
+### Map symbols
+
+![The map's symbols: an arrow for a vessel under way, a circle for a stopped one, a diamond with an open centre for a base station and for a SART or EPIRB, a diamond with a cross for an aid to navigation, with broken sides for a virtual one, and an aircraft and a helicopter](../../assets/map-symbols.webp)
+
+A vessel is an arrow along its course while it moves and a circle when it is stopped. Its colour is its type: <span style="color:#1fbf5c">&#9679;</span> cargo, <span style="color:#d93a2b">&#9679;</span> tanker, <span style="color:#2c4fd0">&#9679;</span> passenger, <span style="color:#f2c81a">&#9679;</span> high speed, <span style="color:#6b3d10">&#9679;</span> special craft such as tugs and pilots, <span style="color:#ff86b4">&#9679;</span> fishing, <span style="color:#c04ef0">&#9679;</span> class B and <span style="color:#22bdf0">&#9679;</span> anything else. Vessels over 100 metres are drawn larger.
+
+An aid to navigation (AtoN) is a yellow diamond with a cross, as on a nautical chart. Zoom in and a buoy or a beacon shows the topmark of its type above the diamond:
+
+![The topmarks above the diamond: two cones for the cardinal marks north, east, south and west, a square for port, one cone for starboard, two balls for an isolated danger, one ball for safe water and a cross for a special mark](../../assets/map-symbols-aton.webp)
+
+A preferred channel mark shows the topmark of its side. Other aids, such as lights and racons, keep the plain diamond. A virtual aid, one that exists only as an AIS broadcast, has a diamond with broken sides. Click an aid to read its type on its card.
+
 ## Validation
 The web-interface shows a "validation" indication at the left border of the ship card header.
 <p align="center">
