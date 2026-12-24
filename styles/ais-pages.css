@@ -258,7 +258,7 @@
 .md-typeset .ais-tutorials a:hover { border-color: #83caed; box-shadow: 0 8px 24px rgba(12, 55, 94, .12); }
 .md-typeset .ais-tutorials a:hover strong { color: var(--ais-blue); }
 .md-typeset .ais-tutorials img { display: block; width: 100%; height: auto; margin-bottom: var(--s4); border-radius: 0; border-bottom: 1px solid var(--ais-line); }
-.md-typeset .ais-tutorials a > :is(span, strong) { display: block; margin: 0 var(--s5); }
+.md-typeset .ais-tutorials a > :is(span, strong) { display: block; margin-inline: var(--s5); }
 .ais-tutorials strong { font-size: 19px; line-height: 1.3; }
 .ais-tutorials strong + span { margin-top: var(--s2); font-size: 15px; line-height: 1.55; color: var(--ais-muted); }
 
