@@ -2506,7 +2506,7 @@
        "integer",
        "null"
       ],
-      "description": "The type of an aid to navigation, 1 to 50, as its report (type 21 or 28) gives it"
+      "description": "The type of an aid to navigation, as its report (type 21 or 28) gives it"
      },
      "transponder_type": {
       "enum": [
@@ -3161,7 +3161,7 @@
      },
      "aid_type": {
       "type": "integer",
-      "description": "The type of an aid to navigation, 1 to 50, as its report (type 21 or 28) gives it"
+      "description": "The type of an aid to navigation, as its report (type 21 or 28) gives it"
      },
      "transponder_type": {
       "enum": [

@@ -513,7 +513,7 @@ Every field of [Figures](#figures), and:
 | `destination` | string or null | The destination it broadcasts |
 | `class` | one of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb` | What it is, as the map draws it |
 | `ship_type` | integer or null | The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits |
-| `aid_type` | integer or null | The type of an aid to navigation, 1 to 50, as its report (type 21 or 28) gives it |
+| `aid_type` | integer or null | The type of an aid to navigation, as its report (type 21 or 28) gives it |
 | `transponder_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of AIS transponder its MMSI and messages say it is |
 | `country` | string or null | The flag from the MMSI, ISO 3166 alpha-2 |
 | `lat` | number or null | Its last position, degrees |
@@ -633,7 +633,7 @@ A vessel as a short row, as view=brief and a limited server answer; a field that
 | `callsign` | string | Its call sign |
 | `class` | one of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb` | What it is, as the map draws it |
 | `ship_type` | integer | The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits |
-| `aid_type` | integer | The type of an aid to navigation, 1 to 50, as its report (type 21 or 28) gives it |
+| `aid_type` | integer | The type of an aid to navigation, as its report (type 21 or 28) gives it |
 | `transponder_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of AIS transponder its MMSI and messages say it is |
 | `country` | string | The flag from the MMSI, ISO 3166 alpha-2 |
 | `lat` | number | Its last position, degrees |

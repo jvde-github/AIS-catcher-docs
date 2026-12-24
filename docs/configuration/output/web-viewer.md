@@ -41,6 +41,28 @@ All these options can be captured in the configuration file (in a section with n
 
 The main menu behind the hamburger icon in the top left corner navigates between different functional areas. Context-sensitive menus, accessible through right-click, long press on iOS, or the vertical dot icon on the map, offer more functionalities. Here you can set options like activating the "dark mode" theme, displaying the station range on the map, locking/unlocking the map center, toggling text-only ship labels, decluttering ship labels, and viewing details of the last message received from a vessel, amongst others.
 
+## URL parameters
+
+A link can open the viewer in a set state: add parameters to its address.
+
+```
+http://192.168.1.143:8100/?lat=52&lon=3.9&zoom=10
+```
+
+| Parameter | What it sets | Example |
+|---|---|---|
+| `lat`, `lon`, `zoom` | The centre of the map and its zoom level | `lat=52&lon=3.9&zoom=10` |
+| `mmsi` | The vessel to open: its card shows and the map moves to it, at `zoom` when given | `mmsi=244123456&zoom=14` |
+| `tab` | The tab to open: `map`, `plots` (the dashboard), `ships`, `realtime` (NMEA), `log`, `decoder` or `about` | `tab=ships` |
+| `theme` | `light`, `dark` or `system` | `theme=dark` |
+| `map_day`, `map_night` | The background map for the light and the dark theme, by its name in the layer menu | `map_day=Satellite` |
+| `map_overlay` | An overlay to switch on, by its name in the layer menu; give it once per overlay | `map_overlay=OpenSeaMap` |
+| `show_range` | The station's range on the map, `true` or `false` | `show_range=true` |
+| `show_labels` | Vessel labels: `dynamic`, `always` or `never` | `show_labels=never` |
+| `kiosk` | Kiosk mode, `true` or `false` | `kiosk=true` |
+
+A parameter works like choosing the option in the menu: the browser keeps it, so it stays in force after the link was used, and whatever the link does not name stays as it was in that browser. A space in a name is written as `%20`.
+
 ## Visualization
 
 When AIS-catcher receives data containing a vessel's dimensions but can not determine the direction it is pointing (heading), it will display a circle that accommodates the ship's dimensions regardless of heading. Missing heading information is common for Class B ships. If there's a decent approximation available for the heading, such as course-over-ground above certain speeds, it will be used. Shapes plotted using this approximation will have a dashed border, indicating incomplete information. An example is the USS Constitution docked in Boston.
