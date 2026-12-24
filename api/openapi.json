@@ -2501,6 +2501,13 @@
       ],
       "description": "The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits"
      },
+     "aid_type": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The type of an aid to navigation, 1 to 50, as its report (type 21 or 28) gives it"
+     },
      "transponder_type": {
       "enum": [
        "other",
@@ -3151,6 +3158,10 @@
      "ship_type": {
       "type": "integer",
       "description": "The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits"
+     },
+     "aid_type": {
+      "type": "integer",
+      "description": "The type of an aid to navigation, 1 to 50, as its report (type 21 or 28) gives it"
      },
      "transponder_type": {
       "enum": [
@@ -4108,7 +4119,7 @@
           },
           "checks": {
            "type": "object",
-           "description": "What was judged, each ok, degraded, down, learning (no baseline yet) or unknown (not measured). input: the receivers stream; reception: messages arrive; rate: the last hour against the same hour on three or more earlier days; channels: A against B over a quarter of an hour; gain: the noise floor within 6 dB of the week's median and under 1% of samples clipping; frequency: the offset within 3 ppm",
+           "description": "What was judged, each ok, degraded, down, learning (no baseline yet) or unknown (not measured). input: the receivers stream; reception: messages arrive; rate: the last hour against the same hour on three or more earlier days; channels: A against B over a quarter of an hour; gain: the noise floor within 6 dB of the week's median and under 1% of samples clipping; frequency: the receiver's offset not shown to be 3 ppm or more, its margin taken off",
            "properties": {
             "input": {
              "enum": [
@@ -4181,7 +4192,15 @@
             },
             "freq_offset_ppm": {
              "type": "number",
-             "description": "The median over the last hour of each minute's mean offset"
+             "description": "The receiver's offset: the mean over the vessels heard in the hour, each counted once"
+            },
+            "freq_offset_margin_ppm": {
+             "type": "number",
+             "description": "How far the receiver may be from that: wide with few vessels, as transmitters are off themselves"
+            },
+            "freq_offset_vessels": {
+             "type": "integer",
+             "description": "The vessels it is the mean of"
             }
            }
           },

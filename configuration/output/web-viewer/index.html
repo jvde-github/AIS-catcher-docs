@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,18 +55,18 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
   
-    <link rel="stylesheet" href="../../../styles/custom.css?v=20261205101837">
+    <link rel="stylesheet" href="../../../styles/custom.css?v=20261224192503">
   
-    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261205101837">
+    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261224192503">
   
-    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261205101837">
+    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261224192503">
   
 
   </head>
@@ -3251,6 +3251,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#map-symbols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Map symbols
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4011,6 +4022,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#map-symbols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Map symbols
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4317,6 +4339,12 @@ All these options can be captured in the configuration file (in a section with n
 </tbody>
 </table>
 <p>Clicking a row on the maximized ship card selects it as the row that remains visible when the card is minimized/collapsed, so you can pick the information that matters most to you for the compact view.</p>
+<h3 id="map-symbols">Map symbols<a class="headerlink" href="#map-symbols" title="Permanent link">&para;</a></h3>
+<p><img alt="The map's symbols: an arrow for a vessel under way, a circle for a stopped one, a diamond with an open centre for a base station and for a SART or EPIRB, a diamond with a cross for an aid to navigation, with broken sides for a virtual one, and an aircraft and a helicopter" src="../../../assets/map-symbols.webp" /></p>
+<p>A vessel is an arrow along its course while it moves and a circle when it is stopped. Its colour is its type: <span style="color:#1fbf5c">&#9679;</span> cargo, <span style="color:#d93a2b">&#9679;</span> tanker, <span style="color:#2c4fd0">&#9679;</span> passenger, <span style="color:#f2c81a">&#9679;</span> high speed, <span style="color:#6b3d10">&#9679;</span> special craft such as tugs and pilots, <span style="color:#ff86b4">&#9679;</span> fishing, <span style="color:#c04ef0">&#9679;</span> class B and <span style="color:#22bdf0">&#9679;</span> anything else. Vessels over 100 metres are drawn larger.</p>
+<p>An aid to navigation (AtoN) is a yellow diamond with a cross, as on a nautical chart. Zoom in and a buoy or a beacon shows the topmark of its type above the diamond:</p>
+<p><img alt="The topmarks above the diamond: two cones for the cardinal marks north, east, south and west, a square for port, one cone for starboard, two balls for an isolated danger, one ball for safe water and a cross for a special mark" src="../../../assets/map-symbols-aton.webp" /></p>
+<p>A preferred channel mark shows the topmark of its side. Other aids, such as lights and racons, keep the plain diamond. A virtual aid, one that exists only as an AIS broadcast, has a diamond with broken sides. Click an aid to read its type on its card.</p>
 <h2 id="validation">Validation<a class="headerlink" href="#validation" title="Permanent link">&para;</a></h2>
 <p>The web-interface shows a "validation" indication at the left border of the ship card header.</p>
 <p align="center">
