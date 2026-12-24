@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../../styles/custom.css?v=20261224192503">
+    <link rel="stylesheet" href="../../../styles/custom.css?v=20261224195247">
   
-    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261224192503">
+    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261224195247">
   
-    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261224192503">
+    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261224195247">
   
 
   </head>
@@ -3229,6 +3229,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#url-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#visualization" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4000,6 +4011,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#url-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#visualization" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4279,6 +4301,67 @@ The last option <code>share_loc</code> (default is off) will allow the web viewe
 All these options can be captured in the configuration file (in a section with name <code>server</code>), see below. </p>
 <h2 id="menu-structure">Menu structure<a class="headerlink" href="#menu-structure" title="Permanent link">&para;</a></h2>
 <p>The main menu behind the hamburger icon in the top left corner navigates between different functional areas. Context-sensitive menus, accessible through right-click, long press on iOS, or the vertical dot icon on the map, offer more functionalities. Here you can set options like activating the "dark mode" theme, displaying the station range on the map, locking/unlocking the map center, toggling text-only ship labels, decluttering ship labels, and viewing details of the last message received from a vessel, amongst others.</p>
+<h2 id="url-parameters">URL parameters<a class="headerlink" href="#url-parameters" title="Permanent link">&para;</a></h2>
+<p>A link can open the viewer in a set state: add parameters to its address.</p>
+<div class="language-text highlight"><pre><span></span><code>http://192.168.1.143:8100/?lat=52&amp;lon=3.9&amp;zoom=10
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>What it sets</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lat</code>, <code>lon</code>, <code>zoom</code></td>
+<td>The centre of the map and its zoom level</td>
+<td><code>lat=52&amp;lon=3.9&amp;zoom=10</code></td>
+</tr>
+<tr>
+<td><code>mmsi</code></td>
+<td>The vessel to open: its card shows and the map moves to it, at <code>zoom</code> when given</td>
+<td><code>mmsi=244123456&amp;zoom=14</code></td>
+</tr>
+<tr>
+<td><code>tab</code></td>
+<td>The tab to open: <code>map</code>, <code>plots</code> (the dashboard), <code>ships</code>, <code>realtime</code> (NMEA), <code>log</code>, <code>decoder</code> or <code>about</code></td>
+<td><code>tab=ships</code></td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>light</code>, <code>dark</code> or <code>system</code></td>
+<td><code>theme=dark</code></td>
+</tr>
+<tr>
+<td><code>map_day</code>, <code>map_night</code></td>
+<td>The background map for the light and the dark theme, by its name in the layer menu</td>
+<td><code>map_day=Satellite</code></td>
+</tr>
+<tr>
+<td><code>map_overlay</code></td>
+<td>An overlay to switch on, by its name in the layer menu; give it once per overlay</td>
+<td><code>map_overlay=OpenSeaMap</code></td>
+</tr>
+<tr>
+<td><code>show_range</code></td>
+<td>The station's range on the map, <code>true</code> or <code>false</code></td>
+<td><code>show_range=true</code></td>
+</tr>
+<tr>
+<td><code>show_labels</code></td>
+<td>Vessel labels: <code>dynamic</code>, <code>always</code> or <code>never</code></td>
+<td><code>show_labels=never</code></td>
+</tr>
+<tr>
+<td><code>kiosk</code></td>
+<td>Kiosk mode, <code>true</code> or <code>false</code></td>
+<td><code>kiosk=true</code></td>
+</tr>
+</tbody>
+</table>
+<p>A parameter works like choosing the option in the menu: the browser keeps it, so it stays in force after the link was used, and whatever the link does not name stays as it was in that browser. A space in a name is written as <code>%20</code>.</p>
 <h2 id="visualization">Visualization<a class="headerlink" href="#visualization" title="Permanent link">&para;</a></h2>
 <p>When AIS-catcher receives data containing a vessel's dimensions but can not determine the direction it is pointing (heading), it will display a circle that accommodates the ship's dimensions regardless of heading. Missing heading information is common for Class B ships. If there's a decent approximation available for the heading, such as course-over-ground above certain speeds, it will be used. Shapes plotted using this approximation will have a dashed border, indicating incomplete information. An example is the USS Constitution docked in Boston.</p>
 <p align="center">
