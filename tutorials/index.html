@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Comprehensive guide to installing, configuring, and using AIS-catcher.">
+        <meta name="description" content="Tutorials that build one example station up, from a second receiver to home automation.">
       
       
         <meta name="author" content="jvde.github@gmail.com">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Overview - AIS-catcher Docs</title>
+        <title>Tutorials - AIS-catcher Docs</title>
       
     
     
@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../styles/custom.css?v=20261224205815">
+    <link rel="stylesheet" href="../styles/custom.css?v=20261224211906">
   
-    <link rel="stylesheet" href="../styles/ais-home.css?v=20261224205815">
+    <link rel="stylesheet" href="../styles/ais-home.css?v=20261224211906">
   
-    <link rel="stylesheet" href="../styles/ais-pages.css?v=20261224205815">
+    <link rel="stylesheet" href="../styles/ais-pages.css?v=20261224211906">
   
 
   </head>
@@ -84,11 +84,6 @@
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#tutorials" class="md-skip">
-          Skip to content
-        </a>
       
     </div>
     <div data-md-component="announce">
@@ -158,6 +153,8 @@
         <div class="md-main__inner md-grid">
           
             
+              
+                
               
               <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
                 <div class="md-sidebar__scrollwrap">
@@ -1550,26 +1547,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
         
@@ -1587,36 +1564,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#connecting-your-station-to-other-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Connecting your station to other tools
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -3953,7 +3900,9 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -3962,27 +3911,6 @@
   
   
   
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#connecting-your-station-to-other-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Connecting your station to other tools
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
   
 </nav>
                   </div>
@@ -3994,6 +3922,8 @@
             <div class="md-content" data-md-component="content">
               
                 
+
+  
 
 
   <nav class="md-path" aria-label="Navigation" >
@@ -4044,21 +3974,37 @@
               <article class="md-content__inner md-typeset">
                 
                   
+  
+
 
 
   
   
 
 
-<h1 id="tutorials">Tutorials<a class="headerlink" href="#tutorials" title="Permanent link">&para;</a></h1>
-<p class="lead">Out of the box, AIS-catcher shows the ships it hears on a map. It can do much more: feed other applications, and serve as the base you build your own on. A second receiver joining the same installation, a notification on your phone when a ship comes in, a script that logs every arrival, an assistant that answers questions about the harbour. All of it is built in.</p>
-<h2 id="connecting-your-station-to-other-tools">Connecting your station to other tools<a class="headerlink" href="#connecting-your-station-to-other-tools" title="Permanent link">&para;</a></h2>
-<p>Multiple receivers as stations, geofencing with places, queries over the API and from an AI assistant, and home automation with Home Assistant and webhooks. One example runs through every part: a station at Harwich, where the Stour and the Orwell meet the North Sea.</p>
-<div class="tutorial-list">
-<p><a href="stations/"><img alt="" loading="lazy" src="../assets/tutorials/stations-thumb.webp" /> <small>Part 1, 6 minutes</small> <strong>Running multiple receivers at one or more stations</strong> <span>Run more than one receiver from one AIS-catcher. Receivers in one place are one station, receivers elsewhere are stations of their own, each with its range and figures, and the ships they hear together form one picture.</span></a></p>
-<p><a href="places/"><img alt="" loading="lazy" src="../assets/tutorials/places-thumb.webp" /> <small>Part 2, 6 minutes</small> <strong>Geofencing: monitoring ports and guard zones</strong> <span>Places are the geofences of AIS-catcher: a port, a guard zone across the harbour mouth, any area you draw on the map. Your station then keeps track of who is inside, who came and went and who is on the way, and announces each crossing.</span></a></p>
-<p><a href="api-and-mcp/"><img alt="" loading="lazy" src="../assets/tutorials/api-and-mcp-thumb.webp" /> <small>Part 3, 8 minutes</small> <strong>Querying your station with the API and MCP</strong> <span>Every station answers questions: over HTTP for your scripts and spreadsheets, and in plain words through an AI assistant. The same data, the same places, two ways to ask.</span></a></p>
-<p><a href="home-automation/"><img alt="" loading="lazy" src="../assets/tutorials/home-automation-thumb.webp" /> <small>Part 4, 7 minutes</small> <strong>Home automation with Home Assistant and webhooks</strong> <span>Turn the events of your station into automations: a notification when a ship crosses the harbour mouth, a light when your ferry is in, the ships in port on a dashboard. With Home Assistant over MQTT, or anything that takes a webhook.</span></a></p>
+<div class="ais-page ais-learn">
+
+<header class="ais-hero ais-hero--night">
+  <div class="ais-hero__copy">
+    <span class="ais-eyebrow">Tutorials</span>
+    <h1>One station, <span>step by step.</span></h1>
+    <p>Out of the box, AIS-catcher shows the ships it hears on a map. It can do much more: feed other applications, and serve as the base you build your own on. All of it is built in.</p>
+  </div>
+</header>
+
+<section aria-labelledby="connecting-your-station-to-other-tools">
+  <div class="ais-panel__head">
+    <h2 id="connecting-your-station-to-other-tools">Connecting your station to other tools</h2>
+    <p>Multiple receivers as stations, geofencing with places, queries over the API and from an AI assistant, and home automation with Home Assistant and webhooks. One example runs through every part: a station at Harwich, where the Stour and the Orwell meet the North Sea.</p>
+  </div>
+  <div class="ais-tutorials">
+    <a href="stations/"><img src="../assets/tutorials/stations-thumb.webp" alt="" width="1440" height="900"><span class="ais-eyebrow">Part 1 · 6 minutes</span><strong>Running multiple receivers at one or more stations</strong><span>Run more than one receiver from one AIS-catcher. Receivers in one place are one station, receivers elsewhere are stations of their own, each with its range and figures, and the ships they hear together form one picture.</span></a>
+    <a href="places/"><img src="../assets/tutorials/places-thumb.webp" alt="" width="1440" height="900"><span class="ais-eyebrow">Part 2 · 6 minutes</span><strong>Geofencing: monitoring ports and guard zones</strong><span>Places are the geofences of AIS-catcher: a port, a guard zone across the harbour mouth, any area you draw on the map. Your station then keeps track of who is inside, who came and went and who is on the way, and announces each crossing.</span></a>
+    <a href="api-and-mcp/"><img src="../assets/tutorials/api-and-mcp-thumb.webp" alt="" width="1440" height="900" loading="lazy"><span class="ais-eyebrow">Part 3 · 8 minutes</span><strong>Querying your station with the API and MCP</strong><span>Every station answers questions: over HTTP for your scripts and spreadsheets, and in plain words through an AI assistant. The same data, the same places, two ways to ask.</span></a>
+    <a href="home-automation/"><img src="../assets/tutorials/home-automation-thumb.webp" alt="" width="1440" height="900" loading="lazy"><span class="ais-eyebrow">Part 4 · 7 minutes</span><strong>Home automation with Home Assistant and webhooks</strong><span>Turn the events of your station into automations: a notification when a ship crosses the harbour mouth, a light when your ferry is in, the ships in port on a dashboard. With Home Assistant over MQTT, or anything that takes a webhook.</span></a>
+  </div>
+</section>
+
 </div>
 
 
@@ -4067,8 +4013,13 @@
 
 
 
+  
+  
 
 
+
+
+  
 
 
 
