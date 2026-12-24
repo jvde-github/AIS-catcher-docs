@@ -252,6 +252,16 @@
 .ais-guide-list span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--ais-muted); }
 .ais-badge { display: inline-block; margin-left: var(--s2); padding: 2px 9px; border-radius: 99px; background: #e2f6ff; color: #1378a9; font-size: 12px; font-style: normal; font-weight: 700; vertical-align: 2px; }
 
+/* Tutorials: the parts of a series as cards with their picture */
+.ais-tutorials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.md-typeset .ais-tutorials a { overflow: hidden; padding-bottom: var(--s5); border: 1px solid var(--ais-line); border-radius: 16px; background: #fff; color: var(--ais-ink); transition: border-color .15s, box-shadow .15s; }
+.md-typeset .ais-tutorials a:hover { border-color: #83caed; box-shadow: 0 8px 24px rgba(12, 55, 94, .12); }
+.md-typeset .ais-tutorials a:hover strong { color: var(--ais-blue); }
+.md-typeset .ais-tutorials img { display: block; width: 100%; height: auto; margin-bottom: var(--s4); border-radius: 0; border-bottom: 1px solid var(--ais-line); }
+.md-typeset .ais-tutorials a > :is(span, strong) { display: block; margin: 0 var(--s5); }
+.ais-tutorials strong { font-size: 19px; line-height: 1.3; }
+.ais-tutorials strong + span { margin-top: var(--s2); font-size: 15px; line-height: 1.55; color: var(--ais-muted); }
+
 @media (max-width: 960px) {
   .ais-qs-kit { grid-template-columns: 1fr; }
   .ais-two, .ais-choice-grid, .ais-guide-group { grid-template-columns: 1fr; }
@@ -277,7 +287,7 @@
   [dir] .md-typeset .ais-steps--3 { grid-template-columns: 1fr; }
   .ais-shot__pin { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-width: 2px; font-size: 13px; }
   .ais-panel, .md-typeset section.ais-cta { padding: var(--s5); }
-  .ais-kit-grid, .ais-place, .md-typeset section.ais-cta { grid-template-columns: 1fr; }
+  .ais-kit-grid, .ais-place, .ais-tutorials, .md-typeset section.ais-cta { grid-template-columns: 1fr; }
   .ais-place { gap: var(--s5); }
   [dir] .md-typeset details.ais-more > .ais-more__body { padding: var(--s2) var(--s4) var(--s4); }
   .ais-kit { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s4); align-content: start; padding: var(--s3); }
