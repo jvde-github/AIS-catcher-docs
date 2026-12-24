@@ -53,7 +53,7 @@ http://192.168.1.143:8100/?lat=52&lon=3.9&zoom=10
 |---|---|---|
 | `lat`, `lon`, `zoom` | The centre of the map and its zoom level | `lat=52&lon=3.9&zoom=10` |
 | `mmsi` | The vessel to open: its card shows and the map moves to it, at `zoom` when given | `mmsi=244123456&zoom=14` |
-| `tab` | The tab to open: `map`, `plots` (the dashboard), `ships`, `realtime` (NMEA), `log`, `decoder` or `about` | `tab=ships` |
+| `tab` | The tab to open: `map`, `plots` (the dashboard), `ships`, `realtime` (NMEA), `log`, `decoder` or `about`. A tab the station has not switched on opens the map instead | `tab=ships` |
 | `theme` | `light`, `dark` or `system` | `theme=dark` |
 | `map_day`, `map_night` | The background map for the light and the dark theme, by its name in the layer menu | `map_day=Satellite` |
 | `map_overlay` | An overlay to switch on, by its name in the layer menu; give it once per overlay | `map_overlay=OpenSeaMap` |
