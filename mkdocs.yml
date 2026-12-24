@@ -71,6 +71,7 @@ nav:
       - Features: getting-started/features.md
   - Use Your Station:
       - Getting Around: managed/dashboard.md
+      - Web Viewer: usage/web-viewer.md
       - Inputs: managed/input.md
       - Outputs: managed/output.md
       - Remote Access and Security: managed/remote-access.md
@@ -152,19 +153,19 @@ nav:
               - UDP: configuration/output/UDP.md
               - HTTP: configuration/output/HTTP.md
               - MQTT: configuration/output/MQTT.md
-          - Web Viewer: configuration/output/web-viewer.md
+          - Web Server: configuration/output/web-viewer.md
           - Places: configuration/output/places.md
           - NMEA2000: configuration/output/NMEA2000.md
           - Database (PostgreSQL / SQLite): configuration/output/PSQL.md
-      - API:
-          - Overview: api/overview.md
-          - Reference: api/reference.md
-          - Community API: api/community.md
-          - Community API Reference: api/community-reference.html
-          - Webhooks: api/webhooks.md
-          - Home Assistant and MQTT: api/home-assistant.md
-          - Python (aiscat): tools/python.md
-          - JSON AIS Format: references/JSON-decoding.md
+  - API & Integrations:
+      - Overview: api/overview.md
+      - Reference: api/reference.md
+      - Community API: api/community.md
+      - Community API Reference: api/community-reference.html
+      - Webhooks: api/webhooks.md
+      - Home Assistant and MQTT: api/home-assistant.md
+      - Python (aiscat): tools/python.md
+      - JSON AIS Format: references/JSON-decoding.md
   - Help:
       - Troubleshooting: advanced/troubleshooting.md
       - Community: community.md

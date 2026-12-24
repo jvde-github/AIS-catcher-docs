@@ -3,6 +3,8 @@
 !!! tip "Step-by-step guides"
     **[Ask Your Station, the API](../managed/api.md)** and **[Let an AI Assistant Read Your Station](../managed/assistant.md)** walk through this step by step: in the dashboard, in a configuration file and on the command line.
 
+This is the API of your own station. The vessels that all stations of the community map hear are in the [Community API](community.md).
+
 AIS-catcher answers questions about what it hears over HTTP: which vessels are around, where a vessel went, who called at a port, what happened lately, and how the receivers are doing. Programs use the **read API** under `/api/v1`; assistants such as Claude use the same data through **MCP**; monitoring tools use **health** and the **system** service.
 
 All of it is offered by the `services` of the [JSON configuration](../usage/json-configuration.md#tracking-and-services-tracking-services), one service per name:

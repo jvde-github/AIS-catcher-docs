@@ -16,6 +16,7 @@ hide:
         <a href="guides/"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#book"></use></svg>Guides</a>
         <a href="installation/overview/"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#tool"></use></svg>Install &amp; Maintain</a>
         <a href="configuration/overview/"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#code"></use></svg>Reference</a>
+        <a href="api/overview/"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#layers"></use></svg>API &amp; Integrations</a>
         <a href="advanced/troubleshooting/"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#lifebuoy"></use></svg>Help</a>
         <a href="what-is-new/"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#sparkles"></use></svg>What's New</a>
       </nav>
@@ -89,9 +90,9 @@ hide:
         <a class="ais-text-link" href="managed/dashboard/">Getting around the dashboard</a>
       </div>
       <ul class="ais-feature-list">
-        <li><a href="managed/dashboard/#the-map"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#map"></use></svg><span><strong>Map and tracks</strong><small>Ships near you and where they went</small></span></a></li>
+        <li><a href="usage/web-viewer/#the-map"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#map"></use></svg><span><strong>Map and tracks</strong><small>Ships near you and where they went</small></span></a></li>
         <li><a href="managed/input/"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#signal"></use></svg><span><strong>Inputs and outputs</strong><small>Your receivers, and where the data goes</small></span></a></li>
-        <li><a href="managed/dashboard/#the-map"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#chart"></use></svg><span><strong>Statistics</strong><small>Messages, range and activity over time</small></span></a></li>
+        <li><a href="usage/web-viewer/#dashboard"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#chart"></use></svg><span><strong>Statistics</strong><small>Messages, range and activity over time</small></span></a></li>
         <li><a href="api/overview/"><svg aria-hidden="true"><use href="assets/ais-home-icons.svg#layers"></use></svg><span><strong>API and integrations</strong><small>Programs, assistants and Home Assistant</small></span></a></li>
       </ul>
     </section>

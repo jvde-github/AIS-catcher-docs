@@ -47,7 +47,7 @@ Pick your system. Each page shows the install for managed mode and for manual mo
 
 ## After installing
 
-Every install ends the same way: open the dashboard in your browser and run the setup wizard.
+An install for managed mode ends the same way on every system: open the dashboard in your browser and run the setup wizard. In manual mode there is no dashboard: continue with [Manual Mode](../usage/overview.md).
 
 <p class="ais-qs-address"><code>http://localhost:8118</code></p>
 

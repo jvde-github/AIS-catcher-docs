@@ -116,5 +116,3 @@ For detailed information about specific devices and input types, please refer to
 - [NMEA2000 ](NMEA2000.md)
   </div>
 </div>
-
-See the [Input Overview](overview.md) for a complete introduction to all input options.
