@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../../styles/custom.css?v=20261224201932">
+    <link rel="stylesheet" href="../../../styles/custom.css?v=20261224203009">
   
-    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261224201932">
+    <link rel="stylesheet" href="../../../styles/ais-home.css?v=20261224203009">
   
-    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261224201932">
+    <link rel="stylesheet" href="../../../styles/ais-pages.css?v=20261224203009">
   
 
   </head>
@@ -3221,7 +3221,7 @@
   <a href="#menu-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Menu structure
+        Getting around
       
     </span>
   </a>
@@ -3243,13 +3243,24 @@
   <a href="#visualization" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Visualization
+        The map
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Visualization">
+    <nav class="md-nav" aria-label="The map">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ship-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ship card
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#ship-card-fields" class="md-nav__link">
@@ -3293,7 +3304,7 @@
   <a href="#plots" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Plots
+        Dashboard
       
     </span>
   </a>
@@ -4003,7 +4014,7 @@
   <a href="#menu-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Menu structure
+        Getting around
       
     </span>
   </a>
@@ -4025,13 +4036,24 @@
   <a href="#visualization" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Visualization
+        The map
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Visualization">
+    <nav class="md-nav" aria-label="The map">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ship-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ship card
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#ship-card-fields" class="md-nav__link">
@@ -4075,7 +4097,7 @@
   <a href="#plots" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Plots
+        Dashboard
       
     </span>
   </a>
@@ -4282,25 +4304,69 @@
     </div>
 </div>
 
-<p><img alt="image" src="https://github.com/jvde-github/AIS-catcher/assets/52420030/54eea1c6-2f72-4c23-91c4-dd289753d4cc" /></p>
-<p>AIS-catcher includes a simple web interface. A live demo is available for <a href="https://kx1t.com/ais/">East Boston, US</a>. The web interface gratefully uses the following libraries: <a href="https://www.chartjs.org/docs/latest/charts/line.html">chart.js</a>, chart.js <a href="https://www.chartjs.org/chartjs-plugin-annotation/latest/">annotation plugin</a>, <a href="https://leafletjs.com/">leaflet</a>, <a href="https://m3.material.io/styles/icons/overview">Material Design Icons</a>, tabulator, <a href="https://github.com/markedjs/marked">marked</a> and <a href="https://github.com/lipis/flag-icons">flag-icons</a>. </p>
-<p>Make sure you use the latest version and start the web viewer as follows:
+<p><img alt="The web viewer: the map with vessels and their names, the card of one vessel at the left and the map's buttons at the right" src="../../../assets/web-viewer.webp" /></p>
+<p>AIS-catcher has a web viewer built in: a live map of the vessels it receives, a ship table and a dashboard on the station's reception. A live demo runs at <a href="https://kx1t.com/ais/">East Boston, US</a>. The viewer gratefully uses <a href="https://openlayers.org/">OpenLayers</a>, <a href="https://m3.material.io/styles/icons/overview">Material Design Icons</a>, <a href="https://github.com/markedjs/marked">marked</a> and <a href="https://github.com/lipis/flag-icons">flag-icons</a>.</p>
+<p>Start the viewer with:
 <div class="language-bash highlight"><pre><span></span><code>AIS-catcher<span class="w"> </span>-N<span class="w"> </span><span class="m">8100</span>
 </code></pre></div>
-where <code>8100</code> is the port number. If your machine network name is raspberrypi, e.g.,  then enter <code class="address">raspberrypi:8100</code> in your browser.  On the web page, you will find several sections with information related to the station and received messages.</p>
-<p>For users wishing to include a station name and a link to an external website in the Statistics section:
+where <code>8100</code> is the port number. If the machine is called raspberrypi on your network, open <code class="address">raspberrypi:8100</code> in a browser.</p>
+<p>A name for the station, and a website to link it to, show with the statistics on the dashboard:
 <div class="language-bash highlight"><pre><span></span><code>AIS-catcher<span class="w"> </span>-N<span class="w"> </span><span class="m">8100</span><span class="w"> </span>station<span class="w"> </span>Southwood<span class="w"> </span>station_link<span class="w"> </span>http://example.com
 </code></pre></div>
-This could be a useful option if you want to offer the interface externally. To display the reception range and distances from your station, provide the program with the station coordinates and permission to share the location with the web viewer:
+To see the station on the map, with its range and the distance to each vessel, give the station's position and let the viewer show it:
 <div class="language-bash highlight"><pre><span></span><code>AIS-catcher<span class="w"> </span>-N<span class="w"> </span><span class="m">8100</span><span class="w"> </span>lat<span class="w"> </span><span class="m">50</span><span class="w"> </span>lon<span class="w"> </span><span class="m">3</span>.141592<span class="w"> </span>share_loc<span class="w"> </span>on
 </code></pre></div>
-The last option <code>share_loc</code> (default is off) will allow the web viewer to access and display the location.</p>
-<p>The user can make a page in <a href="https://www.markdownguide.org/basic-syntax/">markdown format</a>. The content will be shown in the About tab of the web viewer:
+Without <code>share_loc on</code> the position stays out of the viewer.</p>
+<p>A page of your own in <a href="https://www.markdownguide.org/basic-syntax/">markdown format</a> shows on an About tab:
 <div class="language-bash highlight"><pre><span></span><code>AIS-catcher<span class="w"> </span>-N<span class="w"> </span><span class="m">8100</span><span class="w"> </span>about<span class="w"> </span>about.md
 </code></pre></div>
-All these options can be captured in the configuration file (in a section with name <code>server</code>), see below. </p>
-<h2 id="menu-structure">Menu structure<a class="headerlink" href="#menu-structure" title="Permanent link">&para;</a></h2>
-<p>The main menu behind the hamburger icon in the top left corner navigates between different functional areas. Context-sensitive menus, accessible through right-click, long press on iOS, or the vertical dot icon on the map, offer more functionalities. Here you can set options like activating the "dark mode" theme, displaying the station range on the map, locking/unlocking the map center, toggling text-only ship labels, decluttering ship labels, and viewing details of the last message received from a vessel, amongst others.</p>
+The same settings go in a configuration file, in a section named <code>server</code>; the <a href="#summary-settings">table below</a> lists them.</p>
+<h2 id="menu-structure">Getting around<a class="headerlink" href="#menu-structure" title="Permanent link">&para;</a></h2>
+<p>The bar at the top switches between the tabs. The menu button at its left lists them by name:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Map</strong></td>
+<td>The live map</td>
+</tr>
+<tr>
+<td><strong>Dashboard</strong></td>
+<td>The station's health, graphs and statistics</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>Finds a vessel, a station or a place</td>
+</tr>
+<tr>
+<td><strong>Ships</strong></td>
+<td>The vessels as a table, to search, sort and filter</td>
+</tr>
+<tr>
+<td><strong>NMEA</strong></td>
+<td>The messages as they come in, with <code>realtime on</code></td>
+</tr>
+<tr>
+<td><strong>Log</strong></td>
+<td>The program's log, with <code>log on</code></td>
+</tr>
+<tr>
+<td><strong>Decoder</strong></td>
+<td>Decodes an NMEA sentence you paste, with <code>decoder on</code></td>
+</tr>
+<tr>
+<td><strong>About</strong></td>
+<td>Your own page, with <code>about</code></td>
+</tr>
+</tbody>
+</table>
+<p>At the right of the bar are the state of the reception and of the GPS, and the gear with the settings: the theme, units, the look of the map, filters and the layout of the dashboard and the table.</p>
+<p>On the map, the buttons at the right count the vessels in view, filter them, open the ship table beside the map, measure a distance and replay the tracks. Below them are the choice of background map and the zoom. A right click on the map or on a vessel, or a long press on a touch screen, opens a menu with the rest: tracks, the course predictor, labels, the station's range, kiosk mode, full screen and more. The bar at the bottom reports what happens, such as a vessel that changes its destination.</p>
 <h2 id="url-parameters">URL parameters<a class="headerlink" href="#url-parameters" title="Permanent link">&para;</a></h2>
 <p>A link can open the viewer in a set state: add parameters to its address.</p>
 <div class="language-text highlight"><pre><span></span><code>http://192.168.1.143:8100/?lat=52&amp;lon=3.9&amp;zoom=10
@@ -4362,66 +4428,80 @@ All these options can be captured in the configuration file (in a section with n
 </tbody>
 </table>
 <p>A parameter works like choosing the option in the menu: the browser keeps it, so it stays in force after the link was used, and whatever the link does not name stays as it was in that browser. A space in a name is written as <code>%20</code>.</p>
-<h2 id="visualization">Visualization<a class="headerlink" href="#visualization" title="Permanent link">&para;</a></h2>
-<p>When AIS-catcher receives data containing a vessel's dimensions but can not determine the direction it is pointing (heading), it will display a circle that accommodates the ship's dimensions regardless of heading. Missing heading information is common for Class B ships. If there's a decent approximation available for the heading, such as course-over-ground above certain speeds, it will be used. Shapes plotted using this approximation will have a dashed border, indicating incomplete information. An example is the USS Constitution docked in Boston.</p>
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/52420030/219856857-e0965190-1468-47b6-88ad-423b77c455ff.png" width="50%"/>
-</p>
-
-<p>In the map section, clicking on a vessel will open a  <strong>ship card</strong> with details of the vessel. For smaller screens it can be minimized in the top bar (via the <code>^</code> symbol or by clicking on the header bar). The ship card will open minimized on mobile devices. In its maximized form, users can choose which rows will be visible in the minimized state. Additional options, such as looking up the vessel on aggregator sites, are available by clicking the three-dot icon on the ship card header.</p>
+<h2 id="visualization">The map<a class="headerlink" href="#visualization" title="Permanent link">&para;</a></h2>
+<p>Zoomed in, a vessel that reports its dimensions is drawn to scale as its hull, pointing along its heading. One without a heading, as is common for class B, points along its course while it moves. A vessel with neither keeps its symbol.</p>
+<p><img alt="Vessels zoomed in: hulls drawn to scale along the quay, each with its symbol and its name" src="../../../assets/web-viewer-hulls.webp" /></p>
+<h3 id="ship-card">Ship card<a class="headerlink" href="#ship-card" title="Permanent link">&para;</a></h3>
+<p>A click on a vessel opens its <strong>ship card</strong>. Its tabs are Summary, Vessel (identity and dimensions), Voyage (destination, status and position), AIS (how the station receives it) and History (speed and draught over time). The buttons below show the vessel's track, what is nearest to it and, with <code>realtime on</code>, its NMEA messages. In the header, the menu behind the dots looks the vessel up on other sites. The bar at the card's lower edge folds it away and opens it again.</p>
 <h3 id="ship-card-fields">Ship card fields<a class="headerlink" href="#ship-card-fields" title="Permanent link">&para;</a></h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/jvde-github/AIS-catcher-docs/4e379485d67f85bd7e4e8481d15e90ada6f4fdc1/docs/assets/shipcard.png" alt="Ship card" width="30%"/>
-</p>
-
-<p>Most fields on the ship card are self-explanatory and come directly from the vessel's AIS messages. The less obvious ones:</p>
+<p><img alt="The ship card on its Summary, Vessel and AIS tabs" src="../../../assets/web-viewer-card.webp" /></p>
+<p>Most fields come straight from the vessel's AIS messages. The less obvious ones:</p>
 <table>
 <thead>
 <tr>
 <th>Field</th>
+<th>Tab</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>In Range</strong></td>
-<td>Number of other AIS stations the vessel's <em>own</em> transponder reports it is currently receiving (from the SOTDMA communication state, ITU-R M.1371). It describes the radio situation around the ship, not how well your station receives it. Only present in some transmissions, so it can be empty or update irregularly.</td>
-</tr>
-<tr>
-<td><strong>RSSI</strong></td>
-<td>Signal strength (in dB) of the vessel's last message as measured by your receiver.</td>
-</tr>
-<tr>
-<td><strong>Drift</strong></td>
-<td>Estimated frequency offset (ppm) of the last message, useful for calibrating an RTL-SDR dongle.</td>
-</tr>
-<tr>
-<td><strong>Distance</strong> / <strong>Bearing</strong></td>
-<td>Position of the vessel relative to your station location.</td>
-</tr>
-<tr>
-<td><strong>Receiver</strong> / <strong>Sources</strong></td>
-<td>The receiver (group) that delivered the most recent message, and all receivers that have contributed messages for this vessel — relevant when running multiple receivers or network inputs.</td>
-</tr>
-<tr>
-<td><strong>Count</strong> / <strong>last signal</strong></td>
-<td>Number of messages received from this vessel and the time since the most recent one.</td>
-</tr>
-<tr>
 <td><strong>Sender</strong></td>
-<td>Type of transmitter (Class A/B vessel, base station, aid-to-navigation, SAR aircraft, etc.), derived from the MMSI and message types.</td>
+<td>Vessel</td>
+<td>Type of transmitter (class A or B vessel, base station, aid to navigation, SAR aircraft and so on), from the MMSI and the message types.</td>
+</tr>
+<tr>
+<td><strong>Blue sign</strong></td>
+<td>Vessel</td>
+<td>Blue sign status of an inland (river) vessel.</td>
 </tr>
 <tr>
 <td><strong>Destination</strong> / <strong>ETA</strong></td>
-<td>Voyage data as entered by the crew; the ETA is specified in UTC by the AIS standard.</td>
+<td>Voyage</td>
+<td>Voyage data as the crew entered it; the ETA is in UTC.</td>
 </tr>
 <tr>
-<td><strong>Blue Sign</strong></td>
-<td>Blue sign status for inland (river) vessels.</td>
+<td><strong>Last signal</strong> / <strong>Messages</strong></td>
+<td>AIS</td>
+<td>Time since the vessel's last message and how many the station received.</td>
+</tr>
+<tr>
+<td><strong>RSSI</strong></td>
+<td>AIS</td>
+<td>Signal level (dB) of the vessel's last message at your receiver.</td>
+</tr>
+<tr>
+<td><strong>Drift</strong></td>
+<td>AIS</td>
+<td>Frequency offset (ppm) of the last message, useful to calibrate an RTL-SDR dongle.</td>
+</tr>
+<tr>
+<td><strong>Repeated</strong></td>
+<td>AIS</td>
+<td>Whether the last message came through a repeater.</td>
+</tr>
+<tr>
+<td><strong>Channels</strong> / <strong>Msg type</strong></td>
+<td>AIS</td>
+<td>The AIS channels the vessel was heard on and the message types received.</td>
+</tr>
+<tr>
+<td><strong>Receiver</strong> / <strong>Sources</strong></td>
+<td>AIS</td>
+<td>The receiver that delivered the last message, and all that contributed: relevant with several receivers or network inputs.</td>
+</tr>
+<tr>
+<td><strong>In Range</strong></td>
+<td>AIS</td>
+<td>The number of stations the vessel's <em>own</em> transponder says it receives (from the SOTDMA communication state, ITU-R M.1371). It tells about the radio traffic around the ship, not how well your station receives it. Only some messages carry it, so it can be empty.</td>
+</tr>
+<tr>
+<td><strong>Bearing</strong> / <strong>Distance</strong></td>
+<td>AIS</td>
+<td>Where the vessel is, seen from your station.</td>
 </tr>
 </tbody>
 </table>
-<p>Clicking a row on the maximized ship card selects it as the row that remains visible when the card is minimized/collapsed, so you can pick the information that matters most to you for the compact view.</p>
 <h3 id="map-symbols">Map symbols<a class="headerlink" href="#map-symbols" title="Permanent link">&para;</a></h3>
 <p><img alt="The map's symbols: an arrow for a vessel under way, a circle for a stopped one, a diamond with an open centre for a base station and for a SART or EPIRB, a diamond with a cross for an aid to navigation, with broken sides for a virtual one, and an aircraft and a helicopter" src="../../../assets/map-symbols.webp" /></p>
 <p>A vessel is an arrow along its course while it moves and a circle when it is stopped. Its colour is its type: <span style="color:#1fbf5c">&#9679;</span> cargo, <span style="color:#d93a2b">&#9679;</span> tanker, <span style="color:#2c4fd0">&#9679;</span> passenger, <span style="color:#f2c81a">&#9679;</span> high speed, <span style="color:#6b3d10">&#9679;</span> special craft such as tugs and pilots, <span style="color:#ff86b4">&#9679;</span> fishing, <span style="color:#c04ef0">&#9679;</span> class B and <span style="color:#22bdf0">&#9679;</span> anything else. Vessels over 100 metres are drawn larger.</p>
@@ -4429,22 +4509,41 @@ All these options can be captured in the configuration file (in a section with n
 <p><img alt="The topmarks above the diamond: two cones for the cardinal marks north, east, south and west, a square for port, one cone for starboard, two balls for an isolated danger, one ball for safe water and a cross for a special mark" src="../../../assets/map-symbols-aton.webp" /></p>
 <p>A preferred channel mark shows the topmark of its side. Other aids, such as lights and racons, keep the plain diamond. A virtual aid, one that exists only as an AIS broadcast, has a diamond with broken sides. Click an aid to read its type on its card.</p>
 <h2 id="validation">Validation<a class="headerlink" href="#validation" title="Permanent link">&para;</a></h2>
-<p>The web-interface shows a "validation" indication at the left border of the ship card header.</p>
+<p>The header of a ship card has a coloured bar at its left edge: the verdict on the vessel's position.</p>
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/52420030/212470486-8987fa96-5324-41d8-a782-dbcbdc18aca0.png" width="25%"/>
+  <img src="../../../assets/web-viewer-validation.webp" alt="The header of a ship card with a green bar at its left edge" width="45%"/>
 </p>
 
-<p>AIS-catcher analyzes an enormous stream of bits per day for both AIS channels (2 to the power 33 to be precise). To avoid erroneous messages, the AIS system employs a 16-bit CRC and matching of other bit patterns. Unfortunately, purely statistically this cannot prevent that there will be an occasional technically correct but nonsense message. These are typically easy to recognize (e.g. looking at the signal level, and location on the map) and aggregator sites like MarineTraffic will filter these out. </p>
-<p>To reliably measure the reception range for the station in the web interface, AIS-catcher has implemented a "validation function" that checks the location of the vessel for consistency between messages and flags if there is an inconsistency. Practically speaking, if we receive a position from an MMSI that is relatively close to the last received position, the "validation" indicator will be green and the distance to the station will be included to determine the station range. Please note that messages within 50 NMi from the receiving station will always be included for range setting. The validation indicator will be grey if validation for the location cannot be performed and red if it is not successful. </p>
-<h2 id="plots">Plots<a class="headerlink" href="#plots" title="Permanent link">&para;</a></h2>
-<p>The Plot section contains several visualizations to assess the performance of the receiver:</p>
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/52420030/219856922-33404fe8-dc54-4bc2-a1a6-84f4ce5dd72a.png" width="50%"/>
-</p>
-<p>Restarting AIS-catcher typically erases history in the graphs. To retain plot "state" and backup the information to a file use the following:</p>
+<table>
+<thead>
+<tr>
+<th>Bar</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green</td>
+<td>The position fits the one before it</td>
+</tr>
+<tr>
+<td>Grey</td>
+<td>Not checked: there is no earlier position, or it is more than half an hour old</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>The position cannot be right: the vessel would have sailed faster than 60 knots to get there, or it had stopped and now lies more than 200 metres off</td>
+</tr>
+</tbody>
+</table>
+<p>AIS-catcher looks at an enormous stream of bits per day on both AIS channels. A 16-bit CRC and other bit patterns guard a message, but purely statistically a correct-looking nonsense message gets through now and then, and a ship can also send a wrong position or share its MMSI with another. Such a position is usually far from where the vessel was. Only a validated position counts for the station's range and is added to the vessel's track.</p>
+<h2 id="plots">Dashboard<a class="headerlink" href="#plots" title="Permanent link">&para;</a></h2>
+<p>The Dashboard tab shows how the station does: the message rate, the vessels and the range of the last hour, checks on the receiver, and graphs of the messages, vessels, signal level, frequency shift and distance over time, a week by the hour and the coverage by direction.</p>
+<p><img alt="The dashboard: message rate, receivers, vessels and maximum range, the checks on the reception, a week by the hour and the coverage by direction" src="../../../assets/web-viewer-dashboard.webp" /></p>
+<p>A restart empties the graphs. To keep them, name a file:</p>
 <p><div class="language-bash highlight"><pre><span></span><code>AIS-catcher<span class="w"> </span>-N<span class="w"> </span><span class="m">8100</span><span class="w"> </span>file<span class="w"> </span>stat.bin<span class="w"> </span>backup<span class="w"> </span><span class="m">10</span>
 </code></pre></div>
-This will back up the plots when the program closes and every 10 minutes in a file <code>stat.bin</code>. The minimum backup interval is 5 minutes.</p>
+This writes <code>stat.bin</code> every 10 minutes and when the program closes, and reads it at the start. The interval is at least 5 minutes; <code>backup 0</code> writes only at the close.</p>
 <h2 id="custom-plugins-and-styles">Custom plugins and styles...<a class="headerlink" href="#custom-plugins-and-styles" title="Permanent link">&para;</a></h2>
 <p>To give the user the option to tweak the look-and-feel and functionality of the web viewer and/or modify for example the color scheme or regional preferences, the program provides the option to inject custom plugins (JavaScript) and CSS into the website, with a command like:
 <div class="language-bash highlight"><pre><span></span><code>AIS-catcher<span class="w"> </span>-N<span class="w"> </span><span class="m">8100</span><span class="w"> </span>plugin<span class="w"> </span>plugin1.js<span class="w"> </span>plugin<span class="w"> </span>plugin2.js<span class="w"> </span>style<span class="w"> </span>mystyle.css
@@ -4455,7 +4554,7 @@ You can also include all plugin files from a specific directory using the comman
 Files need to have the extension <code>.pjs</code> and <code>.pss</code> for respectively JavaScript and CSS style plugins. The repository includes a few example plugins that demonstrate how to add additional maps or cater to regional preferences. Examples of plugins can be found in <a href="https://github.com/jvde-github/AIS-Catcher-PLUGINS">another</a> GitHub repository.</p>
 <p>A plugin runs in the browser of everyone who opens the map: install only plugins you trust.</p>
 <h2 id="offline-web-viewer">Offline web viewer<a class="headerlink" href="#offline-web-viewer" title="Permanent link">&para;</a></h2>
-<p>The web viewer runs without an internet connection out of the box: all web libraries are now bundled into AIS-catcher, so no online content is fetched to render the interface. This facilitates using the web interface whilst traveling.</p>
+<p>The web viewer runs without an internet connection out of the box: all web libraries are bundled into AIS-catcher, so only the background map comes from the internet. See <a href="../../../advanced/offline/">Offline Web Viewer</a> for the steps.</p>
 <p>Offline <em>maps</em> can be included in <code>mbtiles</code> format:
 <div class="language-bash highlight"><pre><span></span><code>AIS-catcher<span class="w">  </span>-N<span class="w"> </span><span class="m">8100</span><span class="w"> </span>mbtiles<span class="w"> </span>filename
 </code></pre></div>
@@ -4657,7 +4756,7 @@ or as an overlay
 <td><span class="cmd-setting">log</span></td>
 <td>boolean</td>
 <td><span class="cmd-value">false</span></td>
-<td>Show the log view in the web viewer</td>
+<td>Show the Log tab in the web viewer</td>
 </tr>
 <tr>
 <td><span class="cmd-setting">api_v0</span></td>
@@ -4752,26 +4851,26 @@ or as an overlay
 <tr>
 <td><span class="cmd-setting">history</span></td>
 <td>integer</td>
-<td><span class="cmd-value">-</span></td>
-<td>History retention (5-43200 sec)</td>
+<td><span class="cmd-value">1800</span></td>
+<td>Seconds without a message after which a vessel leaves the viewer (5-43200)</td>
 </tr>
 <tr>
 <td><span class="cmd-setting">cutoff</span></td>
 <td>integer</td>
 <td><span class="cmd-value">-</span></td>
-<td>Max Distance threshold (0-10000)</td>
+<td>Positions farther than this many nautical miles do not count for the range (0-10000)</td>
 </tr>
 <tr>
 <td><span class="cmd-setting">backup</span></td>
 <td>integer</td>
-<td><span class="cmd-value">-1</span></td>
-<td>Backup interval (5-2880 min)</td>
+<td><span class="cmd-value">10</span></td>
+<td>Minutes between writes of <code>file</code> (5-2880); 0 writes only when the program closes</td>
 </tr>
 <tr>
 <td><span class="cmd-setting">file</span></td>
 <td>string</td>
 <td><span class="cmd-value">-</span></td>
-<td>Statistics file path</td>
+<td>File that keeps the statistics and graphs across restarts</td>
 </tr>
 <tr>
 <td><span class="cmd-setting">stats_on_close</span></td>
@@ -4783,13 +4882,31 @@ or as an overlay
 <td><span class="cmd-setting">realtime</span></td>
 <td>boolean</td>
 <td><span class="cmd-value">false</span></td>
-<td>Enable real-time updates</td>
+<td>Show the NMEA tab with the messages as they come in</td>
 </tr>
 <tr>
 <td><span class="cmd-setting">decoder</span></td>
 <td>boolean</td>
 <td><span class="cmd-value">false</span></td>
-<td>Enable online NMEA decoder</td>
+<td>Show the Decoder tab, to decode NMEA sentences</td>
+</tr>
+<tr>
+<td><span class="cmd-setting">replay</span></td>
+<td>boolean</td>
+<td><span class="cmd-value">true</span></td>
+<td>Visitors can replay the tracks</td>
+</tr>
+<tr>
+<td><span class="cmd-setting">track_time</span></td>
+<td>integer</td>
+<td><span class="cmd-value">3600</span></td>
+<td>Seconds that tracks and replay reach back (0-604800), 0 for no limit</td>
+</tr>
+<tr>
+<td><span class="cmd-setting">expire</span></td>
+<td>boolean</td>
+<td><span class="cmd-value">false</span></td>
+<td>Clear a vessel's data that new messages do not confirm</td>
 </tr>
 <tr>
 <td></td>
@@ -4837,7 +4954,7 @@ or as an overlay
 <td><span class="cmd-setting">message</span> (alias <span class="cmd-setting">msg</span>)</td>
 <td>boolean</td>
 <td><span class="cmd-value">false</span></td>
-<td>Store the latest decoded message per vessel, viewable via the <strong>Show Last Message</strong> item in the vessel's right-click menu</td>
+<td>Store the latest decoded message per vessel, shown by <strong>Last message</strong> in the vessel's menu</td>
 </tr>
 <tr>
 <td><span class="cmd-setting">station</span></td>
@@ -4861,7 +4978,7 @@ or as an overlay
 <td><span class="cmd-setting">context</span></td>
 <td>string</td>
 <td><span class="cmd-value">settings</span></td>
-<td>Default web viewer context/tab</td>
+<td>Name under which a browser keeps this viewer's settings; a name of its own separates the settings of two viewers</td>
 </tr>
 <tr>
 <td><span class="cmd-setting">mbtiles</span></td>
