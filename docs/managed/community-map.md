@@ -115,7 +115,7 @@ This step is optional.
 ## Check it works
 
 - Within a few minutes your ships show on the [live map](https://www.aiscatcher.org/livemap).
-- With a key, your station has its own page under [Stations](https://www.aiscatcher.org/stations).
+- With a key, your station has its own page under [Stations](https://www.aiscatcher.org/stations). Its graphs are in the time zone of your browser; **Time zone** in the settings, behind the gear at the top of the page, switches them to UTC.
 
 === "Managed mode"
 

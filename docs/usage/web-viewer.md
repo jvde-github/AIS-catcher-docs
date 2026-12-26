@@ -27,7 +27,9 @@ The bar at the top switches between the tabs. The menu button at its left lists 
 
 The last four are settings of the [web server](../configuration/output/web-viewer.md#summary-settings).
 
-At the right of the bar are the state of the reception and of the GPS, and the gear with the settings: the theme, units, the look of the map, filters and the layout of the dashboard and the table.
+At the right of the bar are the state of the reception and of the GPS, and the gear with the settings: the theme, units, the time zone, the look of the map, filters and the layout of the dashboard and the table.
+
+Times are shown in the time zone of your browser. **Time zone** on the General tab of the settings switches them to UTC: the times on the map, in the cards and on the graphs of the dashboard. A time that a ship sends, such as its ETA, stays in UTC and says so.
 
 On the map, the buttons at the right count the vessels in view, filter them, open the ship table beside the map, measure a distance and replay the tracks. Below them are the choice of background map and the zoom. A right click on the map or on a vessel, or a long press on a touch screen, opens a menu with the rest: tracks, the course predictor, labels, the station's range, kiosk mode, full screen and more. The bar at the bottom reports what happens, such as a vessel that changes its destination.
 
@@ -51,7 +53,7 @@ Most fields come straight from the vessel's AIS messages. The less obvious ones:
 |---|---|---|
 | **Sender** | Vessel | Type of transmitter (class A or B vessel, base station, aid to navigation, SAR aircraft and so on), from the MMSI and the message types. |
 | **Blue sign** | Vessel | Blue sign status of an inland (river) vessel. |
-| **Destination** / **ETA** | Voyage | Voyage data as the crew entered it; the ETA is in UTC. |
+| **Destination** / **ETA** | Voyage | Voyage data as the crew entered it; the ETA is in UTC, whatever the time zone in the settings. |
 | **Last signal** / **Messages** | AIS | Time since the vessel's last message and how many the station received. |
 | **RSSI** | AIS | Signal level (dB) of the vessel's last message at your receiver. |
 | **Drift** | AIS | Frequency offset (ppm) of the last message, useful to calibrate an RTL-SDR dongle. |
@@ -113,6 +115,7 @@ http://192.168.1.143:8100/?lat=52&lon=3.9&zoom=10
 | `mmsi` | The vessel to open: its card shows and the map moves to it, at `zoom` when given | `mmsi=244123456&zoom=14` |
 | `tab` | The tab to open: `map`, `plots` (the dashboard), `ships`, `realtime` (NMEA), `log`, `decoder` or `about`. A tab the station has not switched on opens the map instead | `tab=ships` |
 | `theme` | `light`, `dark` or `system` | `theme=dark` |
+| `time_zone` | The time zone of the times shown: `local` for the browser's or `utc` | `time_zone=utc` |
 | `map_day`, `map_night` | The background map for the light and the dark theme, by its name in the layer menu | `map_day=Satellite` |
 | `map_overlay` | An overlay to switch on, by its name in the layer menu; give it once per overlay | `map_overlay=OpenSeaMap` |
 | `show_range` | The station's range on the map, `true` or `false` | `show_range=true` |
