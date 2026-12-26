@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261224214315">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261226093130">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261224214315">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261226093130">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261224214315">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261226093130">
   
 
   </head>
@@ -4248,7 +4248,8 @@ and it opens at <code class="address">raspberrypi:8100</code> in a browser, with
 </tbody>
 </table>
 <p>The last four are settings of the <a href="../../configuration/output/web-viewer/#summary-settings">web server</a>.</p>
-<p>At the right of the bar are the state of the reception and of the GPS, and the gear with the settings: the theme, units, the look of the map, filters and the layout of the dashboard and the table.</p>
+<p>At the right of the bar are the state of the reception and of the GPS, and the gear with the settings: the theme, units, the time zone, the look of the map, filters and the layout of the dashboard and the table.</p>
+<p>Times are shown in the time zone of your browser. <strong>Time zone</strong> on the General tab of the settings switches them to UTC: the times on the map, in the cards and on the graphs of the dashboard. A time that a ship sends, such as its ETA, stays in UTC and says so.</p>
 <p>On the map, the buttons at the right count the vessels in view, filter them, open the ship table beside the map, measure a distance and replay the tracks. Below them are the choice of background map and the zoom. A right click on the map or on a vessel, or a long press on a touch screen, opens a menu with the rest: tracks, the course predictor, labels, the station's range, kiosk mode, full screen and more. The bar at the bottom reports what happens, such as a vessel that changes its destination.</p>
 <h2 id="the-map">The map<a class="headerlink" href="#the-map" title="Permanent link">&para;</a></h2>
 <p>Zoomed in, a vessel that reports its dimensions is drawn to scale as its hull, pointing along its heading. One without a heading, as is common for class B, points along its course while it moves. A vessel with neither keeps its symbol.</p>
@@ -4280,7 +4281,7 @@ and it opens at <code class="address">raspberrypi:8100</code> in a browser, with
 <tr>
 <td><strong>Destination</strong> / <strong>ETA</strong></td>
 <td>Voyage</td>
-<td>Voyage data as the crew entered it; the ETA is in UTC.</td>
+<td>Voyage data as the crew entered it; the ETA is in UTC, whatever the time zone in the settings.</td>
 </tr>
 <tr>
 <td><strong>Last signal</strong> / <strong>Messages</strong></td>
@@ -4396,6 +4397,11 @@ and it opens at <code class="address">raspberrypi:8100</code> in a browser, with
 <td><code>theme</code></td>
 <td><code>light</code>, <code>dark</code> or <code>system</code></td>
 <td><code>theme=dark</code></td>
+</tr>
+<tr>
+<td><code>time_zone</code></td>
+<td>The time zone of the times shown: <code>local</code> for the browser's or <code>utc</code></td>
+<td><code>time_zone=utc</code></td>
 </tr>
 <tr>
 <td><code>map_day</code>, <code>map_night</code></td>
