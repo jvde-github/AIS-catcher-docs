@@ -60,11 +60,11 @@
     
     
   
-    <link rel="stylesheet" href="../styles/custom.css?v=20261226095530">
+    <link rel="stylesheet" href="../styles/custom.css?v=20261231101334">
   
-    <link rel="stylesheet" href="../styles/ais-home.css?v=20261226095530">
+    <link rel="stylesheet" href="../styles/ais-home.css?v=20261231101334">
   
-    <link rel="stylesheet" href="../styles/ais-pages.css?v=20261226095530">
+    <link rel="stylesheet" href="../styles/ais-pages.css?v=20261231101334">
   
 
   </head>
@@ -3955,6 +3955,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#nmea-2000" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4908,6 +4919,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#nmea-2000" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5833,6 +5855,10 @@
 <h3 id="decoding">Decoding<a class="headerlink" href="#decoding" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Bit repair on engine v2</strong> — a message that fails its checksum is repaired by flipping its least certain bits. Engine v2 High (<code>-m 12</code>, engine type <code>v2_high</code>) is the default: up to two of 8 bits, for the most messages. Engine v2 Base (<code>-m 11</code>, <code>v2_base</code>) repairs one of 5 bits and only when two sampling phases agree, for about one corrupt message in 100,000. The control panel lists both engines; its High sensitivity switch is gone.</li>
+</ul>
+<h3 id="api">API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Loaded and blue cones</strong> — <code>/api/v1/vessels/{mmsi}</code> tells whether an inland vessel says it is <code>loaded</code>, and how many <code>blue_cones</code> it carries for dangerous goods. The backup of the vessels has a new version: older versions of AIS-catcher cannot read it.</li>
 </ul>
 <h3 id="nmea-2000">NMEA 2000<a class="headerlink" href="#nmea-2000" title="Permanent link">&para;</a></h3>
 <ul>

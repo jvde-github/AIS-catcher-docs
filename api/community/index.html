@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261226095530">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20261231101334">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261226095530">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261231101334">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261226095530">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261231101334">
   
 
   </head>
@@ -4924,6 +4924,8 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <span class="w">  </span><span class="nt">"to_port_m"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"to_starboard_m"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"draught_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.4</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"loaded"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blue_cones"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"eta"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"validated"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yes"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"repeat"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
@@ -4983,7 +4985,7 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>In the full record a field that is not known is <code>null</code> rather than left out. The fields are listed under <a href="#vesseldetail">VesselDetail</a>.</p>
+<p>In the full record a field that is not known is <code>null</code> rather than left out. <code>eni</code>, <code>loaded</code> and <code>blue_cones</code> come from the static report of inland vessels (DAC 200, FID 10); <code>blue_cones</code> is <code>0</code> to <code>3</code>, or <code>"b_flag"</code>. The fields are listed under <a href="#vesseldetail">VesselDetail</a>.</p>
 <h2 id="weather-and-water-reports-in-an-area">Weather and water reports in an area<a class="headerlink" href="#weather-and-water-reports-in-an-area" title="Permanent link">&para;</a></h2>
 <p><code>GET /v1/markers?bbox=west,south,east,north</code> lists the sites inside the box that report weather or water: weather stations, tide gauges, buoys with sensors, bridges that report their air gap. They are not vessels, so <code>/v1/vessels</code> does not list them. The box is in degrees, at most 4 a side.</p>
 <div class="language-sh highlight"><pre><span></span><code><span class="c1"># the reports around La Rochelle</span>
@@ -5842,6 +5844,16 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <td><code>draught_m</code></td>
 <td>number or null</td>
 <td>Its draught, metres</td>
+</tr>
+<tr>
+<td><code>loaded</code></td>
+<td>boolean or null</td>
+<td>Whether an inland vessel says it is loaded</td>
+</tr>
+<tr>
+<td><code>blue_cones</code></td>
+<td>one of <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>b_flag</code>, or null</td>
+<td>The blue cones or lights an inland vessel says it carries for dangerous goods, or the B-flag</td>
 </tr>
 <tr>
 <td><code>eta</code></td>
