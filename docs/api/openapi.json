@@ -2651,6 +2651,24 @@
       ],
       "description": "Its draught, metres"
      },
+     "loaded": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether an inland vessel says it is loaded"
+     },
+     "blue_cones": {
+      "enum": [
+       0,
+       1,
+       2,
+       3,
+       "b_flag",
+       null
+      ],
+      "description": "The blue cones or lights an inland vessel says it carries for dangerous goods, or the B-flag"
+     },
      "eta": {
       "type": [
        "object",

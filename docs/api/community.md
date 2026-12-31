@@ -161,6 +161,8 @@ curl -H "Authorization: Bearer $KEY" "https://api.aiscatcher.org/v1/vessels/2447
   "to_port_m": 1,
   "to_starboard_m": 9,
   "draught_m": 2.4,
+  "loaded": null,
+  "blue_cones": null,
   "eta": null,
   "validated": "yes",
   "repeat": 0,
@@ -221,7 +223,7 @@ curl -H "Authorization: Bearer $KEY" "https://api.aiscatcher.org/v1/vessels/2447
 }
 ```
 
-In the full record a field that is not known is `null` rather than left out. The fields are listed under [VesselDetail](#vesseldetail).
+In the full record a field that is not known is `null` rather than left out. `eni`, `loaded` and `blue_cones` come from the static report of inland vessels (DAC 200, FID 10); `blue_cones` is `0` to `3`, or `"b_flag"`. The fields are listed under [VesselDetail](#vesseldetail).
 
 ## Weather and water reports in an area
 
@@ -538,6 +540,8 @@ A site that reports: a weather station, a tide gauge, a buoy with sensors.
 | `to_port_m` | number or null | From the position reference to port, metres |
 | `to_starboard_m` | number or null | From the position reference to starboard, metres |
 | `draught_m` | number or null | Its draught, metres |
+| `loaded` | boolean or null | Whether an inland vessel says it is loaded |
+| `blue_cones` | one of `0`, `1`, `2`, `3`, `b_flag`, or null | The blue cones or lights an inland vessel says it carries for dangerous goods, or the B-flag |
 | `eta` | object or null | The ETA it broadcasts, UTC and without a year |
 | `eta.month` | integer or null |  |
 | `eta.day` | integer or null |  |

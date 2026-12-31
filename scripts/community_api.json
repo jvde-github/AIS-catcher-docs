@@ -159,6 +159,8 @@
     "to_port_m": 1,
     "to_starboard_m": 9,
     "draught_m": 2.4,
+    "loaded": null,
+    "blue_cones": null,
     "eta": null,
     "validated": "yes",
     "repeat": 0,

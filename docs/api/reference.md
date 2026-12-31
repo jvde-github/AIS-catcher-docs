@@ -531,6 +531,8 @@ Every field of [Figures](#figures), and:
 | `to_port_m` | number or null | From the position reference to port, metres |
 | `to_starboard_m` | number or null | From the position reference to starboard, metres |
 | `draught_m` | number or null | Its draught, metres |
+| `loaded` | boolean or null | Whether an inland vessel says it is loaded |
+| `blue_cones` | one of `0`, `1`, `2`, `3`, `b_flag`, or null | The blue cones or lights an inland vessel says it carries for dangerous goods, or the B-flag |
 | `eta` | object or null | The ETA it broadcasts, UTC and without a year |
 | `eta.month` | integer or null |  |
 | `eta.day` | integer or null |  |
