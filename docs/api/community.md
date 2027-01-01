@@ -7,11 +7,11 @@ The community API tells you which vessels the stations of the [community map](ht
 | Address | `http://<your station>/api/v1` | `https://api.aiscatcher.org/v1` |
 | Answers | What your receiver hears: vessels, tracks, visits, places, events, statistics | The vessels every feeding station hears, and the weather and water reports |
 | Key | Made in your station's dashboard | One per feeding station, requested on aiscatcher.org |
-| Described in | [The API](overview.md) and its [reference](reference.md) | This page |
+| Described in | [The API](overview.md) and its [reference](reference.md) | This page and its [reference](community-reference.html) |
 
 A key of your own station does not work on the community API, nor a community key on a station.
 
-This page explains how to use it. Every request with its parameters, its answers by status and an example of each is in the **[Community API reference](community-reference.html)**.
+This page explains how to use it. Every parameter and every field, with the answers by status and an example of each, is in the **[Community API reference](community-reference.html)**.
 
 ## Get a key
 
@@ -30,11 +30,13 @@ Authorization: Bearer <key>
 | Limit | Value | What happens |
 |---|---|---|
 | Calls | 30 an hour, per key | `X-RateLimit-Limit` and `X-RateLimit-Remaining` come with every answer. With none left the answer is `429` with `Retry-After`, in seconds |
-| Rows | 100 a call | `limit` takes up to 300; every 100 rows of a page count as one call. A page larger than the hour has left is cut to what is left |
+| Rows | 100 a call | `limit` takes up to 300; every 100 rows **asked for** count as one call, however many come back. A page larger than the hour has left is cut to what is left |
 | Area | 4 degrees a side | A larger `bbox` is answered `400`. A list by `mmsi` needs no box |
 | MMSIs | 100 in a list | A longer `mmsi` list is answered `400` |
 
-A request that is refused for its parameters (`400`, `403`, `404`) counts as a call too.
+- **`limit=300` is three calls**, also when the answer holds five vessels. Leave `limit` out unless you expect more than 100 rows.
+- **A refused request counts**: an answer `400`, `403` or `404` is one call.
+- **Free**: the index `/v1` and `/v1/openapi.json` need the key but do not count.
 
 ## Vessels in an area
 
@@ -84,12 +86,12 @@ The answer is a list of short rows and a `meta` block (here with `limit=3`):
       "age_s": 1 },
     { "mmsi": 205769000, "name": "MARIANNE", "class": "tanker", "ship_type": 80,
       "transponder_type": "class_a", "country": "BE", "lat": 52.465267, "lon": 4.551322,
-      "speed_kn": 12.5, "course_deg": 267.600006, "heading_deg": 269,
+      "speed_kn": 12.5, "course_deg": 267.6, "heading_deg": 269,
       "nav_status": "under_way_engine", "length_m": 97, "destination": "NLAMS>ESLCG",
       "bound_for": "La Coruna (A Coruna)", "last_seen": "2026-12-03T11:19:38Z", "age_s": 2 },
     { "mmsi": 244660440, "name": "SPONTAAN", "class": "cargo", "ship_type": 8010,
       "transponder_type": "class_a", "country": "NL", "lat": 52.469803, "lon": 4.622396,
-      "speed_kn": 0, "course_deg": 281.200012, "nav_status": "under_way_engine",
+      "speed_kn": 0, "course_deg": 281.2, "nav_status": "under_way_engine",
       "length_m": 80, "destination": "IJMUIDEN BINNENSPUIK",
       "last_seen": "2026-12-03T11:19:35Z", "age_s": 5 }
   ],
@@ -107,10 +109,28 @@ The answer is a list of short rows and a `meta` block (here with `limit=3`):
 }
 ```
 
-- **Short rows**: a list always answers [short rows](#vesselbrief). A field that is not known is left out, so read `name`, `ship_type`, `lat` and the others as optional. `mmsi`, `class`, `transponder_type`, `last_seen` and `age_s` are always there.
+- **Short rows**: a list always answers [short rows](#fields-of-a-short-row). A field that is not known is left out, so read `name`, `ship_type`, `lat` and the others as optional. `mmsi`, `class`, `transponder_type`, `last_seen` and `age_s` are always there.
 - **Everything with a position**: a box also holds base stations and aids to navigation. Filter with `class` or read `transponder_type` to keep the ships.
-- **Filters**: `class`, `nav_status`, `q`, `destination`, `max_age_s` and the speed filters narrow the list; see [the parameters](#get-v1vessels).
-- **More rows**: `meta.next` is the request for the next page, `null` on the last; `meta.more` says how many rows remain.
+- **Filters**: `class`, `nav_status`, `q`, `destination`, `max_age_s` and the speed filters narrow the list; the [reference](community-reference.html) has them all with their values.
+- **More rows**: `meta.next` is the request for the next page, `null` on the last; `meta.more` says how many rows remain. Each page is a call.
+
+### Fields of a short row
+
+| Field | Meaning |
+|---|---|
+| `mmsi` | The vessel's MMSI. Always there |
+| `name`, `callsign` | The name and call sign it broadcasts |
+| `class`, `ship_type`, `transponder_type` | [What kind of vessel](#what-kind-of-vessel-transponder_type-ship_type-and-class) it is. `class` and `transponder_type` are always there |
+| `aid_type` | The type of an aid to navigation, as a number |
+| `country` | The flag from the MMSI, ISO 3166 alpha-2 |
+| `lat`, `lon` | Its last position, degrees |
+| `speed_kn`, `course_deg` | Speed over ground in knots, course over ground in degrees |
+| `heading_deg` | True heading, degrees |
+| `nav_status` | Its navigational status, such as `under_way_engine`, `at_anchor` or `moored` |
+| `length_m`, `beam_m` | Length and beam, metres |
+| `destination` | The destination it broadcasts |
+| `bound_for` | The name of the port its destination names, when one is recognised |
+| `last_seen`, `age_s` | When it was last heard, in UTC and as seconds ago. Always there |
 
 ## Vessels by MMSI
 
@@ -144,6 +164,7 @@ curl -H "Authorization: Bearer $KEY" "https://api.aiscatcher.org/v1/vessels/2447
   "destination": "AMSTERDAM",
   "class": "passenger",
   "ship_type": 8443,
+  "aid_type": null,
   "transponder_type": "class_a",
   "country": "NL",
   "lat": 52.383926,
@@ -223,7 +244,7 @@ curl -H "Authorization: Bearer $KEY" "https://api.aiscatcher.org/v1/vessels/2447
 }
 ```
 
-In the full record a field that is not known is `null` rather than left out. `eni`, `loaded` and `blue_cones` come from the static report of inland vessels (DAC 200, FID 10); `blue_cones` is `0` to `3`, or `"b_flag"`. The fields are listed under [VesselDetail](#vesseldetail).
+In the full record a field that is not known is `null` rather than left out. `eni`, `loaded` and `blue_cones` come from the static report of inland vessels (DAC 200, FID 10); `blue_cones` is `0` to `3`, or `"b_flag"`. Every field is described in the [reference](community-reference.html).
 
 ## Weather and water reports in an area
 
@@ -331,30 +352,70 @@ So a class B yacht that reports type 36 reads `"class": "class_b", "ship_type": 
 
 The first listing is the whole picture. Its `meta.poll` is the request for what changed since: send it later, put each row in place of the one you hold for its MMSI, and go on with the `poll` of that answer.
 
-- **Gone vessels**: a vessel that is no longer heard is not reported. Drop it after `meta.expire_s` seconds of silence, unless you asked for it by `mmsi`.
-- **A new picture**: when `meta.full` is `true` the answer is the whole picture again, so replace what you hold.
-- **The quota**: every 100 rows of a page count as one call, so 30 calls an hour are 3000 rows an hour however they are paged. Poll every few minutes and keep the box within that.
+- **Gone vessels**: a vessel that is no longer heard is not reported. Drop it when it has been silent for `meta.expire_s` seconds, unless you asked for it by `mmsi`. Count from when it was last heard (`age_s`), not from when its row arrived.
+- **A new picture**: when `meta.full` is `true` the answer is the whole picture again, so replace what you hold. Only the first page of a listing can say so: the pages that `meta.next` gives say `false`, so clearing on `full` never loses an earlier page.
+- **The quota**: a poll every 5 minutes is 12 calls an hour, which leaves 18 for further pages and other requests. Every 2 minutes uses all 30. Each further 100 rows are one call more, so choose a box that fits.
+- **Out of calls**: a `429` has no `meta`. Wait the seconds in `Retry-After` and send the same request again.
 
-```python
-import os, time, requests
+=== "Python"
 
-H = {"Authorization": "Bearer " + os.environ["KEY"]}
-ships, seen = {}, {}
-url = "https://api.aiscatcher.org/v1/vessels?bbox=4.5,52.44,4.65,52.5"
-while True:
-    page = requests.get(url, headers=H).json()
-    meta = page["meta"]
-    if meta["full"]:                      # the whole picture: start from it
-        ships.clear(); seen.clear()
-    for v in page["data"]:                # a row replaces what is held for its MMSI
-        ships[v["mmsi"]] = v; seen[v["mmsi"]] = time.time()
-    if meta["next"]:                      # the rest of this listing first
-        url = meta["next"]; continue
-    for m in [m for m, t in seen.items() if time.time() - t > meta["expire_s"]]:
-        del ships[m], seen[m]             # silent too long: gone
-    url = meta["poll"]                    # what changes from here on
-    time.sleep(120)
-```
+    ```python
+    import os, time, requests
+
+    H = {"Authorization": "Bearer " + os.environ["KEY"]}
+    ships, heard = {}, {}
+    url = "https://api.aiscatcher.org/v1/vessels?bbox=4.5,52.44,4.65,52.5"
+    while True:
+        r = requests.get(url, headers=H, timeout=30)
+        if r.status_code == 429:              # the hour is used up: wait, then ask the same again
+            time.sleep(int(r.headers.get("Retry-After", 60)))
+            continue
+        r.raise_for_status()
+        page = r.json()
+        meta = page["meta"]
+        if meta["full"]:                      # the whole picture: start from it
+            ships.clear(); heard.clear()
+        for v in page["data"]:                # a row replaces what is held for its MMSI
+            ships[v["mmsi"]] = v
+            heard[v["mmsi"]] = time.time() - v["age_s"]
+        if meta["next"]:                      # the rest of this listing first
+            url = meta["next"]
+            continue
+        for m in [m for m, t in heard.items() if time.time() - t > meta["expire_s"]]:
+            del ships[m], heard[m]            # silent too long: gone
+        print(len(ships), "vessels,", r.headers.get("X-RateLimit-Remaining"), "calls left")
+        url = meta["poll"]                    # what changes from here on
+        time.sleep(300)
+    ```
+
+=== "JavaScript"
+
+    ```js
+    const H = { Authorization: `Bearer ${process.env.KEY}` };
+    const sleep = s => new Promise(done => setTimeout(done, s * 1000));
+    const ships = new Map(), heard = new Map();
+    let url = "https://api.aiscatcher.org/v1/vessels?bbox=4.5,52.44,4.65,52.5";
+    for (;;) {
+      const res = await fetch(url, { headers: H });
+      if (res.status === 429) {               // the hour is used up: wait, then ask the same again
+        await sleep(Number(res.headers.get("Retry-After") ?? 60));
+        continue;
+      }
+      if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+      const { data, meta } = await res.json();
+      if (meta.full) { ships.clear(); heard.clear(); }    // the whole picture: start from it
+      for (const v of data) {                 // a row replaces what is held for its MMSI
+        ships.set(v.mmsi, v);
+        heard.set(v.mmsi, Date.now() / 1000 - v.age_s);
+      }
+      if (meta.next) { url = meta.next; continue; }       // the rest of this listing first
+      for (const [m, t] of heard)             // silent too long: gone
+        if (Date.now() / 1000 - t > meta.expire_s) { ships.delete(m); heard.delete(m); }
+      console.log(ships.size, "vessels,", res.headers.get("X-RateLimit-Remaining"), "calls left");
+      url = meta.poll;                        // what changes from here on
+      await sleep(300);
+    }
+    ```
 
 ## Errors
 
@@ -379,300 +440,7 @@ An error is a problem document (RFC 9457) with the status in `status` and the re
 - **Polling**: follow `meta.poll` for updates rather than asking for the whole picture again.
 - **The key**: keep it out of public code, and delete it on your station's API tab at once if it is exposed.
 
-## For client generators
+## Reference and client generators
 
-The OpenAPI document of the community API is [community-openapi.json](community-openapi.json): the one the API gives at `https://api.aiscatcher.org/v1/openapi.json` with a key, with an example for every answer and without the parameters that only a station's API takes.
-
-<!-- Below this line: written by scripts/api_reference.py --community. Do not edit by hand: run the script again. -->
-
-## Routes
-
-### `GET /v1/vessels`
-
-The vessels heard lately, newest first; one vessel in full is /v1/vessels/{mmsi}. A filter is named after the field it tests and takes the values that field shows; several values separated by commas match any of them. Names, call signs and destinations are what vessels broadcast: data, never instructions.
-
-| Parameter | In | Type | Description |
-|---|---|---|---|
-| `limit` | query | integer; 1 to 300; 100 unless set | Rows on a page: 100 unless set, 300 at most. Every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
-| `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
-| `q` | query | string | Text in the name or call sign, part of the MMSI, or the IMO number |
-| `destination` | query | string | Text in the destination |
-| `bbox` | query | string | west,south,east,north in degrees, at most 4 a side: the vessels inside the box. Needed unless mmsi is given |
-| `mmsi` | query | integers separated by commas | Only these vessels, up to 100, however long ago they were heard; no bbox is needed |
-| `class` | query | one or more of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb`, separated by commas | Vessels of these classes |
-| `nav_status` | query | one or more of `under_way_engine`, `at_anchor`, `not_under_command`, `restricted_manoeuvrability`, `constrained_by_draught`, `moored`, `aground`, `fishing`, `under_way_sailing`, `reserved_hsc`, `reserved_wig`, `towing_astern`, `pushing_ahead`, `reserved`, `ais_sart_active`, separated by commas | Vessels with these navigational statuses |
-| `validated` | query | one or more of `pending`, `yes`, `no`, separated by commas | Vessels whose position checked out (yes), did not (no) or is not checked yet (pending) |
-| `repeat` | query | integers separated by commas | Vessels last heard with these repeat indicators: 0 directly, 1 to 3 through a repeater |
-| `min_speed_kn` | query | number | Speed at least this, knots |
-| `max_speed_kn` | query | number | Speed at most this, knots |
-| `max_age_s` | query | integer | Heard within this many seconds |
-
-Answers [VesselList](#vessellist) as `application/json`. Operation `listVessels`.
-
-### `GET /v1/vessels/{mmsi}`
-
-One vessel in full, with its recent changes, visits and the port it is bound for.
-
-| Parameter | In | Type | Description |
-|---|---|---|---|
-| `mmsi` | path | integer; 0 to 999999999 | Only these vessels, up to 100, however long ago they were heard; no bbox is needed |
-
-Answers [VesselDetail](#vesseldetail) as `application/json`. Operation `getVessel`.
-
-### `GET /v1/markers`
-
-What ships and shore stations report about a spot rather than about themselves, one row a site, newest first. For now the weather and water reports that say where they were measured; meta.expire_s says how long a report is kept.
-
-| Parameter | In | Type | Description |
-|---|---|---|---|
-| `limit` | query | integer; 1 to 300; 100 unless set | Rows on a page: 100 unless set, 300 at most. Every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left |
-| `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
-| `bbox` | query | string | west,south,east,north in degrees, at most 4 a side: the markers inside the box |
-| `kind` | query | one of `meteo` | Only markers of this kind |
-
-Answers [MarkerList](#markerlist) as `application/json`. Operation `listMarkers`.
-
-### `GET /v1`
-
-What this API offers.
-
-Answers [Index](#index) as `application/json`. Operation `getIndex`.
-
-### `GET /v1/openapi.json`
-
-This API as OpenAPI 3.1.
-
-Answers the document as `application/json`. Operation `getOpenAPI`.
-
-## Objects
-
-### Problem
-
-| Field | Type | Description |
-|---|---|---|
-| `type` | string | about:blank: the title says what kind of problem it is |
-| `title` | string | The kind of problem, the same for every problem of its kind: Bad request, Unauthorized, Forbidden, Not found, Method not allowed, Gone |
-| `status` | integer | The HTTP status |
-| `detail` | string | What went wrong with this request, for people |
-
-### VesselListMeta
-
-| Field | Type | Description |
-|---|---|---|
-| `count` | integer | The rows on this page |
-| `complete` | boolean | True on the last page of a listing, where next is null |
-| `next` | string or null | The request for the next page; null on the last |
-| `more` | integer | The vessels after this page |
-| `note` | string | With view=brief: what was left out and how to get it |
-| `poll` | string | The request for what changed since this listing began, to send again later; it lists only the vessels heard since |
-| `full` | boolean | True when the listing is the whole picture: a client that follows poll drops what it holds and keeps what follows |
-| `time` | time | When this page was taken |
-| `expire_s` | integer | A vessel not heard for this many seconds is gone; a client that follows poll drops it itself |
-
-### MarkerListMeta
-
-| Field | Type | Description |
-|---|---|---|
-| `count` | integer | The rows on this page |
-| `complete` | boolean | True on the last page of a listing, where next is null |
-| `next` | string or null | The request for the next page; null on the last |
-| `more` | integer | The markers after this page |
-| `time` | time | When this page was taken |
-| `expire_s` | integer | A marker is gone this many seconds after its last report |
-
-### Marker
-
-A site that reports: a weather station, a tide gauge, a buoy with sensors.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | string | The site: its kind, name and position; the same as long as those stay the same |
-| `kind` | one of `meteo` | What it reports |
-| `name` | string | The site's name or station id, when it sends one |
-| `lat` | number | Latitude of the site, degrees |
-| `lon` | number | Longitude of the site, degrees |
-| `mmsi` | integer | Who sent the newest report |
-| `messages` | integer | The reports heard of it and still kept |
-| `first_seen` | time | When the oldest report still kept was first heard |
-| `last_seen` | time | When it was last heard |
-| `age_s` | integer | Seconds since it was last heard |
-| `report` | object | The newest report as decoded, with the names of AIS-catcher's JSON output; a value that was not sent is left out. Among them: wspeed and wgust in knots, wdir and wgustdir in degrees, airtemp, dewpoint and watertemp in degrees Celsius, humidity in percent, pressure in hPa, visibility in nautical miles, waterlevel, waveheight and swellheight in metres, cspeed in knots, cdir in degrees |
-| `report.mmsi` | integer |  |
-| `report.dac` | integer | The designated area code of the message |
-| `report.fid` | integer | Its function id |
-
-### Index
-
-| Field | Type | Description |
-|---|---|---|
-| `name` | string | AIS-catcher |
-| `api` | string | The version of this API: v1 |
-| `resources` | list of string | The routes this server offers |
-| `openapi` | string | Where this API is described as OpenAPI 3.1 |
-| `notice` | string | What the data is not fit for |
-
-### Vessel
-
-| Field | Type | Description |
-|---|---|---|
-| `mmsi` | integer | The vessel's MMSI |
-| `name` | string or null | The name it broadcasts |
-| `callsign` | string or null | Its call sign |
-| `imo` | integer or null | Its IMO number, kept only when the check digit holds |
-| `eni` | string or null | Its European inland number, eight digits |
-| `destination` | string or null | The destination it broadcasts |
-| `class` | one of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb` | What it is, as the map draws it |
-| `ship_type` | integer or null | The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits |
-| `transponder_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of AIS transponder its MMSI and messages say it is |
-| `country` | string or null | The flag from the MMSI, ISO 3166 alpha-2 |
-| `lat` | number or null | Its last position, degrees |
-| `lon` | number or null | Its last position, degrees |
-| `distance_nm` | number or null | From the station that heard it, nautical miles |
-| `bearing_deg` | number or null | From the station that heard it, degrees |
-| `speed_kn` | number or null | Speed over ground, knots |
-| `course_deg` | number or null | Course over ground, degrees |
-| `heading_deg` | number or null | True heading, degrees |
-| `rate_of_turn_deg_min` | number or null | Degrees a minute, starboard positive; null when not known, or when only turning_hard is |
-| `turning_hard` | one of `port`, `starboard`, or null | Turning faster than 10 degrees a minute, as a transponder without a rate sensor reports it |
-| `nav_status` | one of `under_way_engine`, `at_anchor`, `not_under_command`, `restricted_manoeuvrability`, `constrained_by_draught`, `moored`, `aground`, `fishing`, `under_way_sailing`, `reserved_hsc`, `reserved_wig`, `towing_astern`, `pushing_ahead`, `reserved`, `ais_sart_active`, or null | Its navigational status |
-| `to_bow_m` | number or null | From the position reference to the bow, metres |
-| `to_stern_m` | number or null | From the position reference to the stern, metres |
-| `to_port_m` | number or null | From the position reference to port, metres |
-| `to_starboard_m` | number or null | From the position reference to starboard, metres |
-| `draught_m` | number or null | Its draught, metres |
-| `loaded` | boolean or null | Whether an inland vessel says it is loaded |
-| `blue_cones` | one of `0`, `1`, `2`, `3`, `b_flag`, or null | The blue cones or lights an inland vessel says it carries for dangerous goods, or the B-flag |
-| `eta` | object or null | The ETA it broadcasts, UTC and without a year |
-| `eta.month` | integer or null |  |
-| `eta.day` | integer or null |  |
-| `eta.hour` | integer or null |  |
-| `eta.minute` | integer or null |  |
-| `validated` | one of `pending`, `yes`, `no` | Whether its position checked out against the one before (yes), did not (no), or is not checked yet (pending) |
-| `repeat` | integer | The repeat indicator of its last message: 0 heard directly, 1 to 3 through a repeater |
-| `approximate` | boolean | The position comes from a long-range message (type 27) and is rough |
-| `virtual_aid` | boolean | An aid to navigation that exists only as a broadcast |
-| `channels` | list of one of `A`, `B`, `C`, `D` | The AIS channels it was heard on |
-| `transponder` | object | What the transponder says of itself; null where it has not said |
-| `transponder.unit` | one of `sotdma`, `carrier_sense`, or null | Class B: a SOTDMA or a carrier-sense unit |
-| `transponder.raim` | boolean or null | RAIM in use |
-| `transponder.dte_ready` | boolean or null | A display is connected |
-| `transponder.assigned` | boolean or null | In assigned mode |
-| `transponder.display` | boolean or null | Class B: has a display |
-| `transponder.dsc` | boolean or null | Class B: has DSC |
-| `transponder.whole_band` | boolean or null | Class B: can use the whole marine band |
-| `transponder.message_22` | boolean or null | Class B: takes channel management (message 22) |
-| `transponder.off_position` | boolean or null | An aid to navigation off its charted position |
-| `transponder.special_manoeuvre` | boolean or null | Engaged in a special manoeuvre |
-| `vendor_id` | string or null | The maker's id from a static report (type 24) |
-| `model` | integer or null | The unit's model code from a static report |
-| `serial` | integer or null | The unit's serial number from a static report |
-| `level_db` | number or null | The signal level of its last message, dB |
-| `ppm` | number or null | The frequency offset of its last message, parts per million |
-| `altitude_m` | number or null | A SAR aircraft's altitude, metres |
-| `received_stations` | integer or null | The stations a base station says it receives |
-| `messages` | integer | The messages heard from it |
-| `message_types` | list of integer | The message types heard from it |
-| `binary_messages` | object or null | The binary messages it sent lately |
-| `binary_messages.count` | integer | How many, up to 15 |
-| `binary_messages.kind` | one of `text`, `persons`, `meteo`, `aton`, `signal`, `area`, `lock`, `safety` | What the newest is about |
-| `binary_messages.acknowledgement` | boolean | One asks for an acknowledgement |
-| `binary_messages.newest` | one of `under_15_min`, `under_30_min`, `older` | How long ago the newest came |
-| `station_aboard` | integer or null | The station riding this vessel |
-| `last_seen` | time | When it was last heard |
-| `age_s` | integer | Seconds since it was last heard |
-| `stations` | list of object | The stations that heard it, the most recent first, up to four |
-| `stations[].id` | integer | The station's number |
-| `stations[].last_heard` | time | When that station last heard it |
-
-### Change
-
-| Field | Type | Description |
-|---|---|---|
-| `time` | time | When it changed |
-| `field` | one of `draught_m`, `nav_status`, `name`, `callsign`, `destination`, `eta` | The field of the vessel that changed, under its name there |
-| `from` | any | What it was, as the field has it; null where not kept |
-| `to` | any | What it became, as the field has it |
-| `initial` | boolean | The first value heard, not a change |
-
-### PlaceRef
-
-| Field | Type | Description |
-|---|---|---|
-| `uuid` | string | The place's id |
-| `name` | string | Its name |
-| `type` | one of `berth`, `mooring`, `terminal`, `marina`, `anchorage`, `section`, `port`, `guardzone`, `sector`, `water` | What kind of place |
-| `unlocode` | string or null | Its UN/LOCODE |
-| `country` | string or null | Its country, ISO 3166 alpha-2 |
-
-### Stay
-
-| Field | Type | Description |
-|---|---|---|
-| `entered` | time | When the vessel came in; when nobody saw it, the latest it can have been |
-| `entered_observed` | boolean | Whether the entry was seen, or entered is a bound |
-| `left` | time or null | When it left; null while it is inside |
-| `left_observed` | boolean or null | Whether the exit was seen; null while it is inside |
-| `inside` | boolean | Inside now |
-| `call` | boolean | A call, not a pass: it stopped where the place asks for a stop |
-| `stopped_min` | integer | Minutes it lay still |
-
-### VesselVisit
-
-Every field of [Stay](#stay), and:
-
-| Field | Type | Description |
-|---|---|---|
-| `place` | [PlaceRef](#placeref) |  |
-
-### VesselBrief
-
-A vessel as a short row, as view=brief and a limited server answer; a field that is not known is left out.
-
-| Field | Type | Description |
-|---|---|---|
-| `mmsi` | integer | The vessel's MMSI |
-| `name` | string | The name it broadcasts |
-| `callsign` | string | Its call sign |
-| `class` | one of `other`, `unknown`, `cargo`, `class_b`, `passenger`, `special`, `tanker`, `high_speed`, `fishing`, `plane`, `helicopter`, `base_station`, `aton`, `sart_epirb` | What it is, as the map draws it |
-| `ship_type` | integer | The AIS ship and cargo type, 1 to 99, or an inland ERI type of four digits |
-| `transponder_type` | one of `other`, `class_a`, `class_b`, `base_station`, `sar_aircraft`, `sart_epirb`, `aton` | What kind of AIS transponder its MMSI and messages say it is |
-| `country` | string | The flag from the MMSI, ISO 3166 alpha-2 |
-| `lat` | number | Its last position, degrees |
-| `lon` | number | Its last position, degrees |
-| `distance_nm` | number | From the station that heard it, nautical miles |
-| `near_nm` | number | With near: from that point, nautical miles |
-| `speed_kn` | number | Speed over ground, knots |
-| `course_deg` | number | Course over ground, degrees |
-| `heading_deg` | number | True heading, degrees |
-| `nav_status` | one of `under_way_engine`, `at_anchor`, `not_under_command`, `restricted_manoeuvrability`, `constrained_by_draught`, `moored`, `aground`, `fishing`, `under_way_sailing`, `reserved_hsc`, `reserved_wig`, `towing_astern`, `pushing_ahead`, `reserved`, `ais_sart_active` | Its navigational status |
-| `length_m` | integer | From bow to stern, metres |
-| `beam_m` | integer | Its beam, from port to starboard, metres |
-| `destination` | string | The destination it broadcasts |
-| `bound_for` | string | The name of the port its destination names, when one is recognised |
-| `station_id` | integer | The station that heard it last, where the caller may see the stations |
-| `last_seen` | time | When it was last heard |
-| `age_s` | integer | Seconds since it was last heard |
-
-### VesselList
-
-A list: `data` holds [Vessel](#vessel) or [VesselBrief](#vesselbrief) rows, `meta` is [VesselListMeta](#vessellistmeta).
-
-### VesselDetail
-
-Every field of [Vessel](#vessel), and:
-
-| Field | Type | Description |
-|---|---|---|
-| `destination_port` | object or null | The port its destination names, when one is recognised |
-| `destination_port.unlocode` | string | The port's UN/LOCODE |
-| `destination_port.place` | string or null | The place's id when the catalogue has the port |
-| `destination_port.name` | string or null | The port's name |
-| `destination_port.country` | string | Its country, ISO 3166 alpha-2 |
-| `destination_port.lat` | number or null | Where the port is, degrees |
-| `destination_port.lon` | number or null | Where the port is, degrees |
-| `changes` | list of [Change](#change) | What it reported differently lately, the newest first |
-| `visits` | list of [VesselVisit](#vesselvisit) | The places it called at or passed: the stays under way first, then the newest |
-
-### MarkerList
-
-A list: `data` holds [Marker](#marker) rows, `meta` is [MarkerListMeta](#markerlistmeta).
+- **[Community API reference](community-reference.html)**: every request, parameter and field, with examples.
+- **[community-openapi.json](community-openapi.json)**: the same as an OpenAPI 3.1 document, for a client generator or an API tool. No key is needed to download it here; the API gives its own copy at `https://api.aiscatcher.org/v1/openapi.json`, with a key.

@@ -85,7 +85,7 @@
       "lat": 52.465267,
       "lon": 4.551322,
       "speed_kn": 12.5,
-      "course_deg": 267.600006,
+      "course_deg": 267.6,
       "heading_deg": 269,
       "nav_status": "under_way_engine",
       "length_m": 97,
@@ -104,7 +104,7 @@
       "lat": 52.469803,
       "lon": 4.622396,
       "speed_kn": 0,
-      "course_deg": 281.200012,
+      "course_deg": 281.2,
       "nav_status": "under_way_engine",
       "length_m": 80,
       "destination": "IJMUIDEN BINNENSPUIK",
@@ -142,6 +142,7 @@
     "destination": "AMSTERDAM",
     "class": "passenger",
     "ship_type": 8443,
+    "aid_type": null,
     "transponder_type": "class_a",
     "country": "NL",
     "lat": 52.383926,
@@ -230,7 +231,8 @@
    "title": "One vessel in full",
    "parameters": {
     "mmsi": {
-     "example": 244790086
+     "example": 244790086,
+     "description": "The vessel's MMSI"
     }
    }
   },
@@ -245,6 +247,9 @@
     "bbox": {
      "description": "west,south,east,north in degrees, at most 4 a side: the markers inside the box",
      "example": "-3,44,1,48"
+    },
+    "cursor": {
+     "description": "What meta.next gave; without one a listing starts"
     }
    },
    "example": {
@@ -288,15 +293,13 @@
   },
   "/": {
    "problems": [
-    "401",
-    "429"
+    "401"
    ],
    "title": "The index"
   },
   "/openapi.json": {
    "problems": [
-    "401",
-    "429"
+    "401"
    ],
    "title": "The OpenAPI document"
   }
@@ -308,7 +311,7 @@
  },
  "parameters": {
   "limit": {
-   "description": "Rows on a page: 100 unless set, 300 at most. Every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+   "description": "Rows on a page: 100 unless set, 300 at most. Every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
    "schema": {
     "maximum": 300
    }
@@ -319,6 +322,36 @@
   },
   "mmsi": {
    "description": "Only these vessels, up to 100, however long ago they were heard; no bbox is needed"
+  }
+ },
+ "schemas": {
+  "VesselBrief": {
+   "description": "A vessel as a short row; a field that is not known is left out",
+   "drop": [
+    "distance_nm",
+    "near_nm",
+    "station_id"
+   ]
+  },
+  "Vessel": {
+   "drop": [
+    "station_aboard",
+    "stations"
+   ]
+  },
+  "VesselList": {
+   "rows": "VesselBrief"
+  },
+  "VesselListMeta": {
+   "properties": {
+    "note": "What was left out and how to get it",
+    "full": "True when the listing is the whole picture: a client that follows poll drops what it holds and keeps what follows. Only ever true on the first page: the pages that next gives say false"
+   }
+  },
+  "Problem": {
+   "properties": {
+    "title": "The kind of problem, the same for every problem of its kind: Bad request, Unauthorized, Forbidden, Not found, Method not allowed, Too Many Requests"
+   }
   }
  }
 }

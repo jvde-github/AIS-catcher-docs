@@ -6,11 +6,10 @@ document a running AIS-catcher serves, so the reference says what the code does.
 The server must offer api and system (with a key, set KEY in the environment).
 
 With --community the source is the community API's document, a URL or a file, and
-docs/api/community.md gets its routes and objects below its marker line, and
-docs/api/community-openapi.json the document, which community-reference.html shows.
-scripts/community_api.json says what is added to that document on the way: the title,
-the answers by status with an example each, and the parameters to leave out because
-only a station's API takes them:
+only docs/api/community-openapi.json is written, which community-reference.html shows.
+scripts/community_api.json says what is changed in that document on the way: the title,
+the answers by status with an example each, and the parameters and fields to leave out
+or to describe otherwise because only a station's API has them:
 
     KEY=aisc_... python3 scripts/api_reference.py --community https://api.aiscatcher.org/v1/openapi.json
 """
@@ -22,7 +21,6 @@ out_dir = os.path.join(here, "..", "docs", "api")
 community = "--community" in sys.argv
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 source = args[0].rstrip("/") if args else "http://127.0.0.1:8110"
-MARKER = "<!-- Below this line: written by scripts/api_reference.py --community. Do not edit by hand: run the script again. -->"
 if source.startswith("http"):
     req = urllib.request.Request(source if source.endswith(".json") else source + "/api/v1/openapi.json")
     if os.environ.get("KEY"):
@@ -53,6 +51,18 @@ if community:
         if "example" in add:
             op["responses"]["200"]["content"]["application/json"]["example"] = add["example"]
     doc["tags"] = [{"name": name, "description": text} for name, text in extra["tags"].items()]
+    for name, change in extra["schemas"].items():
+        s = schemas[name]
+        if "description" in change:
+            s["description"] = change["description"]
+        for field in change.get("drop", []):
+            del s["properties"][field]
+            if field in s.get("required", []):
+                s["required"].remove(field)
+        for field, text in change.get("properties", {}).items():
+            s["properties"][field]["description"] = text
+        if "rows" in change:
+            s["properties"]["data"]["items"] = {"$ref": "#/components/schemas/" + change["rows"]}
 # the paths are relative to the server's base, /api/v1 unless a public_url says otherwise
 base = urllib.parse.urlparse((doc.get("servers") or [{}])[0].get("url", "")).path.rstrip("/")
 LISTS = {}  # a list schema: the object of its rows and its meta
@@ -76,6 +86,21 @@ def used(node, found):
         for v in node:
             used(v, found)
     return found
+
+
+def write_document(name):
+    with open(os.path.join(out_dir, name), "w") as f:
+        json.dump(doc, f, indent=1)
+        f.write("\n")
+    print("wrote", name + ":", len(doc["paths"]), "routes,", len(schemas), "objects")
+
+
+if community:
+    shown = used(doc["paths"], set())
+    for name in [n for n in schemas if n not in shown]:
+        del schemas[name]
+    write_document("community-openapi.json")
+    sys.exit()
 
 
 def anchor(name):
@@ -151,7 +176,7 @@ def param_type(p):
     return t + ("; " + "; ".join(bounds) if bounds else "")
 
 
-lines = [] if community else [
+lines = [
     "# API reference",
     "",
     "<!-- Written by scripts/api_reference.py from the OpenAPI document of AIS-catcher "
@@ -168,15 +193,12 @@ for path, item in doc["paths"].items():
     op = item["get"]
     ops.append((op["tags"][0], path, op))
 tags = [t["name"] for t in doc.get("tags", [])]
-if community:
-    lines += ["## Routes", ""]
 for tag in tags:
     group = [o for o in ops if o[0] == tag]
     if not group:
         continue
     description = next(t.get("description", "") for t in doc["tags"] if t["name"] == tag)
-    if not community:
-        lines += [f"## {tag}", "", description + ("." if description and not description.endswith(".") else ""), ""]
+    lines += [f"## {tag}", "", description + ("." if description and not description.endswith(".") else ""), ""]
     for _, path, op in group:
         lines += [f"### `GET {(base + path).rstrip('/')}`", "", op.get("description") or op["summary"], ""]
         params = op.get("parameters", [])
@@ -193,9 +215,6 @@ for tag in tags:
         lines += ["Answers " + " or ".join(answers) + f". Operation `{op['operationId']}`.", ""]
 
 lines += ["## Objects", ""]
-shown = used(doc["paths"], set()) if community else set(schemas)
-for name in [n for n in schemas if n not in shown]:
-    del schemas[name]
 for name in schemas:
     s = schemas[name]
     lines += [f"### {name}", ""]
@@ -223,10 +242,5 @@ for name in schemas:
     elif s.get("additionalProperties"):
         lines += ["Its fields depend on the kind of output.", ""]
 
-page = os.path.join(out_dir, "community.md" if community else "reference.md")
-head = open(page).read().split(MARKER)[0] + MARKER + "\n\n" if community else ""
-open(page, "w").write(head + "\n".join(lines).rstrip() + "\n")
-with open(os.path.join(out_dir, "community-openapi.json" if community else "openapi.json"), "w") as f:
-    json.dump(doc, f, indent=1)
-    f.write("\n")
-print("wrote", os.path.basename(page), "and its openapi.json:", len(doc["paths"]), "routes,", len(shown), "objects")
+open(os.path.join(out_dir, "reference.md"), "w").write("\n".join(lines).rstrip() + "\n")
+write_document("openapi.json")
