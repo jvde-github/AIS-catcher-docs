@@ -6,8 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Every request of the AIS-catcher community API with its parameters, answers and examples." />
     <link rel="icon" href="../assets/logo.svg" />
+    <style>
+      :root { --scalar-custom-header-height: 48px; }
+      body { margin: 0; }
+      .docs-bar {
+        position: sticky; top: 0; z-index: 10; box-sizing: border-box; height: 48px; padding: 0 16px;
+        display: flex; align-items: center; gap: 20px; overflow-x: auto; white-space: nowrap;
+        font: 14px system-ui, sans-serif; background: #0b3158;
+      }
+      .docs-bar a { color: #fff; text-decoration: none; }
+      .docs-bar a:hover { text-decoration: underline; }
+      .docs-bar a:first-child { font-weight: 600; }
+    </style>
   </head>
   <body>
+    <nav class="docs-bar" aria-label="Documentation">
+      <a href="community/">← Community API guide</a>
+      <a href="../">Documentation</a>
+      <a href="community-openapi.json">OpenAPI document</a>
+      <a href="https://www.aiscatcher.org/community-api">Get a key</a>
+    </nav>
     <div id="app"></div>
     <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.86.1"></script>
     <script>

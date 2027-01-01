@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20261231101335">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20270101192014">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20261231101335">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20270101192014">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20261231101335">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20270101192014">
   
 
   </head>
@@ -4359,7 +4359,7 @@
 </table>
 <p>A request without a key, or with one the server does not know, gets <code>401</code>; a key without the scope gets <code>403</code>. A key made with <strong>New key</strong> in the dashboard is 48 random hex digits, which no one can guess however often they try, so a key you write yourself should be just as long and random. The viewer (<code>ui</code>) is not behind keys: give a server with keys only the services that need them.</p>
 <p>A key travels in the <code>Authorization</code> header over plain HTTP, so anyone who can watch the connection can read it. Beyond your own network, put a TLS reverse proxy (Caddy, nginx) or a VPN (WireGuard, Tailscale) in front of the server; the proxy is also the place to limit how many requests a client may make.</p>
-<p>A server switched to <code>limited</code> answers the short form whoever asks, with or without keys: lists of 100 rows unless <code>limit</code> asks for more, 1000 at most, with every 100 rows of a page counted as one call, vessel rows without the station that heard them, one vessel in full but without its stations, and 25 data calls an hour from one address (a key with <code>calls_hour</code> is counted by itself instead), after which one <code>429</code> says when the hour turns and further calls get no answer. The API's index, its OpenAPI document, and MCP's handshake and tool list are not counted. Off unless set; in managed mode it is the <strong>Limited</strong> switch under <strong>Access</strong>. It does not cap the v0.70 ship lists (<code>/ships.json</code> and the others, see <a href="../../configuration/output/web-viewer/#the-ship-list-for-scripts-api-v0">The ship list for scripts</a>), which answer every ship in full: switch <code>api_v0</code> off on a limited server that should not give them.</p>
+<p>A server switched to <code>limited</code> answers the short form whoever asks, with or without keys: lists of 100 rows unless <code>limit</code> asks for more, 1000 at most, with every 100 rows asked for counted as one call, vessel rows without the station that heard them, one vessel in full but without its stations, and 25 data calls an hour from one address (a key with <code>calls_hour</code> is counted by itself instead), after which one <code>429</code> says when the hour turns and further calls get no answer. The API's index, its OpenAPI document, and MCP's handshake and tool list are not counted. Off unless set; in managed mode it is the <strong>Limited</strong> switch under <strong>Access</strong>. It does not cap the v0.70 ship lists (<code>/ships.json</code> and the others, see <a href="../../configuration/output/web-viewer/#the-ship-list-for-scripts-api-v0">The ship list for scripts</a>), which answer every ship in full: switch <code>api_v0</code> off on a limited server that should not give them.</p>
 <h2 id="the-read-api">The read API<a class="headerlink" href="#the-read-api" title="Permanent link">&para;</a></h2>
 <p><code>GET /api/v1</code> lists the resources and <code>GET /api/v1/openapi.json</code> describes every one of them as OpenAPI 3.1, ready for a client generator or an API tool. The <a href="../reference/">API reference</a> lists every route, parameter and field.</p>
 <h3 id="answers">Answers<a class="headerlink" href="#answers" title="Permanent link">&para;</a></h3>

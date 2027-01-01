@@ -352,7 +352,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -840,7 +840,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -915,7 +915,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1050,7 +1050,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1125,7 +1125,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1179,7 +1179,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1233,7 +1233,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1454,7 +1454,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -1508,7 +1508,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows of a page count as one call, and a page larger than the hour has left is cut to what is left",
+      "description": "Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left",
       "schema": {
        "type": "integer",
        "minimum": 1,
