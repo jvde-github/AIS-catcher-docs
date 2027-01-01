@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20270101201159">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20270101203945">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20270101201159">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20270101203945">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20270101201159">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20270101203945">
   
 
   </head>
@@ -4391,6 +4391,7 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <div class="language-js highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"https://api.aiscatcher.org/v1/vessels?bbox=4.5,52.44,4.65,52.5&amp;class=cargo,tanker"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">KEY</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">}</span>
 <span class="p">});</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 <span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">meta</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">data</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">v</span><span class="p">.</span><span class="nx">mmsi</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">transponder_type</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">ship_type</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">speed_kn</span><span class="p">);</span>
 </code></pre></div>
@@ -4433,7 +4434,7 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <li><strong>Short rows</strong>: a list always answers <a href="#fields-of-a-short-row">short rows</a>. A field that is not known is left out, so read <code>name</code>, <code>ship_type</code>, <code>lat</code> and the others as optional. <code>mmsi</code>, <code>class</code>, <code>transponder_type</code>, <code>last_seen</code> and <code>age_s</code> are always there.</li>
 <li><strong>Everything with a position</strong>: a box also holds base stations and aids to navigation. Filter with <code>class</code> or read <code>transponder_type</code> to keep the ships.</li>
 <li><strong>Filters</strong>: <code>class</code>, <code>nav_status</code>, <code>q</code>, <code>destination</code>, <code>max_age_s</code> and the speed filters narrow the list; the <a href="../community-reference.html">reference</a> has them all with their values.</li>
-<li><strong>More rows</strong>: <code>meta.next</code> is the request for the next page, <code>null</code> on the last; <code>meta.more</code> says how many rows remain. Each page is a call.</li>
+<li><strong>More rows</strong>: <code>meta.next</code> is the request for the next page, <code>null</code> on the last; <code>meta.more</code> says how many rows remain. Each page costs at least one call: <a href="#limits">every 100 rows asked for count as one</a>.</li>
 </ul>
 <h3 id="fields-of-a-short-row">Fields of a short row<a class="headerlink" href="#fields-of-a-short-row" title="Permanent link">&para;</a></h3>
 <table>
