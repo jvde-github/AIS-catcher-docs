@@ -70,6 +70,7 @@ Authorization: Bearer <key>
     const res = await fetch("https://api.aiscatcher.org/v1/vessels?bbox=4.5,52.44,4.65,52.5&class=cargo,tanker", {
       headers: { Authorization: `Bearer ${process.env.KEY}` }
     });
+    if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
     const { data, meta } = await res.json();
     for (const v of data) console.log(v.mmsi, v.name, v.transponder_type, v.ship_type, v.speed_kn);
     ```
@@ -112,7 +113,7 @@ The answer is a list of short rows and a `meta` block (here with `limit=3`):
 - **Short rows**: a list always answers [short rows](#fields-of-a-short-row). A field that is not known is left out, so read `name`, `ship_type`, `lat` and the others as optional. `mmsi`, `class`, `transponder_type`, `last_seen` and `age_s` are always there.
 - **Everything with a position**: a box also holds base stations and aids to navigation. Filter with `class` or read `transponder_type` to keep the ships.
 - **Filters**: `class`, `nav_status`, `q`, `destination`, `max_age_s` and the speed filters narrow the list; the [reference](community-reference.html) has them all with their values.
-- **More rows**: `meta.next` is the request for the next page, `null` on the last; `meta.more` says how many rows remain. Each page is a call.
+- **More rows**: `meta.next` is the request for the next page, `null` on the last; `meta.more` says how many rows remain. Each page costs at least one call: [every 100 rows asked for count as one](#limits).
 
 ### Fields of a short row
 

@@ -30,6 +30,15 @@
     "detail": "This needs a key: Authorization: Bearer <key>."
    }
   ],
+  "403": [
+   "view asks for more than short rows; one vessel in full is /vessels/{mmsi}",
+   {
+    "type": "about:blank",
+    "title": "Forbidden",
+    "status": 403,
+    "detail": "This server is limited: the list is short rows, and one vessel in full is https://api.aiscatcher.org/v1/vessels/{mmsi}."
+   }
+  ],
   "404": [
    "The vessel is not known",
    {
@@ -54,6 +63,7 @@
    "problems": [
     "400",
     "401",
+    "403",
     "429"
    ],
    "example": {
@@ -246,7 +256,8 @@
    "parameters": {
     "bbox": {
      "description": "west,south,east,north in degrees, at most 4 a side: the markers inside the box",
-     "example": "-3,44,1,48"
+     "example": "-3,44,1,48",
+     "required": true
     },
     "cursor": {
      "description": "What meta.next gave; without one a listing starts"
