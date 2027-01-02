@@ -1,11 +1,11 @@
 # Community API
 
-The community API tells you which vessels the stations of the [community map](https://www.aiscatcher.org) hear: in an area, by MMSI, or one vessel in full, and the weather and water reports they receive. It is hosted at `https://api.aiscatcher.org/v1` for stations that feed the map. It answers in the format of the [API of your own station](overview.md), so a program written for one reads the other.
+The community API tells you which vessels the stations of the [community map](https://www.aiscatcher.org) hear: in an area, by MMSI, or one vessel in full, its track of the last hour, and the weather and water reports they receive. It is hosted at `https://api.aiscatcher.org/v1` for stations that feed the map. It answers in the format of the [API of your own station](overview.md), so a program written for one reads the other.
 
 | | Your station | Community |
 |---|---|---|
 | Address | `http://<your station>/api/v1` | `https://api.aiscatcher.org/v1` |
-| Answers | What your receiver hears: vessels, tracks, visits, places, events, statistics | The vessels every feeding station hears, and the weather and water reports |
+| Answers | What your receiver hears: vessels, tracks, visits, places, events, statistics | The vessels every feeding station hears, their tracks of the last hour, and the weather and water reports |
 | Key | Made in your station's dashboard | One per feeding station, requested on aiscatcher.org |
 | Described in | [The API](overview.md) and its [reference](reference.md) | This page and its [reference](community-reference.html) |
 
@@ -31,6 +31,7 @@ Authorization: Bearer <key>
 |---|---|---|
 | Calls | 30 an hour, per key | `X-RateLimit-Limit` and `X-RateLimit-Remaining` come with every answer. With none left the answer is `429` with `Retry-After`, in seconds |
 | Rows | 100 a call | `limit` takes up to 300; every 100 rows **asked for** count as one call, however many come back. A page larger than the hour has left is cut to what is left |
+| Track | 100 points a call | Of one vessel, the last hour. A `limit` above 100 is answered `400` |
 | Area | 4 degrees a side | A larger `bbox` is answered `400`. A list by `mmsi` needs no box |
 | MMSIs | 100 in a list | A longer `mmsi` list is answered `400` |
 
@@ -247,6 +248,67 @@ curl -H "Authorization: Bearer $KEY" "https://api.aiscatcher.org/v1/vessels/2447
 
 In the full record a field that is not known is `null` rather than left out. `eni`, `loaded` and `blue_cones` come from the static report of inland vessels (DAC 200, FID 10); `blue_cones` is `0` to `3`, or `"b_flag"`. Every field is described in the [reference](community-reference.html).
 
+## Where a vessel went
+
+`GET /v1/vessels/{mmsi}/track` answers where one vessel went in the last hour, oldest point first, each with its speed, course and heading. An answer has at most 100 points and is one call.
+
+```sh
+# the last hour, a point a minute
+curl -H "Authorization: Bearer $KEY" \
+  "https://api.aiscatcher.org/v1/vessels/205769000/track?step=60"
+```
+
+```json
+{
+  "data": [
+    { "time": "2027-01-02T16:40:02Z", "lat": 52.465267, "lon": 4.551322,
+      "until": "2027-01-02T16:52:11Z",
+      "speed_kn": 0, "course_deg": null, "heading_deg": 269 },
+    { "time": "2027-01-02T16:53:04Z", "lat": 52.465102, "lon": 4.548911,
+      "speed_kn": 4.8, "course_deg": 263.5, "heading_deg": 268 }
+  ],
+  "meta": {
+    "count": 2, "complete": false, "next": null, "points": 9, "step_s": 60,
+    "poll": "https://api.aiscatcher.org/v1/vessels/205769000/track?cursor=t_1798908784_1798909020&step=60&limit=100"
+  }
+}
+```
+
+- **The hour in 100 points**: a track with more points is thinned evenly to 100, or to the `limit` you give; `limit=1` is the newest point. `step=60` keeps one point a minute instead. `meta.complete` is `false` when points were left out, and `meta.points` says how many there were.
+- **Lying still**: a ship that does not move is one point that lasts, from `time` to `until`.
+- **Following a vessel**: send `meta.poll` later for what came after, and go on with the `poll` of that answer. It answers every point, 100 on a page: when `meta.next` is not `null`, follow it first. The last point you got comes again, because its `until` may be later by then, so put each point in place of the one you hold with the same `time`. A `poll` is good for an hour: sent later than that, points in between may be gone and the answer is `410`. Start again without `cursor`.
+- **How much detail**: a point is kept when the vessel moved, turned or changed speed, one a second at most. The server shares its memory among all vessels, and when that is full the older points of the hour are thinned to one in five minutes.
+- **On a map**: `format=geojson` answers the same points as one GeoJSON line, without `meta`. It takes no `cursor`.
+
+This records a vessel for as long as it runs, at 4 calls an hour:
+
+```python
+import os, time, requests
+
+H = {"Authorization": "Bearer " + os.environ["KEY"]}
+track = {}                                # the points by their time
+START = "https://api.aiscatcher.org/v1/vessels/205769000/track?step=60"
+url = START
+while True:
+    r = requests.get(url, headers=H, timeout=30)
+    if r.status_code == 429:              # the hour is used up: wait, then ask the same again
+        time.sleep(int(r.headers.get("Retry-After", 60)))
+        continue
+    if r.status_code == 410:              # over an hour since the last answer: start again
+        url = START
+        continue
+    r.raise_for_status()
+    page = r.json()
+    for p in page["data"]:                # a point that comes again replaces the one held
+        track[p["time"]] = p
+    if page["meta"]["next"]:              # the rest first
+        url = page["meta"]["next"]
+        continue
+    print(len(track), "points")
+    url = page["meta"]["poll"]
+    time.sleep(900)
+```
+
 ## Weather and water reports in an area
 
 `GET /v1/markers?bbox=west,south,east,north` lists the sites inside the box that report weather or water: weather stations, tide gauges, buoys with sensors, bridges that report their air gap. They are not vessels, so `/v1/vessels` does not list them. The box is in degrees, at most 4 a side.
@@ -431,7 +493,8 @@ An error is a problem document (RFC 9457) with the status in `status` and the re
 | `400` | A parameter is wrong: no `bbox` and no `mmsi`, a box of more than 4 degrees a side, more than 100 MMSIs, a `limit` out of range, a parameter the route does not have |
 | `401` | No key, or a key that is not valid |
 | `403` | `view=full` on a list: a list is short rows here |
-| `404` | The vessel is not known, or the route is not offered here: the community API has the four requests of this page, its index and its OpenAPI document |
+| `404` | The vessel is not known, or the route is not offered here: the community API has the requests of this page, its index and its OpenAPI document |
+| `410` | A track `cursor` more than an hour old: start again without it |
 | `429` | The key has made its calls for this hour; `Retry-After` says how many seconds to wait |
 
 ## Terms of use

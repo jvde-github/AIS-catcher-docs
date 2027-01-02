@@ -49,14 +49,15 @@ Answers [VesselDetail](#vesseldetail) as `application/json`. Operation `getVesse
 
 ### `GET /api/v1/vessels/{mmsi}/track`
 
-Where a vessel went: its positions with speed, course and heading, oldest first. The whole track unless step or limit thins it; a thinned track says so in meta.
+Where a vessel went: its positions with speed, course and heading, oldest first. The whole track unless step or limit thins it; a thinned track says so in meta. With a cursor the points from there on, limit on a page.
 
 | Parameter | In | Type | Description |
 |---|---|---|---|
 | `mmsi` | path | integer; 0 to 999999999 | The vessel's MMSI |
 | `since` | query | string | From this UTC time, such as 2026-10-19T14:00:00Z, or seconds since 1970 |
-| `step` | query | integer; 1 to 86400 | One point per this many seconds: the first of each step, from the first point on |
-| `limit` | query | integer; 1 to 100000 | At most this many points: a longer track is thinned evenly to fit |
+| `cursor` | query | string | What meta.next or meta.poll gave: the points from there on; since is then ignored, and format is json |
+| `step` | query | integer; 1 to 86400 | One point per this many seconds: the first of each step, from the first point on; a point that lasts counts until its end |
+| `limit` | query | integer; 1 to 100000 | At most this many points: a longer track is thinned evenly to fit, or with a cursor cut into pages. A limited server gives 100 unless asked for fewer |
 | `format` | query | one of `json`, `geojson`; json unless set | geojson answers one GeoJSON Feature as application/geo+json |
 
 Answers [Track](#track) as `application/json` or [TrackFeature](#trackfeature) as `application/geo+json`. Operation `getVesselTrack`.
@@ -82,7 +83,7 @@ What ships and shore stations report about a spot rather than about themselves, 
 | Parameter | In | Type | Description |
 |---|---|---|---|
 | `limit` | query | integer; 1 to 1000; 100 unless set | Rows on a page. A limited server gives 100 unless asked for more, 1000 at most, or 300 if area_only; every 100 rows asked for count as one call, however many come back, and a page larger than the hour has left is cut to what is left |
-| `cursor` | query | string | What meta.next or meta.poll gave; without one a listing starts |
+| `cursor` | query | string | What meta.next gave; without one a listing starts |
 | `bbox` | query | string | west,south,east,north in degrees: markers inside the box |
 | `kind` | query | one of `meteo` | Only markers of this kind |
 
@@ -318,10 +319,11 @@ Answers the document as `application/json`. Operation `getOpenAPI`.
 | Field | Type | Description |
 |---|---|---|
 | `count` | integer | The points given |
-| `complete` | boolean | True when every point of the track is here; false when step or limit left some out |
-| `next` | any or null | A track is one answer: always null |
-| `points` | integer | The points the track has, before any were left out |
+| `complete` | boolean | True when every point from since or the cursor on is here; false when step, limit or a page left some out |
+| `next` | string or null | The request for the next page of a cursor; null when there is none |
+| `points` | integer | The points there were from since or the cursor on, before any were left out |
 | `step_s` | integer or null | The seconds between the points kept when some were left out: the step given, or the typical spacing after limit; null otherwise |
+| `poll` | string | The request for what came after, to send again later. The last point comes again, as a ship lying still makes its until later: replace the point with the same time |
 
 ### FeedMeta
 
@@ -340,7 +342,7 @@ Answers the document as `application/json`. Operation `getOpenAPI`.
 | `complete` | boolean | True on the last page of a listing, where next is null |
 | `next` | string or null | The request for the next page; null on the last |
 | `more` | integer | The vessels after this page |
-| `note` | string | With view=brief: what was left out and how to get it |
+| `note` | string | With short rows: what was left out and how to get it |
 | `poll` | string | The request for what changed since this listing began, to send again later; it lists only the vessels heard since |
 | `full` | boolean | True when the listing is the whole picture: a client that follows poll drops what it holds and keeps what follows |
 | `time` | time | When this page was taken |

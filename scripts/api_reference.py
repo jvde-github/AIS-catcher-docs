@@ -35,7 +35,7 @@ if community:
     doc["info"].update(title=extra["title"], description=extra["description"])
     doc["security"] = [{"key": []}]
     doc["components"]["securitySchemes"]["key"]["description"] = extra["key"]
-    public = urllib.parse.urlparse(doc["servers"][0]["url"]).path.rstrip("/")
+    public = doc["servers"][0]["url"].rstrip("/")
     for path, add in extra["routes"].items():
         op = doc["paths"][path]["get"]
         op.update(summary=add["title"], description=op["summary"].replace("/api/v1", public))

@@ -1,6 +1,6 @@
 {
  "title": "AIS-catcher community API",
- "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full, and the weather and water reports of an area. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation.",
+ "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full, its track of the last hour, and the weather and water reports of an area. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation.",
  "key": "The key of your station, from the API tab of Edit your station on aiscatcher.org",
  "drop_parameters": [
   "view",
@@ -46,6 +46,15 @@
     "title": "Not found",
     "status": 404,
     "detail": "No vessel 999999999 is known."
+   }
+  ],
+  "410": [
+   "A track cursor more than an hour old: start again without cursor",
+   {
+    "type": "about:blank",
+    "title": "Gone",
+    "status": 410,
+    "detail": "The points after this cursor are no longer all kept. Start again without cursor."
    }
   ],
   "429": [
@@ -243,6 +252,60 @@
     "mmsi": {
      "example": 244790086,
      "description": "The vessel's MMSI"
+    }
+   }
+  },
+  "/vessels/{mmsi}/track": {
+   "title": "Where a vessel went in the last hour",
+   "problems": [
+    "400",
+    "401",
+    "404",
+    "410",
+    "429"
+   ],
+   "parameters": {
+    "mmsi": {
+     "example": 205769000,
+     "description": "The vessel's MMSI"
+    },
+    "limit": {
+     "description": "At most this many points: 100 unless set, and 100 at most. A longer track is thinned evenly to fit, or with a cursor cut into pages",
+     "schema": {
+      "maximum": 100
+     }
+    },
+    "step": {
+     "example": 60
+    }
+   },
+   "example": {
+    "data": [
+     {
+      "time": "2027-01-02T16:40:02Z",
+      "lat": 52.465267,
+      "lon": 4.551322,
+      "until": "2027-01-02T16:52:11Z",
+      "speed_kn": 0,
+      "course_deg": null,
+      "heading_deg": 269
+     },
+     {
+      "time": "2027-01-02T16:53:04Z",
+      "lat": 52.465102,
+      "lon": 4.548911,
+      "speed_kn": 4.8,
+      "course_deg": 263.5,
+      "heading_deg": 268
+     }
+    ],
+    "meta": {
+     "count": 2,
+     "complete": false,
+     "next": null,
+     "points": 9,
+     "step_s": 60,
+     "poll": "https://api.aiscatcher.org/v1/vessels/205769000/track?cursor=t_1798908784_1798909020&step=60&limit=100"
     }
    }
   },

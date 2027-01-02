@@ -696,7 +696,7 @@
     "tags": [
      "Vessels"
     ],
-    "summary": "Where a vessel went: its positions with speed, course and heading, oldest first. The whole track unless step or limit thins it; a thinned track says so in meta.",
+    "summary": "Where a vessel went: its positions with speed, course and heading, oldest first. The whole track unless step or limit thins it; a thinned track says so in meta. With a cursor the points from there on, limit on a page.",
     "parameters": [
      {
       "name": "mmsi",
@@ -719,10 +719,19 @@
       }
      },
      {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "description": "What meta.next or meta.poll gave: the points from there on; since is then ignored, and format is json",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "step",
       "in": "query",
       "required": false,
-      "description": "One point per this many seconds: the first of each step, from the first point on",
+      "description": "One point per this many seconds: the first of each step, from the first point on; a point that lasts counts until its end",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -733,7 +742,7 @@
       "name": "limit",
       "in": "query",
       "required": false,
-      "description": "At most this many points: a longer track is thinned evenly to fit",
+      "description": "At most this many points: a longer track is thinned evenly to fit, or with a cursor cut into pages. A limited server gives 100 unless asked for fewer",
       "schema": {
        "type": "integer",
        "minimum": 1,
@@ -852,7 +861,7 @@
       "name": "cursor",
       "in": "query",
       "required": false,
-      "description": "What meta.next or meta.poll gave; without one a listing starts",
+      "description": "What meta.next gave; without one a listing starts",
       "schema": {
        "type": "string"
       }
@@ -1619,7 +1628,8 @@
      "complete",
      "next",
      "points",
-     "step_s"
+     "step_s",
+     "poll"
     ],
     "properties": {
      "count": {
@@ -1628,15 +1638,18 @@
      },
      "complete": {
       "type": "boolean",
-      "description": "True when every point of the track is here; false when step or limit left some out"
+      "description": "True when every point from since or the cursor on is here; false when step, limit or a page left some out"
      },
      "next": {
-      "type": "null",
-      "description": "A track is one answer: always null"
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The request for the next page of a cursor; null when there is none"
      },
      "points": {
       "type": "integer",
-      "description": "The points the track has, before any were left out"
+      "description": "The points there were from since or the cursor on, before any were left out"
      },
      "step_s": {
       "type": [
@@ -1644,6 +1657,10 @@
        "null"
       ],
       "description": "The seconds between the points kept when some were left out: the step given, or the typical spacing after limit; null otherwise"
+     },
+     "poll": {
+      "type": "string",
+      "description": "The request for what came after, to send again later. The last point comes again, as a ship lying still makes its until later: replace the point with the same time"
      }
     }
    },
@@ -1711,7 +1728,7 @@
      },
      "note": {
       "type": "string",
-      "description": "With view=brief: what was left out and how to get it"
+      "description": "With short rows: what was left out and how to get it"
      },
      "poll": {
       "type": "string",

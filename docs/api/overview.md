@@ -95,17 +95,18 @@ Every list answers the same way:
 | `/api/v1/places/{uuid}/visits` | Newest first |
 | `/api/v1/events`, `/api/v1/system/events`, `/api/v1/system/log` | Oldest first; without a cursor the newest page |
 
-A vessel's track and visits, the stations and the receivers come whole, as one page.
+A vessel's visits, the stations and the receivers come whole, as one page. A vessel's [track](#a-vessels-track) has rules of its own.
 
 ### Following what changes
 
-The vessels, the aircraft, the events, the system events and the log also give `meta.poll`: the request for what comes after this answer. Send it later, and from then on the `poll` of each answer:
+The vessels, a vessel's track, the aircraft, the events, the system events and the log also give `meta.poll`: the request for what comes after this answer. Send it later, and from then on the `poll` of each answer:
 
 - **Events and the log**: the entries after the last one you got. Every event's `id` is such a cursor too, so a program that got an event by [webhook](webhooks.md) reads on from it with `/api/v1/events?cursor=<id>`.
 - **Vessels**: the vessels heard since the listing began, each in full. When `meta.full` is `true` the answer is the whole picture: drop what you hold first. A vessel not heard for `meta.expire_s` seconds is gone; the poll does not say so, drop it yourself.
+- **A vessel's [track](#a-vessels-track)**: the points from the last one you got on. That one comes again, as its `until` may be later: put it in place of the one you hold.
 - **Aircraft**: as the vessels; an aircraft is gone a minute after its last message, five minutes when on the ground.
 
-When what a cursor points at is no longer kept, the answer is `410 Gone`: the events fell off the journal, AIS-catcher started again without a backup, or the place left the catalogue. Start again without `cursor`.
+When what a cursor points at is no longer kept, the answer is `410 Gone`: the events fell off the journal, a track cursor is older than `track_time`, AIS-catcher started again without a backup, or the place left the catalogue. Start again without `cursor`.
 
 ```python
 import json, time, urllib.error, urllib.request
@@ -166,6 +167,20 @@ A row, shortened (the [reference](reference.md#vessel) has every field):
 `view=brief` answers a short row instead: `mmsi`, `name`, `class`, `country`, `lat`, `lon`, `speed_kn`, `course_deg`, `heading_deg`, `nav_status`, `length_m`, `destination`, `bound_for`, `station_id`, `last_seen` and `age_s`, with `distance_nm` and `near_nm` where they apply. A limited server answers only this form, without `station_id`, and refuses `view=full`; one vessel, `/api/v1/vessels/{mmsi}`, is always in full.
 
 `/api/v1/places` takes `q` (name or UN/LOCODE) and `type`.
+
+### A vessel's track
+
+`/api/v1/vessels/{mmsi}/track` gives where a vessel went, oldest point first, each with its time, position, speed, course and heading. A ship lying still is one point that lasts until `until`. There is one point a second at most.
+
+| Ask | Answer |
+|---|---|
+| Nothing more | The whole track: the last hour, unless `track_time` says otherwise |
+| `since=<time>` | The track from then on |
+| `step=60` | One point a minute |
+| `limit=50` | The track thinned evenly to 50 points |
+| `cursor=` from `meta.poll` or `meta.next` | Every point from there on, `limit` on a page |
+
+`track_time` is a time, not a number of points: how many points an hour holds depends on how the vessel moved and on `track_memory`, which all vessels share. A `limited` server gives 100 points at most, so `limit` is 100 there unless you ask for fewer. The [community API](community.md#where-a-vessel-went) is such a server; its page has a program that records a vessel.
 
 ### Statistics
 

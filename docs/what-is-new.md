@@ -12,6 +12,7 @@
 
 ### API
 
+- **Follow a track** — `/api/v1/vessels/{mmsi}/track` takes a `cursor` and gives `meta.poll`, so a program can ask for only the points that came after. A track has one point a second at most, and `step` keeps the point at which a ship stopped. The community API has this request too: the last hour of a vessel, 100 points a call.
 - **Loaded and blue cones** — `/api/v1/vessels/{mmsi}` tells whether an inland vessel says it is `loaded`, and how many `blue_cones` it carries for dangerous goods. The backup of the vessels has a new version: older versions of AIS-catcher cannot read it.
 
 ### NMEA 2000
