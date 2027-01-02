@@ -2,370 +2,370 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.aiscatcher.org/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/ais-basics/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/community/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/disclaimer/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/what-is-new/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/what-you-need/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/ADSB/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/FM-decoding/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/GNUradio/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/GPS/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/Low-spec-devices/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/grafana/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/long-range/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/offline/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/samplerate/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/troubleshooting/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/advanced/validation/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/api/community/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/api/home-assistant/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/api/overview/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/api/reference/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/api/webhooks/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/model/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/overview/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/NMEA2000/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/airspy/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/airspyhf/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/daisy-catcher/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/file/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/hackrf/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/hydrasdr/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/overview/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/rtlsdr/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/sdrplay/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/serial/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/soapysdr/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/spyserver/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/tcp/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/udp/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/input/wav/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/HTTP/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/MQTT/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/NMEA2000/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/PSQL/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/TCP-client/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/TCP-server/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/UDP/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/community-feed/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/console/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/message-filtering/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/overview/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/places/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/configuration/output/web-viewer/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/development/frontend-structure/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/development/viewer-configuration/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/development/viewer-settings/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/getting-started/features/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/getting-started/overview/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/guides/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/installation/build-source/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/installation/docker/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/installation/macos/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/installation/overview/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/installation/ubuntu-debian/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/installation/windows/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/api/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/assistant/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/chart-plotter/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/community-map/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/dashboard/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/home-assistant/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/input/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/output/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/receivers/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/remote-access/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/managed/station/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/references/JSON-decoding/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/references/config-keys/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/references/license/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/tools/python/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/tutorials/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/tutorials/api-and-mcp/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/tutorials/home-automation/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/tutorials/places/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/tutorials/stations/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/usage/cli/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/usage/gui/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/usage/json-configuration/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/usage/modes/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/usage/overview/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/usage/service/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
     <url>
          <loc>https://docs.aiscatcher.org/usage/web-viewer/</loc>
-         <lastmod>2027-01-01</lastmod>
+         <lastmod>2027-01-02</lastmod>
     </url>
 </urlset>

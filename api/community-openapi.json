@@ -3,7 +3,7 @@
  "info": {
   "title": "AIS-catcher community API",
   "version": "v0.71",
-  "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full, and the weather and water reports of an area. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation."
+  "description": "The vessels the stations of the AIS-catcher community map hear: in an area, by MMSI, or one vessel in full, its track of the last hour, and the weather and water reports of an area. For stations that feed the map, with one key per station.\n\nHow to get a key, the limits and how to keep a picture up to date: [the Community API guide](https://docs.aiscatcher.org/api/community/).\n\nA list answers {\"data\": [...], \"meta\": {...}} with short rows, where a field that is not known is left out; one vessel in full has null for what is not known. Times are UTC, and units are in the field names. Errors are problem details (RFC 9457). Positions are what ships broadcast; not for navigation."
  },
  "servers": [
   {
@@ -611,6 +611,211 @@
     "description": "One vessel in full, with its recent changes, visits and the port it is bound for."
    }
   },
+  "/vessels/{mmsi}/track": {
+   "get": {
+    "operationId": "getVesselTrack",
+    "tags": [
+     "Vessels"
+    ],
+    "summary": "Where a vessel went in the last hour",
+    "parameters": [
+     {
+      "name": "mmsi",
+      "in": "path",
+      "required": true,
+      "description": "The vessel's MMSI",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 999999999
+      },
+      "example": 205769000
+     },
+     {
+      "name": "since",
+      "in": "query",
+      "required": false,
+      "description": "From this UTC time, such as 2026-10-19T14:00:00Z, or seconds since 1970",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "description": "What meta.next or meta.poll gave: the points from there on; since is then ignored, and format is json",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "step",
+      "in": "query",
+      "required": false,
+      "description": "One point per this many seconds: the first of each step, from the first point on; a point that lasts counts until its end",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 86400
+      },
+      "example": 60
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "At most this many points: 100 unless set, and 100 at most. A longer track is thinned evenly to fit, or with a cursor cut into pages",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "description": "geojson answers one GeoJSON Feature as application/geo+json",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "geojson"
+       ],
+       "default": "json"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Track"
+        },
+        "example": {
+         "data": [
+          {
+           "time": "2027-01-02T16:40:02Z",
+           "lat": 52.465267,
+           "lon": 4.551322,
+           "until": "2027-01-02T16:52:11Z",
+           "speed_kn": 0,
+           "course_deg": null,
+           "heading_deg": 269
+          },
+          {
+           "time": "2027-01-02T16:53:04Z",
+           "lat": 52.465102,
+           "lon": 4.548911,
+           "speed_kn": 4.8,
+           "course_deg": 263.5,
+           "heading_deg": 268
+          }
+         ],
+         "meta": {
+          "count": 2,
+          "complete": false,
+          "next": null,
+          "points": 9,
+          "step_s": 60,
+          "poll": "https://api.aiscatcher.org/v1/vessels/205769000/track?cursor=t_1798908784_1798909020&step=60&limit=100"
+         }
+        }
+       },
+       "application/geo+json": {
+        "schema": {
+         "$ref": "#/components/schemas/TrackFeature"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A parameter is wrong",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Bad request",
+         "status": 400,
+         "detail": "bbox may span at most 4 degrees a side here."
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No key, or a key that is not valid",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Unauthorized",
+         "status": 401,
+         "detail": "This needs a key: Authorization: Bearer <key>."
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The vessel is not known",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Not found",
+         "status": 404,
+         "detail": "No vessel 999999999 is known."
+        }
+       }
+      }
+     },
+     "410": {
+      "description": "A track cursor more than an hour old: start again without cursor",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Gone",
+         "status": 410,
+         "detail": "The points after this cursor are no longer all kept. Start again without cursor."
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "The key has made its calls for this hour; Retry-After says how many seconds to wait",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "example": {
+         "type": "about:blank",
+         "title": "Too Many Requests",
+         "status": 429,
+         "detail": "This key has made its 30 data calls this hour: try again in 1740 s."
+        }
+       }
+      }
+     }
+    },
+    "description": "Where a vessel went: its positions with speed, course and heading, oldest first. The whole track unless step or limit thins it; a thinned track says so in meta. With a cursor the points from there on, limit on a page."
+   }
+  },
   "/markers": {
    "get": {
     "operationId": "listMarkers",
@@ -837,6 +1042,49 @@
      "detail": {
       "type": "string",
       "description": "What went wrong with this request, for people"
+     }
+    }
+   },
+   "TrackMeta": {
+    "type": "object",
+    "required": [
+     "count",
+     "complete",
+     "next",
+     "points",
+     "step_s",
+     "poll"
+    ],
+    "properties": {
+     "count": {
+      "type": "integer",
+      "description": "The points given"
+     },
+     "complete": {
+      "type": "boolean",
+      "description": "True when every point from since or the cursor on is here; false when step, limit or a page left some out"
+     },
+     "next": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The request for the next page of a cursor; null when there is none"
+     },
+     "points": {
+      "type": "integer",
+      "description": "The points there were from since or the cursor on, before any were left out"
+     },
+     "step_s": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The seconds between the points kept when some were left out: the step given, or the typical spacing after limit; null otherwise"
+     },
+     "poll": {
+      "type": "string",
+      "description": "The request for what came after, to send again later. The last point comes again, as a ship lying still makes its until later: replace the point with the same time"
      }
     }
    },
@@ -1922,6 +2170,150 @@
       }
      }
     ]
+   },
+   "TrackPoint": {
+    "type": "object",
+    "required": [
+     "time",
+     "lat",
+     "lon",
+     "speed_kn",
+     "course_deg",
+     "heading_deg"
+    ],
+    "properties": {
+     "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the vessel was here"
+     },
+     "lat": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "lon": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Only for a vessel that lay still: until when it lay here"
+     },
+     "speed_kn": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Speed over ground, knots"
+     },
+     "course_deg": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Course over ground, degrees"
+     },
+     "heading_deg": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "True heading, degrees"
+     }
+    }
+   },
+   "TrackFeature": {
+    "type": "object",
+    "required": [
+     "type",
+     "geometry",
+     "properties"
+    ],
+    "description": "The track as one GeoJSON Feature",
+    "properties": {
+     "type": {
+      "const": "Feature"
+     },
+     "geometry": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "const": "LineString"
+         },
+         "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "description": "lon, lat"
+          }
+         }
+        }
+       },
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "const": "Point"
+         },
+         "coordinates": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "description": "lon, lat"
+         }
+        },
+        "description": "A track of one fix"
+       },
+       {
+        "type": "null",
+        "description": "A track without fixes"
+       }
+      ]
+     },
+     "properties": {
+      "type": "object",
+      "properties": {
+       "mmsi": {
+        "type": "integer",
+        "description": "The vessel's MMSI"
+       },
+       "times": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "format": "date-time"
+        },
+        "description": "When it was at each point"
+       }
+      }
+     }
+    }
+   },
+   "Track": {
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "properties": {
+     "data": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TrackPoint"
+      }
+     },
+     "meta": {
+      "$ref": "#/components/schemas/TrackMeta"
+     }
+    }
    },
    "MarkerList": {
     "type": "object",

@@ -60,11 +60,11 @@
     
     
   
-    <link rel="stylesheet" href="../styles/custom.css?v=20270101203945">
+    <link rel="stylesheet" href="../styles/custom.css?v=20270102183829">
   
-    <link rel="stylesheet" href="../styles/ais-home.css?v=20270101203945">
+    <link rel="stylesheet" href="../styles/ais-home.css?v=20270102183829">
   
-    <link rel="stylesheet" href="../styles/ais-pages.css?v=20270101203945">
+    <link rel="stylesheet" href="../styles/ais-pages.css?v=20270102183829">
   
 
   </head>
@@ -5858,6 +5858,7 @@
 </ul>
 <h3 id="api">API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>Follow a track</strong> — <code>/api/v1/vessels/{mmsi}/track</code> takes a <code>cursor</code> and gives <code>meta.poll</code>, so a program can ask for only the points that came after. A track has one point a second at most, and <code>step</code> keeps the point at which a ship stopped. The community API has this request too: the last hour of a vessel, 100 points a call.</li>
 <li><strong>Loaded and blue cones</strong> — <code>/api/v1/vessels/{mmsi}</code> tells whether an inland vessel says it is <code>loaded</code>, and how many <code>blue_cones</code> it carries for dangerous goods. The backup of the vessels has a new version: older versions of AIS-catcher cannot read it.</li>
 </ul>
 <h3 id="nmea-2000">NMEA 2000<a class="headerlink" href="#nmea-2000" title="Permanent link">&para;</a></h3>

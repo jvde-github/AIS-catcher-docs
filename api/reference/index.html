@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20270101203945">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20270102183829">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20270101203945">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20270102183829">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20270101203945">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20270102183829">
   
 
   </head>
@@ -6017,7 +6017,7 @@
 </table>
 <p>Answers <a href="#vesseldetail">VesselDetail</a> as <code>application/json</code>. Operation <code>getVessel</code>.</p>
 <h3 id="get-apiv1vesselsmmsitrack"><code>GET /api/v1/vessels/{mmsi}/track</code><a class="headerlink" href="#get-apiv1vesselsmmsitrack" title="Permanent link">&para;</a></h3>
-<p>Where a vessel went: its positions with speed, course and heading, oldest first. The whole track unless step or limit thins it; a thinned track says so in meta.</p>
+<p>Where a vessel went: its positions with speed, course and heading, oldest first. The whole track unless step or limit thins it; a thinned track says so in meta. With a cursor the points from there on, limit on a page.</p>
 <table>
 <thead>
 <tr>
@@ -6041,16 +6041,22 @@
 <td>From this UTC time, such as 2026-10-19T14:00:00Z, or seconds since 1970</td>
 </tr>
 <tr>
+<td><code>cursor</code></td>
+<td>query</td>
+<td>string</td>
+<td>What meta.next or meta.poll gave: the points from there on; since is then ignored, and format is json</td>
+</tr>
+<tr>
 <td><code>step</code></td>
 <td>query</td>
 <td>integer; 1 to 86400</td>
-<td>One point per this many seconds: the first of each step, from the first point on</td>
+<td>One point per this many seconds: the first of each step, from the first point on; a point that lasts counts until its end</td>
 </tr>
 <tr>
 <td><code>limit</code></td>
 <td>query</td>
 <td>integer; 1 to 100000</td>
-<td>At most this many points: a longer track is thinned evenly to fit</td>
+<td>At most this many points: a longer track is thinned evenly to fit, or with a cursor cut into pages. A limited server gives 100 unless asked for fewer</td>
 </tr>
 <tr>
 <td><code>format</code></td>
@@ -6106,7 +6112,7 @@
 <td><code>cursor</code></td>
 <td>query</td>
 <td>string</td>
-<td>What meta.next or meta.poll gave; without one a listing starts</td>
+<td>What meta.next gave; without one a listing starts</td>
 </tr>
 <tr>
 <td><code>bbox</code></td>
@@ -6600,22 +6606,27 @@
 <tr>
 <td><code>complete</code></td>
 <td>boolean</td>
-<td>True when every point of the track is here; false when step or limit left some out</td>
+<td>True when every point from since or the cursor on is here; false when step, limit or a page left some out</td>
 </tr>
 <tr>
 <td><code>next</code></td>
-<td>any or null</td>
-<td>A track is one answer: always null</td>
+<td>string or null</td>
+<td>The request for the next page of a cursor; null when there is none</td>
 </tr>
 <tr>
 <td><code>points</code></td>
 <td>integer</td>
-<td>The points the track has, before any were left out</td>
+<td>The points there were from since or the cursor on, before any were left out</td>
 </tr>
 <tr>
 <td><code>step_s</code></td>
 <td>integer or null</td>
 <td>The seconds between the points kept when some were left out: the step given, or the typical spacing after limit; null otherwise</td>
+</tr>
+<tr>
+<td><code>poll</code></td>
+<td>string</td>
+<td>The request for what came after, to send again later. The last point comes again, as a ship lying still makes its until later: replace the point with the same time</td>
 </tr>
 </tbody>
 </table>
@@ -6684,7 +6695,7 @@
 <tr>
 <td><code>note</code></td>
 <td>string</td>
-<td>With view=brief: what was left out and how to get it</td>
+<td>With short rows: what was left out and how to get it</td>
 </tr>
 <tr>
 <td><code>poll</code></td>

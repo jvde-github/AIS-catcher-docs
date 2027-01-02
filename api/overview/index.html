@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20270101203945">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20270102183829">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20270101203945">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20270102183829">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20270101203945">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20270102183829">
   
 
   </head>
@@ -3623,6 +3623,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-vessels-track" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A vessel's track
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4153,6 +4164,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-vessels-track" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A vessel's track
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4404,15 +4426,16 @@
 </tr>
 </tbody>
 </table>
-<p>A vessel's track and visits, the stations and the receivers come whole, as one page.</p>
+<p>A vessel's visits, the stations and the receivers come whole, as one page. A vessel's <a href="#a-vessels-track">track</a> has rules of its own.</p>
 <h3 id="following-what-changes">Following what changes<a class="headerlink" href="#following-what-changes" title="Permanent link">&para;</a></h3>
-<p>The vessels, the aircraft, the events, the system events and the log also give <code>meta.poll</code>: the request for what comes after this answer. Send it later, and from then on the <code>poll</code> of each answer:</p>
+<p>The vessels, a vessel's track, the aircraft, the events, the system events and the log also give <code>meta.poll</code>: the request for what comes after this answer. Send it later, and from then on the <code>poll</code> of each answer:</p>
 <ul>
 <li><strong>Events and the log</strong>: the entries after the last one you got. Every event's <code>id</code> is such a cursor too, so a program that got an event by <a href="../webhooks/">webhook</a> reads on from it with <code>/api/v1/events?cursor=&lt;id&gt;</code>.</li>
 <li><strong>Vessels</strong>: the vessels heard since the listing began, each in full. When <code>meta.full</code> is <code>true</code> the answer is the whole picture: drop what you hold first. A vessel not heard for <code>meta.expire_s</code> seconds is gone; the poll does not say so, drop it yourself.</li>
+<li><strong>A vessel's <a href="#a-vessels-track">track</a></strong>: the points from the last one you got on. That one comes again, as its <code>until</code> may be later: put it in place of the one you hold.</li>
 <li><strong>Aircraft</strong>: as the vessels; an aircraft is gone a minute after its last message, five minutes when on the ground.</li>
 </ul>
-<p>When what a cursor points at is no longer kept, the answer is <code>410 Gone</code>: the events fell off the journal, AIS-catcher started again without a backup, or the place left the catalogue. Start again without <code>cursor</code>.</p>
+<p>When what a cursor points at is no longer kept, the answer is <code>410 Gone</code>: the events fell off the journal, a track cursor is older than <code>track_time</code>, AIS-catcher started again without a backup, or the place left the catalogue. Start again without <code>cursor</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.error</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.request</span>
 
 <span class="n">STATION</span> <span class="o">=</span> <span class="s2">"http://127.0.0.1:8110"</span>
@@ -4508,6 +4531,39 @@
 </code></pre></div>
 <p><code>view=brief</code> answers a short row instead: <code>mmsi</code>, <code>name</code>, <code>class</code>, <code>country</code>, <code>lat</code>, <code>lon</code>, <code>speed_kn</code>, <code>course_deg</code>, <code>heading_deg</code>, <code>nav_status</code>, <code>length_m</code>, <code>destination</code>, <code>bound_for</code>, <code>station_id</code>, <code>last_seen</code> and <code>age_s</code>, with <code>distance_nm</code> and <code>near_nm</code> where they apply. A limited server answers only this form, without <code>station_id</code>, and refuses <code>view=full</code>; one vessel, <code>/api/v1/vessels/{mmsi}</code>, is always in full.</p>
 <p><code>/api/v1/places</code> takes <code>q</code> (name or UN/LOCODE) and <code>type</code>.</p>
+<h3 id="a-vessels-track">A vessel's track<a class="headerlink" href="#a-vessels-track" title="Permanent link">&para;</a></h3>
+<p><code>/api/v1/vessels/{mmsi}/track</code> gives where a vessel went, oldest point first, each with its time, position, speed, course and heading. A ship lying still is one point that lasts until <code>until</code>. There is one point a second at most.</p>
+<table>
+<thead>
+<tr>
+<th>Ask</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing more</td>
+<td>The whole track: the last hour, unless <code>track_time</code> says otherwise</td>
+</tr>
+<tr>
+<td><code>since=&lt;time&gt;</code></td>
+<td>The track from then on</td>
+</tr>
+<tr>
+<td><code>step=60</code></td>
+<td>One point a minute</td>
+</tr>
+<tr>
+<td><code>limit=50</code></td>
+<td>The track thinned evenly to 50 points</td>
+</tr>
+<tr>
+<td><code>cursor=</code> from <code>meta.poll</code> or <code>meta.next</code></td>
+<td>Every point from there on, <code>limit</code> on a page</td>
+</tr>
+</tbody>
+</table>
+<p><code>track_time</code> is a time, not a number of points: how many points an hour holds depends on how the vessel moved and on <code>track_memory</code>, which all vessels share. A <code>limited</code> server gives 100 points at most, so <code>limit</code> is 100 there unless you ask for fewer. The <a href="../community/#where-a-vessel-went">community API</a> is such a server; its page has a program that records a vessel.</p>
 <h3 id="statistics">Statistics<a class="headerlink" href="#statistics" title="Permanent link">&para;</a></h3>
 <p><code>/api/v1/statistics</code>, and <code>/api/v1/stations/{id}/statistics</code> for one station, give the figures since they were first kept (<code>total</code>), since AIS-catcher started (<code>session</code>), of the last whole minute, hour and day, and by the second, minute, hour and day. Each period has its messages, vessels, signal and range, and:</p>
 <ul>

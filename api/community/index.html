@@ -62,11 +62,11 @@
     
     
   
-    <link rel="stylesheet" href="../../styles/custom.css?v=20270101203945">
+    <link rel="stylesheet" href="../../styles/custom.css?v=20270102183829">
   
-    <link rel="stylesheet" href="../../styles/ais-home.css?v=20270101203945">
+    <link rel="stylesheet" href="../../styles/ais-home.css?v=20270102183829">
   
-    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20270101203945">
+    <link rel="stylesheet" href="../../styles/ais-pages.css?v=20270102183829">
   
 
   </head>
@@ -3684,6 +3684,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#where-a-vessel-went" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a vessel went
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#weather-and-water-reports-in-an-area" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4169,6 +4180,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#where-a-vessel-went" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a vessel went
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#weather-and-water-reports-in-an-area" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4285,7 +4307,7 @@
 
 
 <h1 id="community-api">Community API<a class="headerlink" href="#community-api" title="Permanent link">&para;</a></h1>
-<p>The community API tells you which vessels the stations of the <a href="https://www.aiscatcher.org">community map</a> hear: in an area, by MMSI, or one vessel in full, and the weather and water reports they receive. It is hosted at <code>https://api.aiscatcher.org/v1</code> for stations that feed the map. It answers in the format of the <a href="../overview/">API of your own station</a>, so a program written for one reads the other.</p>
+<p>The community API tells you which vessels the stations of the <a href="https://www.aiscatcher.org">community map</a> hear: in an area, by MMSI, or one vessel in full, its track of the last hour, and the weather and water reports they receive. It is hosted at <code>https://api.aiscatcher.org/v1</code> for stations that feed the map. It answers in the format of the <a href="../overview/">API of your own station</a>, so a program written for one reads the other.</p>
 <table>
 <thead>
 <tr>
@@ -4303,7 +4325,7 @@
 <tr>
 <td>Answers</td>
 <td>What your receiver hears: vessels, tracks, visits, places, events, statistics</td>
-<td>The vessels every feeding station hears, and the weather and water reports</td>
+<td>The vessels every feeding station hears, their tracks of the last hour, and the weather and water reports</td>
 </tr>
 <tr>
 <td>Key</td>
@@ -4347,6 +4369,11 @@
 <td>Rows</td>
 <td>100 a call</td>
 <td><code>limit</code> takes up to 300; every 100 rows <strong>asked for</strong> count as one call, however many come back. A page larger than the hour has left is cut to what is left</td>
+</tr>
+<tr>
+<td>Track</td>
+<td>100 points a call</td>
+<td>Of one vessel, the last hour. A <code>limit</code> above 100 is answered <code>400</code></td>
 </tr>
 <tr>
 <td>Area</td>
@@ -4603,6 +4630,59 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <span class="p">}</span>
 </code></pre></div>
 <p>In the full record a field that is not known is <code>null</code> rather than left out. <code>eni</code>, <code>loaded</code> and <code>blue_cones</code> come from the static report of inland vessels (DAC 200, FID 10); <code>blue_cones</code> is <code>0</code> to <code>3</code>, or <code>"b_flag"</code>. Every field is described in the <a href="../community-reference.html">reference</a>.</p>
+<h2 id="where-a-vessel-went">Where a vessel went<a class="headerlink" href="#where-a-vessel-went" title="Permanent link">&para;</a></h2>
+<p><code>GET /v1/vessels/{mmsi}/track</code> answers where one vessel went in the last hour, oldest point first, each with its speed, course and heading. An answer has at most 100 points and is one call.</p>
+<div class="language-sh highlight"><pre><span></span><code><span class="c1"># the last hour, a point a minute</span>
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://api.aiscatcher.org/v1/vessels/205769000/track?step=60"</span>
+</code></pre></div>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-01-02T16:40:02Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">52.465267</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.551322</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"until"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-01-02T16:52:11Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"speed_kn"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"course_deg"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"heading_deg"</span><span class="p">:</span><span class="w"> </span><span class="mi">269</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-01-02T16:53:04Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">52.465102</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.548911</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"speed_kn"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.8</span><span class="p">,</span><span class="w"> </span><span class="nt">"course_deg"</span><span class="p">:</span><span class="w"> </span><span class="mf">263.5</span><span class="p">,</span><span class="w"> </span><span class="nt">"heading_deg"</span><span class="p">:</span><span class="w"> </span><span class="mi">268</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"complete"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"next"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"points"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="nt">"step_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"poll"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.aiscatcher.org/v1/vessels/205769000/track?cursor=t_1798908784_1798909020&amp;step=60&amp;limit=100"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>The hour in 100 points</strong>: a track with more points is thinned evenly to 100, or to the <code>limit</code> you give; <code>limit=1</code> is the newest point. <code>step=60</code> keeps one point a minute instead. <code>meta.complete</code> is <code>false</code> when points were left out, and <code>meta.points</code> says how many there were.</li>
+<li><strong>Lying still</strong>: a ship that does not move is one point that lasts, from <code>time</code> to <code>until</code>.</li>
+<li><strong>Following a vessel</strong>: send <code>meta.poll</code> later for what came after, and go on with the <code>poll</code> of that answer. It answers every point, 100 on a page: when <code>meta.next</code> is not <code>null</code>, follow it first. The last point you got comes again, because its <code>until</code> may be later by then, so put each point in place of the one you hold with the same <code>time</code>. A <code>poll</code> is good for an hour: sent later than that, points in between may be gone and the answer is <code>410</code>. Start again without <code>cursor</code>.</li>
+<li><strong>How much detail</strong>: a point is kept when the vessel moved, turned or changed speed, one a second at most. The server shares its memory among all vessels, and when that is full the older points of the hour are thinned to one in five minutes.</li>
+<li><strong>On a map</strong>: <code>format=geojson</code> answers the same points as one GeoJSON line, without <code>meta</code>. It takes no <code>cursor</code>.</li>
+</ul>
+<p>This records a vessel for as long as it runs, at 4 calls an hour:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">H</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="s2">"Bearer "</span> <span class="o">+</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"KEY"</span><span class="p">]}</span>
+<span class="n">track</span> <span class="o">=</span> <span class="p">{}</span>                                <span class="c1"># the points by their time</span>
+<span class="n">START</span> <span class="o">=</span> <span class="s2">"https://api.aiscatcher.org/v1/vessels/205769000/track?step=60"</span>
+<span class="n">url</span> <span class="o">=</span> <span class="n">START</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">H</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">429</span><span class="p">:</span>              <span class="c1"># the hour is used up: wait, then ask the same again</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Retry-After"</span><span class="p">,</span> <span class="mi">60</span><span class="p">)))</span>
+        <span class="k">continue</span>
+    <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">410</span><span class="p">:</span>              <span class="c1"># over an hour since the last answer: start again</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="n">START</span>
+        <span class="k">continue</span>
+    <span class="n">r</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">page</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]:</span>                <span class="c1"># a point that comes again replaces the one held</span>
+        <span class="n">track</span><span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">p</span>
+    <span class="k">if</span> <span class="n">page</span><span class="p">[</span><span class="s2">"meta"</span><span class="p">][</span><span class="s2">"next"</span><span class="p">]:</span>              <span class="c1"># the rest first</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="n">page</span><span class="p">[</span><span class="s2">"meta"</span><span class="p">][</span><span class="s2">"next"</span><span class="p">]</span>
+        <span class="k">continue</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">track</span><span class="p">),</span> <span class="s2">"points"</span><span class="p">)</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="n">page</span><span class="p">[</span><span class="s2">"meta"</span><span class="p">][</span><span class="s2">"poll"</span><span class="p">]</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">900</span><span class="p">)</span>
+</code></pre></div>
 <h2 id="weather-and-water-reports-in-an-area">Weather and water reports in an area<a class="headerlink" href="#weather-and-water-reports-in-an-area" title="Permanent link">&para;</a></h2>
 <p><code>GET /v1/markers?bbox=west,south,east,north</code> lists the sites inside the box that report weather or water: weather stations, tide gauges, buoys with sensors, bridges that report their air gap. They are not vessels, so <code>/v1/vessels</code> does not list them. The box is in degrees, at most 4 a side.</p>
 <div class="language-sh highlight"><pre><span></span><code><span class="c1"># the reports around La Rochelle</span>
@@ -4938,7 +5018,11 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 </tr>
 <tr>
 <td><code>404</code></td>
-<td>The vessel is not known, or the route is not offered here: the community API has the four requests of this page, its index and its OpenAPI document</td>
+<td>The vessel is not known, or the route is not offered here: the community API has the requests of this page, its index and its OpenAPI document</td>
+</tr>
+<tr>
+<td><code>410</code></td>
+<td>A track <code>cursor</code> more than an hour old: start again without it</td>
 </tr>
 <tr>
 <td><code>429</code></td>
